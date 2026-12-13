@@ -1,0 +1,31 @@
+name: cloudguard-storage
+
+services:
+  minio:
+    image: ${MINIO_IMAGE:?Set MinIO image}
+    container_name: cloudguard-minio
+
+    command: server /data --console-address ":9001"
+
+    restart: "no"
+
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set root user}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set root password}
+
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+
+    volumes:
+      - minio_data:/data
+
+    networks:
+      - cloud_network
+
+volumes:
+  minio_data:
+
+networks:
+  cloud_network:
+    driver: bridge

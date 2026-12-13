@@ -1,0 +1,24 @@
+# Local credentials
+.env
+.env.local
+.iam-credentials.json
+
+# TLS private keys
+*.key
+*-key.pem
+
+# Local Wazuh installation
+/infrastructure/wazuh-docker/
+
+# Generated logs
+/infrastructure/shared/logs/*
+!/infrastructure/shared/logs/.gitignore
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Generated backups
+backups/
+/infrastructure/.wazuh-setup-*/
