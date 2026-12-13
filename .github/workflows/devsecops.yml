@@ -1,0 +1,73 @@
+
+name: CloudGuard DevSecOps
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  configuration-validation:
+    name: Configuration Validation
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Validate Python scripts
+        run: |
+          python3 -m compileall -q infrastructure
+          echo "Python syntax validation passed"
+
+      - name: Validate Bash scripts
+        run: |
+          find infrastructure -type f -name '*.sh' \
+            -exec bash -n {} \;
+          echo "Bash syntax validation completed"
+
+      - name: Validate JSON policies
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          for file in Path("infrastructure").rglob("*.json"):
+              json.loads(file.read_text())
+              print(f"[OK] {file}")
+          PY
+
+      - name: Validate installation configuration
+        run: |
+          bash infrastructure/scripts/setup.sh --check
+
+  secret-scanning:
+    name: Gitleaks Secret Scanning
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Scan Git history
+        run: |
+          docker run --rm --network none \
+            -e GIT_CONFIG_COUNT=1 \
+            -e GIT_CONFIG_KEY_0=safe.directory \
+            -e GIT_CONFIG_VALUE_0=/repo \
+            -v "$GITHUB_WORKSPACE:/repo:ro" \
+            ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            git /repo --redact --no-banner
