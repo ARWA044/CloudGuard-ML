@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "source_run": "49183792300",
+  "source_commit": "ec3c411a797ceffff456c74e46a591f3b19a358e",
+  "findings": [
+    {
+      "image": "wazuh-dashboard",
+      "target": "Node.js",
+      "type": "node-pkg",
+      "package": "cross-spawn",
+      "installed_version": "7.0.6",
+      "cve": "CVE-2026-137199"
+    },
+    {
+      "image": "wazuh-indexer",
+      "target": "Java",
+      "type": "jar",
+      "package": "org.bouncycastle:bcprov-jdk15to18",
+      "installed_version": "1.79",
+      "cve": "CVE-2025-14813"
+    },
+    {
+      "image": "wazuh-indexer",
+      "target": "Java",
+      "type": "jar",
+      "package": "org.bouncycastle:bcprov-jdk15to18",
+      "installed_version": "1.79",
+      "cve": "CVE-2026-8763"
+    },
+    {
+      "image": "wazuh-manager",
+      "target": "Python",
+      "type": "python-pkg",
+      "package": "PyJWT",
+      "installed_version": "2.13.0",
+      "cve": "CVE-2026-102268"
+    },
+    {
+      "image": "wazuh-manager",
+      "target": "Python",
+      "type": "python-pkg",
+      "package": "anyio",
+      "installed_version": "4.1.0",
+      "cve": "CVE-2026-63374"
+    },
+    {
+      "image": "wazuh-manager",
+      "target": "Python",
+      "type": "python-pkg",
+      "package": "certifi",
+      "installed_version": "2024.7.4",
+      "cve": "CVE-2026-144304"
+    },
+    {
+      "image": "wazuh-manager",
+      "target": "Python",
+      "type": "python-pkg",
+      "package": "certifi",
+      "installed_version": "2026.6.17",
+      "cve": "CVE-2026-144304"
+    },
+    {
+      "image": "wazuh-manager",
+      "target": "usr/share/filebeat/bin/filebeat",
+      "type": "gobinary",
+      "package": "google.golang.org/grpc",
+      "installed_version": "v1.29.1",
+      "cve": "CVE-2026-33186"
+    },
+    {
+      "image": "wazuh-manager",
+      "target": "usr/share/filebeat/bin/filebeat",
+      "type": "gobinary",
+      "package": "stdlib",
+      "installed_version": "v1.14.12",
+      "cve": "CVE-2022-23806"
+    },
+    {
+      "image": "wazuh-manager",
+      "target": "usr/share/filebeat/bin/filebeat",
+      "type": "gobinary",
+      "package": "stdlib",
+      "installed_version": "v1.14.12",
+      "cve": "CVE-2023-24538"
+    },
+    {
+      "image": "wazuh-manager",
+      "target": "usr/share/filebeat/bin/filebeat",
+      "type": "gobinary",
+      "package": "stdlib",
+      "installed_version": "v1.14.12",
+      "cve": "CVE-2023-24540"
+    },
+    {
+      "image": "wazuh-manager",
+      "target": "usr/share/filebeat/bin/filebeat",
+      "type": "gobinary",
+      "package": "stdlib",
+      "installed_version": "v1.14.12",
+      "cve": "CVE-2024-24790"
+    },
+    {
+      "image": "wazuh-manager",
+      "target": "usr/share/filebeat/bin/filebeat",
+      "type": "gobinary",
+      "package": "stdlib",
+      "installed_version": "v1.14.12",
+      "cve": "CVE-2025-68121"
+    }
+  ]
+}
