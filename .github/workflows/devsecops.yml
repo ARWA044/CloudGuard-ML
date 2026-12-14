@@ -30,10 +30,14 @@ jobs:
           echo "Python syntax validation passed"
 
       - name: Validate Bash scripts
+        shell: bash
         run: |
-          find infrastructure -type f -name '*.sh' \
-            -exec bash -n {} \;
-          echo "Bash syntax validation completed"
+          set -euo pipefail
+
+          while IFS= read -r -d '' file; do
+            bash -n "$file"
+            echo "[OK] $file"
+          done < <(find infrastructure -type f -name '*.sh' -print0)
 
       - name: Validate JSON policies
         run: |
@@ -49,6 +53,7 @@ jobs:
       - name: Validate installation configuration
         run: |
           bash infrastructure/scripts/setup.sh --check
+
 
   secret-scanning:
     name: Gitleaks Secret Scanning
@@ -71,3 +76,74 @@ jobs:
             -v "$GITHUB_WORKSPACE:/repo:ro" \
             ghcr.io/gitleaks/gitleaks:v8.30.1 \
             git /repo --redact --no-banner
+
+
+  vulnerability-scanning:
+    name: Trivy Vulnerability Scanning
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Scan Docker images
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          TRIVY_IMAGE="ghcr.io/aquasecurity/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36"
+
+          MINIO_IMAGE="$(sed -n 's/^MINIO_IMAGE=//p' infrastructure/minio/images.env)"
+
+          MINIO_CLIENT_IMAGE="$(sed -n 's/^MINIO_CLIENT_IMAGE=//p' infrastructure/minio/images.env)"
+
+          test -n "$MINIO_IMAGE"
+          test -n "$MINIO_CLIENT_IMAGE"
+
+          mkdir -p reports
+          mkdir -p "$RUNNER_TEMP/trivy-cache"
+
+          docker pull "$TRIVY_IMAGE"
+
+          scan() {
+            local name="$1"
+            local image="$2"
+
+            echo "=========================================="
+            echo "Scanning: $image"
+            echo "=========================================="
+
+            docker run --rm \
+              -v "$RUNNER_TEMP/trivy-cache:/cache" \
+              "$TRIVY_IMAGE" image \
+              --cache-dir /cache \
+              --image-src remote \
+              --platform linux/amd64 \
+              --scanners vuln \
+              --severity HIGH,CRITICAL \
+              --format table \
+              --exit-code 0 \
+              "$image" | tee "reports/$name.txt"
+          }
+
+          failed=0
+
+          scan wazuh-manager wazuh/wazuh-manager:4.14.11 || failed=1
+          scan wazuh-indexer wazuh/wazuh-indexer:4.14.11 || failed=1
+          scan wazuh-dashboard wazuh/wazuh-dashboard:4.14.11 || failed=1
+          scan minio "$MINIO_IMAGE" || failed=1
+          scan minio-client "$MINIO_CLIENT_IMAGE" || failed=1
+
+          exit "$failed"
+
+      - name: Upload vulnerability reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-vulnerability-reports
+          path: reports/
+          retention-days: 30
