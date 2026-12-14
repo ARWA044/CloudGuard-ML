@@ -88,6 +88,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Scan Docker images
@@ -125,24 +126,33 @@ jobs:
               --platform linux/amd64 \
               --scanners vuln \
               --severity HIGH,CRITICAL \
-              --format table \
+              --format json \
               --exit-code 0 \
-              "$image" | tee "reports/$name.txt"
+              "$image" > "reports/$name.json"
+
+            docker run --rm --network none \
+              -v "$GITHUB_WORKSPACE/reports:/reports:ro" \
+              "$TRIVY_IMAGE" convert \
+              --format table \
+              --severity HIGH,CRITICAL \
+              "/reports/$name.json" | tee "reports/$name.txt"
           }
 
-          failed=0
+          scan wazuh-manager wazuh/wazuh-manager:4.14.11
+          scan wazuh-indexer wazuh/wazuh-indexer:4.14.11
+          scan wazuh-dashboard wazuh/wazuh-dashboard:4.14.11
+          scan minio "$MINIO_IMAGE"
+          scan minio-client "$MINIO_CLIENT_IMAGE"
 
-          scan wazuh-manager wazuh/wazuh-manager:4.14.11 || failed=1
-          scan wazuh-indexer wazuh/wazuh-indexer:4.14.11 || failed=1
-          scan wazuh-dashboard wazuh/wazuh-dashboard:4.14.11 || failed=1
-          scan minio "$MINIO_IMAGE" || failed=1
-          scan minio-client "$MINIO_CLIENT_IMAGE" || failed=1
-
-          exit "$failed"
+      - name: Security Quality Gate
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 infrastructure/security/quality_gate.py
 
       - name: Upload vulnerability reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: trivy-vulnerability-reports
           path: reports/
