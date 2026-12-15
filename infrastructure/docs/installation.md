@@ -1,107 +1,106 @@
-
-# Installation Guide
+# Installation and Operations Guide
 
 ## Prerequisites
 
-- Linux or Windows with WSL2.
-- Docker Engine or Docker Desktop.
-- Docker Compose V2.
-- Git, Python 3, Bash and curl.
-- Internet connection for downloading images.
+- Linux or Windows with WSL2; Docker Engine or Docker Desktop with Compose V2.
+- Git, Python 3, Bash and curl; internet access to download images.
+- Plan for at least the documented Wazuh single-node requirements (4 CPU cores, 8 GB RAM and 50 GB storage), plus resources for MinIO and the host operating system.
+- The Docker host must have `vm.max_map_count` set to at least 262144.
 
-The official Wazuh Docker single-node requirements
-include 4 CPU cores, 8 GB of RAM and 50 GB of storage.
+On native Linux:
 
-The Docker host must have vm.max_map_count
-set to at least 262144.
+```bash
+sudo sysctl -w vm.max_map_count=262144
+```
 
-## Linux Kernel Configuration
+On Docker Desktop with WSL2, if needed, from PowerShell:
 
-On a native Linux Docker host:
+```powershell
+wsl -d docker-desktop -u root sysctl -w vm.max_map_count=262144
+```
 
-    sudo sysctl -w vm.max_map_count=262144
+Verify the setting on the Docker host after restarting it. Stop unrelated workloads if needed. Running below the documented Wazuh requirements is experimental, not the recommended setup.
 
-On Docker Desktop with WSL2, from PowerShell:
+## Fresh installation
 
-    wsl -d docker-desktop -u root sysctl -w vm.max_map_count=262144
+Fork the main repository and clone your fork. Before using a fork, sync it with the approved upstream version. Run commands from the repository root.
 
-Verify this parameter after restarting the environment.
+```bash
+bash infrastructure/scripts/setup.sh --check
+bash infrastructure/scripts/setup.sh
+```
 
-## Installation
+The second command is for a new installation only. It prepares the Wazuh configuration, generates credentials and TLS certificates, starts Wazuh, synchronizes Indexer users, applies RBAC, checks authentication, starts MinIO, initializes buckets and IAM, runs authorization tests and executes the infrastructure health checks.
 
-Fork the CloudGuard ML repository and clone your fork.
+The installer refuses to overwrite an existing local installation. A full clean-machine test is still required; syntax and configuration checks alone do not establish reproducibility. If installation fails partway through, preserve the logs and consult the troubleshooting guide rather than deleting volumes or retrying blindly.
 
-From the repository root:
+## Local access
 
-    bash infrastructure/scripts/setup.sh --check
+| Service | Endpoint |
+|---|---|
+| Wazuh Dashboard | https://localhost:8443 |
+| Wazuh Indexer | https://localhost:9200 |
+| Wazuh Manager API | https://localhost:55000 |
+| MinIO S3 API | http://localhost:9000 |
+| MinIO Console | http://localhost:9001 |
 
-For a new installation only:
+These addresses are local to the machine hosting the services. Use a trusted local CA for TLS where supported. Do not expose these ports to the internet.
 
-    bash infrastructure/scripts/setup.sh
+Generated credentials are stored in:
 
-The installer is designed to:
-
-1. Download Wazuh 4.14.11.
-2. Generate local credentials.
-3. Generate TLS certificates.
-4. Start Wazuh and configure RBAC.
-5. Deploy MinIO.
-6. Initialize buckets and IAM policies.
-7. Generate fictional test data.
-8. Execute security tests.
-
-The complete fresh installation procedure remains
-pending end-to-end validation.
-
-Do not execute the installer over an existing installation.
-
-## Local Credentials
-
-Wazuh credentials:
-
-    infrastructure/wazuh-docker/single-node/.env
-
-MinIO administrator credentials:
-
-    infrastructure/minio/.env
-
-MinIO IAM test credentials:
-
-    infrastructure/minio/.iam-credentials.json
+- `infrastructure/wazuh-docker/single-node/.env`
+- `infrastructure/minio/.env`
+- `infrastructure/minio/.iam-credentials.json`
 
 Never commit or share these files publicly.
 
-## Starting and Stopping Wazuh
+## Start and stop existing services
 
 From the repository root:
 
-    cd infrastructure/wazuh-docker/single-node
-    docker compose start
-    docker compose stop
-    docker compose ps -a
+```bash
+(cd infrastructure/wazuh-docker/single-node && docker compose start)
+(cd infrastructure/minio && docker compose --env-file images.env --env-file .env start)
+```
 
-## Starting and Stopping MinIO
+To stop without deleting data:
 
-From the repository root:
+```bash
+(cd infrastructure/minio && docker compose --env-file images.env --env-file .env stop)
+(cd infrastructure/wazuh-docker/single-node && docker compose stop)
+```
 
-    cd infrastructure/minio
-    docker compose --env-file images.env --env-file .env start
-    docker compose --env-file images.env --env-file .env stop
+To restart, run the stop and start commands above. Allow Wazuh to initialize before testing its interfaces. Use `docker compose up -d` with the relevant environment files if containers no longer exist and the local configuration is intact. See troubleshooting for invalid bind mounts.
 
-## Data Persistence
+Named volumes preserve persistent data when containers are stopped or recreated. Do not use `docker compose down -v` for routine operations.
 
-Docker named volumes preserve application data
-when containers are stopped or recreated.
+## Health checks
 
-Do not use docker compose down -v unless permanent
-deletion of laboratory data is intended.
+```bash
+bash infrastructure/scripts/health-check.sh
+echo "Exit code: $?"
+```
 
-## Resource-Constrained Environments
+`HEALTHY` indicates that all eleven checks passed. `DEGRADED` indicates warnings without failed checks (exit 0). `UNHEALTHY` indicates at least one failed check (exit 1). This is an on-demand script, not a continuous monitoring service. Manager and Dashboard reachability checks do not validate TLS trust; the Indexer cluster check uses the local CA.
 
-The initial development environment uses a Windows
-computer with 8 GB of physical RAM.
+## MinIO object backup and restoration
 
-Running Wazuh below its official memory requirements
-is experimental and is not the recommended configuration
-for other team members.
+With MinIO running and no concurrent writes to the test buckets, run from the repository root:
 
+```bash
+python3 infrastructure/backup/minio_backup.py --backup-only
+```
+
+The script prints the backup directory under `~/cloudguard-backups/`. To verify a backup by restoring it to separate private test buckets:
+
+```bash
+python3 infrastructure/backup/minio_backup.py --restore "$HOME/cloudguard-backups/REPLACE_WITH_BACKUP_DIRECTORY_NAME"
+```
+
+Alternatively, run without arguments to perform both operations. Restoration generates new `restore-*` buckets and checks SHA-256 fingerprints after downloading the restored objects. Original buckets remain intact. Test buckets are retained; remove only verified temporary buckets if no longer needed.
+
+This is a backup of current object contents, not a complete backup of object version history, metadata or IAM. Keep backup directories private and outside Git. A second physical storage location is needed to protect against loss of the host disk.
+
+## Wazuh configuration preservation
+
+Keep the local deployment configuration, credentials, TLS certificates and custom rules securely backed up outside the repository. Never include them in a public archive. An automated backup of active Wazuh security settings or Indexer snapshots and a full Wazuh recovery drill were not implemented in this delivery.
