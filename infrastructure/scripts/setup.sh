@@ -1,6 +1,8 @@
 
 #!/usr/bin/env bash
+
 set -euo pipefail
+umask 077
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 INFRA="$ROOT/infrastructure"
@@ -25,6 +27,8 @@ docker compose version >/dev/null
 
 required_files=(
     "$INFRA/wazuh-setup/prepare-local.py"
+    "$INFRA/wazuh-setup/setup-rbac.py"
+    "$INFRA/scripts/health-check.sh"
     "$MINIO/docker-compose.yml"
     "$MINIO/images.env"
     "$MINIO/scripts/mc_cloudguard.py"
@@ -34,10 +38,7 @@ required_files=(
     "$MINIO/policies/employee.json"
     "$MINIO/policies/finance.json"
     "$MINIO/policies/readonly-all.json"
-    "$INFRA/wazuh-setup/setup-rbac.py"
 )
-python3 "$INFRA/wazuh-setup/prepare-local.py" --check
-python3 "$INFRA/wazuh-setup/setup-rbac.py" --check
 
 for file in "${required_files[@]}"; do
     if [[ ! -f "$file" ]]; then
@@ -46,6 +47,10 @@ for file in "${required_files[@]}"; do
     fi
 done
 
+python3 "$INFRA/wazuh-setup/prepare-local.py" --check
+python3 "$INFRA/wazuh-setup/setup-rbac.py" --check
+
+bash -n "$INFRA/scripts/health-check.sh"
 
 if [[ "${1:-}" == "--check" ]]; then
     echo "[OK] Required project files available"
@@ -69,6 +74,7 @@ for project in cloudguard-wazuh cloudguard-storage; do
         --filter "label=com.docker.compose.project=$project")" ||
           -n "$(docker ps -aq \
         --filter "label=com.docker.compose.project=$project")" ]]; then
+
         echo "[ERROR] Existing Docker project: $project"
         exit 1
     fi
@@ -76,19 +82,26 @@ done
 
 wait_http() {
     local url="$1"
-    local expected="$2"
+    shift
+
     local code
+    local expected
 
     for ((attempt=1; attempt<=90; attempt++)); do
+
         code="$(curl -k -s \
-            --connect-timeout 3 --max-time 5 \
-            -o /dev/null -w '%{http_code}' \
+            --connect-timeout 3 \
+            --max-time 5 \
+            -o /dev/null \
+            -w '%{http_code}' \
             "$url" || true)"
 
-        if [[ "$code" == "$expected" ]]; then
-            echo "[OK] Service available: $url"
-            return 0
-        fi
+        for expected in "$@"; do
+            if [[ "$code" == "$expected" ]]; then
+                echo "[OK] Service available: $url"
+                return 0
+            fi
+        done
 
         sleep 5
     done
@@ -97,8 +110,25 @@ wait_http() {
     return 1
 }
 
+wait_authenticated() {
+    local component="$1"
+    shift
+
+    for ((attempt=1; attempt<=60; attempt++)); do
+        if "$@" >/dev/null 2>&1; then
+            echo "[OK] $component authentication verified"
+            return 0
+        fi
+
+        sleep 5
+    done
+
+    echo "[ERROR] $component authentication failed"
+    return 1
+}
+
 echo
-echo "[1/6] Preparing Wazuh"
+echo "[1/7] Preparing Wazuh"
 
 python3 "$INFRA/wazuh-setup/prepare-local.py"
 
@@ -107,30 +137,33 @@ printf '\nCOMPOSE_PROJECT_NAME=cloudguard-wazuh\n' \
 
 cd "$WAZUH"
 
-echo "[2/6] Generating TLS certificates"
+echo "[2/7] Generating TLS certificates"
 
 docker compose -f generate-indexer-certs.yml \
     run --rm generator
 
-echo "[3/6] Starting Wazuh"
+echo "[3/7] Starting Wazuh"
 
 docker compose config --quiet
 docker compose pull
 docker compose up -d
 
 wait_http "https://127.0.0.1:9200/" "401"
-echo "[INFO] Configuring Wazuh RBAC"
 
-python3 "$INFRA/wazuh-setup/setup-rbac.py"
+echo "[INFO] Synchronizing Indexer users"
+
 docker compose exec -T wazuh.indexer bash -c '
+set -e
+
 export JAVA_HOME=/usr/share/wazuh-indexer/jdk
+
 BASE=/usr/share/wazuh-indexer
 CONFIG=$BASE/config
 
 bash "$BASE/plugins/opensearch-security/tools/securityadmin.sh" \
     -f "$CONFIG/opensearch-security/internal_users.yml" \
     -t internalusers \
-    -nhnv \
+    -h wazuh.indexer \
     -cacert "$CONFIG/certs/root-ca.pem" \
     -cert "$CONFIG/certs/admin.pem" \
     -key "$CONFIG/certs/admin-key.pem" \
@@ -138,18 +171,43 @@ bash "$BASE/plugins/opensearch-security/tools/securityadmin.sh" \
     -icl
 '
 
+wait_authenticated "Wazuh Indexer" \
+    docker compose exec -T wazuh.manager sh -c '
+    curl -fsS \
+        --connect-timeout 5 \
+        --max-time 15 \
+        --cacert /etc/ssl/root-ca.pem \
+        -u "$INDEXER_USERNAME:$INDEXER_PASSWORD" \
+        https://wazuh.indexer:9200/
+'
+
+echo "[INFO] Configuring Wazuh RBAC"
+
+python3 "$INFRA/wazuh-setup/setup-rbac.py"
+
 wait_http "https://127.0.0.1:55000/" "401"
+
+wait_authenticated "Wazuh Manager API" \
+    docker compose exec -T wazuh.manager sh -c '
+    curl -kfsS \
+        --connect-timeout 5 \
+        --max-time 15 \
+        -u "$API_USERNAME:$API_PASSWORD" \
+        -X POST \
+        https://localhost:55000/security/user/authenticate
+'
+
+wait_http "https://127.0.0.1:8443/app/login" "200" "302"
 
 docker compose ps -a
 
-echo "[4/6] Preparing and starting MinIO"
+echo "[4/7] Preparing and starting MinIO"
 
 cd "$MINIO"
 
 python3 - <<'PY'
 import os
 import secrets
-from pathlib import Path
 
 fd = os.open(
     ".env",
@@ -175,13 +233,13 @@ docker compose --env-file images.env \
 docker compose --env-file images.env \
     --env-file .env up -d
 
-wait_http "http://127.0.0.1:9000/minio/health/live" "200"
+wait_http "http://127.0.0.1:9000/minio/health/ready" "200"
 
 CLIENT_IMAGE="$(sed -n 's/^MINIO_CLIENT_IMAGE=//p' images.env)"
 
 docker pull "$CLIENT_IMAGE"
 
-echo "[5/6] Initializing MinIO storage and IAM"
+echo "[5/7] Initializing MinIO storage and IAM"
 
 for bucket in public finance confidentiel; do
 
@@ -206,18 +264,25 @@ python3 scripts/mc_cloudguard.py admin policy create \
 
 python3 scripts/init-iam.py
 
-echo "[6/6] Running IAM security tests"
+echo "[6/7] Running IAM security tests"
 
 python3 tests/test_iam.py
+
+echo "[7/7] Running infrastructure health checks"
+
+cd "$ROOT"
+
+bash "$INFRA/scripts/health-check.sh"
 
 echo
 echo "=========================================="
 echo " CLOUDGUARD - BASE DEPLOYMENT COMPLETED"
 echo "=========================================="
+
 echo "Wazuh Dashboard: https://localhost:8443"
 echo "MinIO Console:   http://localhost:9001"
 echo "MinIO API:       http://localhost:9000"
+
 echo
 echo "Credentials are stored in local .env files"
 echo "Do not publish these files"
-
