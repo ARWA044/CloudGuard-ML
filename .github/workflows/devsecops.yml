@@ -25,6 +25,72 @@ jobs:
           python3 -m compileall -q infrastructure
           echo "Python syntax validation passed"
 
+      - name: Set up Python for data pipeline
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install data-pipeline dependencies
+        run: python3 -m pip install -r data-pipeline/requirements.txt
+
+      - name: Run data-pipeline regression tests
+        run: python3 -m unittest discover -s data-pipeline/tests -v
+
+      - name: Verify published datasets and label alignment
+        run: |
+          python3 - <<'PY'
+          import csv
+          import json
+          from pathlib import Path
+
+          base = Path('datasets/real')
+          history = base / 'all_sanitized_minio_events.jsonl'
+          events_path = base / 'pilot01/handoff/events.jsonl'
+          features_path = base / 'pilot01/handoff/windows_features.csv'
+          labels_path = base / 'pilot01/handoff/windows_ground_truth.csv'
+          event_labels_path = base / 'pilot01/handoff/ground_truth.csv'
+          report = json.loads((base / 'pilot01/handoff/quality_report.json').read_text(encoding='utf-8'))
+
+          def load_events(path):
+              result = []
+              with path.open(encoding='utf-8') as source:
+                  for line in source:
+                      if not line.strip():
+                          continue
+                      event = json.loads(line)
+                      assert 'event_id' in event and 'timestamp' in event
+                      assert 'label' not in event and 'scenario_id' not in event
+                      assert 'requestHeader' not in event and 'Authorization' not in event
+                      result.append(event)
+              assert len({e['event_id'] for e in result}) == len(result), f'duplicate event ID: {path}'
+              return result
+
+          def load_csv(path):
+              with path.open(newline='', encoding='utf-8-sig') as source:
+                  return list(csv.DictReader(source))
+
+          history_rows = load_events(history)
+          events = load_events(events_path)
+          features = load_csv(features_path)
+          labels = load_csv(labels_path)
+          event_labels = load_csv(event_labels_path)
+          assert len(history_rows) == 778
+          assert len(events) == report['matched_events'] == 334
+          assert len(features) == len(labels) == report['labeled_groups'] == 43
+          assert len(event_labels) == len(events)
+          assert {r['event_id'] for r in event_labels} == {e['event_id'] for e in events}
+          keys = lambda rows: {(r['window_start_utc'], r['user']) for r in rows}
+          assert len(keys(features)) == len(features)
+          assert keys(features) == keys(labels)
+          assert {'label', 'scenario_id', 'episode_id'}.isdisjoint(features[0])
+          assert set(r['label'] for r in labels) <= {'0', '1'}
+          assert report['manifest_rows'] == 533
+          assert report['manifest_with_request_id'] == 334
+          assert report['unmatched_manifest_requests'] == 0
+          print(f'Dataset validation OK: {len(history_rows)} unique history events, '
+                f'{len(events)} labeled events, {len(features)} labeled windows.')
+          PY
+
       - name: Validate Bash scripts
         shell: bash
         run: |
