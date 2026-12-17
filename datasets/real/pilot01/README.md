@@ -18,10 +18,10 @@ The preserved [quality_report.json](handoff/quality_report.json) records:
 
 An earlier workstation inspection saw 519 total rows, apparently at a different snapshot. Do not interpret that earlier observation as the population used in this final quality report.
 
-**The original `pilot01/request_manifest.csv` is missing from the provided archive**, so the exact historical audit-to-label join cannot be rerun from GitHub alone. The saved handoff files, `episode_plan.json`, `start_time.json` and original `ground_truth.csv` are preserved for inspection. Restore the source manifest from the original private workstation to reproduce the join. Never manufacture labels for ID-less rows.
+**The original 533-row `pilot01/request_manifest.csv` is missing.** The repository now includes [request_manifest_reconstructed.csv](request_manifest_reconstructed.csv) with the **334 validated request-ID-bearing matches**, reconstructed from the previously verified canonical audit and event labels. It is **not** a replacement for the original experiment record, and cannot independently prove missing attempts. Use the [offline verifier](../../../data-pipeline/scripts/verify_published_datasets.py) to regenerate the 43 window aggregates from sanitized events; restore the private source manifest and raw audit from the original workstation for an independent full-provenance rerun. Never invent the other 199 source rows.
 
 ## Interpretation and limitations
 
-Labels represent scripted **normal vs suspicious scenario intent**, **not confirmed compromise**. Don't use `label`, `scenario_id`, `episode_id`, or future information as features. With 43 windows and repeated patterns, this dataset is useful for integration and baseline modeling, not robust final performance evaluation.
+Labels represent scripted **normal vs suspicious scenario intent**, **not confirmed compromise**. Don't use `label`, `scenario_id`, `episode_id`, or future information as features. The `window_id` in both window tables is a stable `timestamp__user` key (not a predictive feature). With 43 windows and repeated patterns, this dataset is useful for integration and baseline modeling, not robust final performance evaluation.
 
 The original signed-Authorization MinIO audits and local credentials are deliberately excluded from this public release. Read [team handoff](../../../docs/TEAM-HANDOFF.md) for exact file choices.
