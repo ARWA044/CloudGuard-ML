@@ -1,6 +1,6 @@
 {
   "source": "uploaded CloudGuard-ML(1).zip",
-  "sanitization": "Only canonical event schema is exported; raw signed HTTP audit not distributed.",
+  "sanitization": "Only canonical event schema exported; raw signed HTTP audit excluded. Legacy CSV padding removed; pilot labels replaced by complete handoff; deterministic account-window identifiers added. The 334-row request manifest is reconstructed from validated historical audit/label records, not the original 533-row experiment manifest.",
   "audit_stats": {
     "raw_lines": 864,
     "normalized_unique": 778,
@@ -41,8 +41,8 @@
       "sha256": "03ebd58cf5560ad7cb01866e511be3ef1027445b8a614ab7ce55f0ee5dbf6705"
     },
     "real/pilot01/ground_truth.csv": {
-      "size_bytes": 18612,
-      "sha256": "66250bd5d06d5cd7cd5568d83fdb76c9f1ede071d3540c4ec9d2e793d7a20e85"
+      "size_bytes": 32740,
+      "sha256": "49d31a435c7fb537d3ed2ed71464ecacdb85ec77cff4a52cd80df9dfa02f9c4f"
     },
     "real/pilot01/handoff/events.jsonl": {
       "size_bytes": 105504,
@@ -57,12 +57,12 @@
       "sha256": "7dcc4b48dcea292c219fc69d99a0a855b3299e733f6492d037665ec634ad9e8a"
     },
     "real/pilot01/handoff/windows_features.csv": {
-      "size_bytes": 2658,
-      "sha256": "641b6af4b036fc1cd47e40dd4b4de706667e8ca2432794ec87de8a3d410c4805"
+      "size_bytes": 3901,
+      "sha256": "42541e9ed9db301bb4b05c50018027fe243161c8d931eeb72baf08484a7b44ab"
     },
     "real/pilot01/handoff/windows_ground_truth.csv": {
-      "size_bytes": 3347,
-      "sha256": "1607927f0700d5d83ad8eb9a7ecf4e875920be7db662ae8def8e6101a3adf571"
+      "size_bytes": 4590,
+      "sha256": "e83cb5df0fa6442f6d9fb23430812a3626aa13d1b89f4022bde59d364d97baf7"
     },
     "real/pilot01/start_time.json": {
       "size_bytes": 126,
@@ -89,8 +89,8 @@
       "sha256": "4c016af2719fd017dfda824338e501a7391e32829c82283e4b68b3dfa6ffc472"
     },
     "real/real_run_01/request_manifest.csv": {
-      "size_bytes": 31613,
-      "sha256": "040ac2a15be5cc9fe2bb3c1d8f4cb4e1ed0916977826250541be81d39e3ea75f"
+      "size_bytes": 20755,
+      "sha256": "ab650373ca28cf4837b9fcae6f444a087c78287ae259b5f698cd1a8faf7eaa6c"
     },
     "real/real_run_01/run_manifest.json": {
       "size_bytes": 305,
@@ -121,12 +121,16 @@
       "sha256": "aaff190b460880256169cc0174333d571972d02a8d70d34aaaa32a75d2df5502"
     },
     "real/smoke01/request_manifest.csv": {
-      "size_bytes": 13522,
-      "sha256": "bf0b09b9e7ef622491adde7575da60f22cb0c6e197dd63fd34073422aa7d69bd"
+      "size_bytes": 1452,
+      "sha256": "1b207ab64c78442a4da1b6a5619cab7ea32476cb8da8e95bcf5e5f1451ec3ed8"
     },
     "real/smoke01/start_time.json": {
       "size_bytes": 138,
       "sha256": "8b9a22f6b4ba112635831f425411d2bde8c3118420bf995e336246ec75899593"
+    },
+    "real/pilot01/request_manifest_reconstructed.csv": {
+      "size_bytes": 35522,
+      "sha256": "0028343f7f97cc65664b4478e7fa6df34ee4067d1bd2d906e0e6e5af049e2553"
     }
   }
 }
