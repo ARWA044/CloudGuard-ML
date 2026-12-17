@@ -1,0 +1,6 @@
+episode_id,user,request_count,successful_requests,failed_requests,get_count,head_count,put_count,delete_count,bytes_downloaded,unique_objects
+run01-round000-authorized_backup,backup-service,25,25,0,25,0,0,0,1075,10
+run01-round000-routine_finance,finance-user,12,12,0,12,0,0,0,528,8
+run01-round000-routine_public,employee,12,12,0,12,0,0,0,444,6
+run01-round000-unauthorized_sensitive_reads,external-user,12,0,12,12,0,0,0,0,7
+run01-round000-unusual_sensitive_reads,manager,60,60,0,60,0,0,0,2580,10

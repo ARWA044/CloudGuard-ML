@@ -1,206 +1,25 @@
+# CloudGuard ML — reproducible team project
 
-# CloudGuard ML
+A controlled cybersecurity laboratory: actual MinIO S3 operations → webhook audit collector → canonical safe JSONL → Wazuh Manager archives → Indexer → ML handoff. Includes an archived, sanitized historical dataset under [`datasets/real/`](datasets/real/README.md). The scenario labels represent controlled intent, **not proof of compromise**.
 
-Cloud security monitoring and anomaly detection using
-Wazuh, MinIO and Machine Learning.
+## Run locally (Windows PowerShell)
 
-## Project Overview
+1. Install/configure Docker Desktop and dependencies using `infrastructure/docs/installation.md` and `infrastructure/README.md`. The local `.env`, `.iam-credentials.json`, Wazuh-generated certificates and Docker volumes must be generated locally; none are included in the GitHub archive.
+2. **Use one project directory.** If containers already exist, run this repository from the path their Docker bind mounts use. A reused audit collector from another checkout will write to the other checkout, causing missing local raw logs.
+3. Install Python deps: `python -m pip install -r data-pipeline/requirements.txt`. Run unit tests: `python -m unittest discover -s data-pipeline/tests -v`.
+4. Validate containers and mounts using `python data-pipeline/scripts/check_lab_paths.py`. If paths differ, use the existing attached checkout; do not delete running containers.
+5. Run `powershell -NoProfile -ExecutionPolicy Bypass -File infrastructure/scripts/cloudguard.ps1 -Mode smoke -RunId my-smoke-01` (only on trusted, locally reviewed script). This creates **real** MinIO requests, records audit, forwards sanitized records to Wazuh, and exports a matching handoff.
+6. Run `powershell -NoProfile -ExecutionPolicy Bypass -File infrastructure/scripts/cloudguard.ps1 -Mode collect -RunId pilot-new -Windows 10` to collect 10 actual five-minute windows (approximately 50 minutes). Increase length only when M3 needs more independent time windows; requests ≠ ML samples.
 
-CloudGuard ML is an academic cybersecurity and cloud
-computing project designed to detect abnormal activities
-in a cloud object storage environment.
+## Team handoff
 
-The project combines cloud infrastructure, access control,
-security monitoring, data engineering and machine learning.
+- **M2 Data:** `data-pipeline/data/runs/<run>/handoff/` is generated locally and is Git-ignored. `datasets/real/` contains the safe previously collected example data already shipped with this project.
+- **M3 ML:** use `events.jsonl`, `windows_features.csv`, and **separate** `windows_ground_truth.csv` / `ground_truth.csv`; check `quality_report.json` for coverage. The six-group smoke dataset is only for integration.
+- **M4 Wazuh:** `infrastructure/shared/logs/minio-audit.jsonl` is the sanitized live feed. Verify normal events in `wazuh-archives-*`; alerts alone are insufficient. `infrastructure/scripts/configure-wazuh.ps1` configures Wazuh after local infrastructure installation.
+- **M5 Evaluation:** use held-out time/episode windows with ground-truth labels; do not use the 43-window pilot to make confident production claims.
 
-## Architecture
+## Privacy and reproducibility
 
-```mermaid
-flowchart TD
-    U[Cloud Users] --> M[MinIO Object Storage]
-    IAM[IAM Policies] --> M
-    M --> C[Audit Log Collector]
-    C --> L[Shared JSONL Logs]
-    L --> W[Wazuh Manager]
-    W --> I[Wazuh Indexer]
-    I --> D[Wazuh Dashboard]
-    I --> P[Python Data Pipeline]
-    P --> ML[Machine Learning Models]
-    ML --> S[Security Integration]
-    S --> L
-    ML --> E[Streamlit Evaluation Dashboard]
-```
+This archive intentionally excludes `.git`, `.venv`, raw MinIO signed HTTP headers, `.env` passwords, IAM secrets, and local TLS private keys. Those are generated/stored privately, never pushed to GitHub. The included sanitized datasets preserve all available real audit event records but **not original HTTP payloads**. The `pilot01/request_manifest.csv` is absent from the user-uploaded source, so that experiment cannot be completely regenerated from this archive alone. See `datasets/real/pilot01/README.md`.
 
-The diagram represents the target architecture.
-Cloud log collection and ML integration are under development.
-
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Docker Compose | Infrastructure deployment |
-| Wazuh 4.14.11 | Security monitoring and SIEM |
-| OpenSearch | Security event indexing |
-| MinIO | S3-compatible object storage |
-| Python | Automation and data processing |
-| Scikit-learn | Machine learning |
-| Streamlit | Evaluation and visualization |
-| GitHub | Collaboration and version control |
-
-## Team Responsibilities
-
-| Member | Responsibility |
-|---|---|
-| M1 | Infrastructure and Cloud Engineering |
-| M2 | Data Engineering and Log Collection |
-| M3 | Machine Learning |
-| M4 | Wazuh Integration and Detection |
-| M5 | Evaluation and Streamlit Dashboard |
-
-## Repository Structure
-
-```text
-CloudGuard-ML/
-├── infrastructure/
-│   ├── wazuh-setup/
-│   ├── minio/
-│   ├── shared/
-│   ├── scripts/
-│   ├── tests/
-│   └── docs/
-├── data-pipeline/
-├── machine-learning/
-├── wazuh-integration/
-└── evaluation-dashboard/
-```
-
-Additional component directories will be added by
-the corresponding team members.
-
-## Infrastructure
-
-The infrastructure includes:
-
-- Wazuh Single Node deployment.
-- MinIO object storage.
-- Three private storage buckets.
-- Five IAM test identities.
-- Custom access control policies.
-- Local TLS certificates.
-- Environment-based credential management.
-- Restricted network exposure.
-- Persistent Docker volumes.
-- Shared JSONL log directory.
-- Dedicated Wazuh reader account.
-- Automated IAM and RBAC validation.
-
-## Prerequisites
-
-- Linux or Windows with WSL2.
-- Docker Engine or Docker Desktop.
-- Docker Compose V2.
-- Git.
-- Python 3.
-- Bash and curl.
-- Internet access for downloading Docker images.
-
-Wazuh requires at least 4 CPU cores, 8 GB of RAM
-available to the Docker host and 50 GB of storage.
-
-The Linux kernel parameter vm.max_map_count must
-be at least 262144.
-
-## Installation
-
-Fork this repository and clone your own fork.
-
-```bash
-git clone <YOUR_FORK_URL>
-cd CloudGuard-ML
-```
-
-Check the project configuration:
-
-```bash
-bash infrastructure/scripts/setup.sh --check
-```
-
-For a fresh installation only:
-
-```bash
-bash infrastructure/scripts/setup.sh
-```
-
-The installation script generates local credentials
-and TLS certificates and initializes the infrastructure.
-
-The complete fresh installation procedure is currently
-pending end-to-end validation on a separate environment.
-
-Do not run the installer over an existing deployment.
-
-## Service Endpoints
-
-| Service | Endpoint |
-|---|---|
-| Wazuh Dashboard | https://localhost:8443 |
-| Wazuh Indexer | https://localhost:9200 |
-| Wazuh Manager API | https://localhost:55000 |
-| MinIO Console | http://localhost:9001 |
-| MinIO S3 API | http://localhost:9000 |
-
-All published ports are restricted to localhost.
-
-## Security
-
-Credentials are generated and stored locally.
-Do not commit environment files, private keys,
-generated authentication configurations or IAM credentials.
-
-The infrastructure uses dedicated accounts,
-least-privilege policies and restricted network access.
-
-MinIO currently uses HTTP within the local laboratory.
-Remote access requires additional security configuration.
-
-## Validation
-
-The following tests have been performed on the
-initial development environment:
-
-- Wazuh deployment and Dashboard access.
-- Rotation of the three main Wazuh credentials.
-- MinIO bucket creation.
-- IAM permission tests.
-- Wazuh RBAC validation with TLS verification.
-- Installation script configuration checks.
-
-A clean installation test is still required.
-
-## Collaboration
-
-Each team member must:
-
-1. Fork the repository.
-2. Create a dedicated feature branch.
-3. Implement their assigned component.
-4. Document their work.
-5. Submit a pull request to the main repository.
-
-Never include credentials or private keys in commits.
-
-## Project Status
-
-Infrastructure components are operational on the
-initial development environment.
-
-Cloud log ingestion, machine learning integration,
-CI/CD security scanning, backup and recovery testing
-remain under development.
-
-## References
-
-- https://documentation.wazuh.com/
-- https://github.com/wazuh/wazuh-docker
-- https://docs.docker.com/
-- https://github.com/minio/minio
+Additional instructions: [`data-pipeline/README.md`](data-pipeline/README.md), [`docs/TEAM-HANDOFF.md`](docs/TEAM-HANDOFF.md).

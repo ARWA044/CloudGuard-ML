@@ -1,0 +1,102 @@
+{
+  "run_id": "smoke01",
+  "seed": 42,
+  "window_seconds": 30,
+  "windows": 2,
+  "people_per_window": 3,
+  "episodes": [
+    {
+      "window_index": 0,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "smoke01-w0000-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "smoke01-w0000-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "smoke01-w0000-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 1,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "smoke01-w0001-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "smoke01-w0001-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "smoke01-w0001-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        }
+      ]
+    }
+  ],
+  "source": "real_minio_s3_getobject",
+  "label_definition": "controlled scenario intent; not observed maliciousness"
+}

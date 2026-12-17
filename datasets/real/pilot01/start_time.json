@@ -1,0 +1,6 @@
+{
+  "start_epoch": 1797499800,
+  "start_utc": "2026-12-17T09:30:00+00:00",
+  "mode": "collect",
+  "window_seconds": 300
+}

@@ -1,0 +1,132 @@
+{
+  "source": "uploaded CloudGuard-ML(1).zip",
+  "sanitization": "Only canonical event schema is exported; raw signed HTTP audit not distributed.",
+  "audit_stats": {
+    "raw_lines": 864,
+    "normalized_unique": 778,
+    "skipped_unrelated_or_invalid": 86,
+    "duplicate_events": 0
+  },
+  "files": {
+    "legacy-synthetic/README.md": {
+      "size_bytes": 163,
+      "sha256": "bcb49c7e98ddd42a6bafc4666f5bf359b377f50df93154f31a260905ec6b5e62"
+    },
+    "legacy-synthetic/ground_truth.csv": {
+      "size_bytes": 145121,
+      "sha256": "a88be8fac37ce1de6682e1e4df9c8198a1aa2cc5e2f6d7920faa6961181fac08"
+    },
+    "legacy-synthetic/manifest.json": {
+      "size_bytes": 549,
+      "sha256": "fa82e42ee12aaa34eed1c7639ddac3e2a54bacb28951bec3f699898ca99ce361"
+    },
+    "legacy-synthetic/synthetic_events.jsonl": {
+      "size_bytes": 625069,
+      "sha256": "65ae5acef357dda6f45cd888ce9620dc1c0ffcb1e4cf8f762d947ea5b390860a"
+    },
+    "real/README.md": {
+      "size_bytes": 1017,
+      "sha256": "0f4fcd9ededd88fc564acd554d404b5ea6b5fac408a36db91348f464240a76d4"
+    },
+    "real/all_sanitized_minio_events.jsonl": {
+      "size_bytes": 244496,
+      "sha256": "3107482927eb376874dde7b0dfc8a11912ca8bea7a29fd7312c91103f918502c"
+    },
+    "real/pilot01/README.md": {
+      "size_bytes": 1017,
+      "sha256": "98f2a79e4f70b9ece5cfd7a0e14a6dbf146cdf6b738836dd94dee82438813c3e"
+    },
+    "real/pilot01/episode_plan.json": {
+      "size_bytes": 150647,
+      "sha256": "03ebd58cf5560ad7cb01866e511be3ef1027445b8a614ab7ce55f0ee5dbf6705"
+    },
+    "real/pilot01/ground_truth.csv": {
+      "size_bytes": 18612,
+      "sha256": "66250bd5d06d5cd7cd5568d83fdb76c9f1ede071d3540c4ec9d2e793d7a20e85"
+    },
+    "real/pilot01/handoff/events.jsonl": {
+      "size_bytes": 105504,
+      "sha256": "df434ccc5179658764b1e0e94621e1a9df17ea249f8ca4cf21c4e5d347b825b5"
+    },
+    "real/pilot01/handoff/ground_truth.csv": {
+      "size_bytes": 32740,
+      "sha256": "49d31a435c7fb537d3ed2ed71464ecacdb85ec77cff4a52cd80df9dfa02f9c4f"
+    },
+    "real/pilot01/handoff/quality_report.json": {
+      "size_bytes": 622,
+      "sha256": "7dcc4b48dcea292c219fc69d99a0a855b3299e733f6492d037665ec634ad9e8a"
+    },
+    "real/pilot01/handoff/windows_features.csv": {
+      "size_bytes": 2658,
+      "sha256": "641b6af4b036fc1cd47e40dd4b4de706667e8ca2432794ec87de8a3d410c4805"
+    },
+    "real/pilot01/handoff/windows_ground_truth.csv": {
+      "size_bytes": 3347,
+      "sha256": "1607927f0700d5d83ad8eb9a7ecf4e875920be7db662ae8def8e6101a3adf571"
+    },
+    "real/pilot01/start_time.json": {
+      "size_bytes": 126,
+      "sha256": "07d27935b88e6c65ebbfa3e51192a05a62a44ea6d3958500b8efea55da979501"
+    },
+    "real/real_run_01/handoff/episodes_features.csv": {
+      "size_bytes": 501,
+      "sha256": "6a3531c4521bcac639772769021e9c2b2a5f462e7fcf0f81aa0e1df39322bf43"
+    },
+    "real/real_run_01/handoff/episodes_ground_truth.csv": {
+      "size_bytes": 388,
+      "sha256": "2ad45faec8e7d1c812256bce9ded4303321098a3f4b2c73ba8729c64cfae24fa"
+    },
+    "real/real_run_01/handoff/events.jsonl": {
+      "size_bytes": 37867,
+      "sha256": "9763e2b7abb2d0b4f85d0b148fe4aee79f05fb2b0172fc114d42c042960b853a"
+    },
+    "real/real_run_01/handoff/ground_truth.csv": {
+      "size_bytes": 13971,
+      "sha256": "228e66a64be2644b52eea4da5a5777d12df9b2e40168669628d6df6778c2af66"
+    },
+    "real/real_run_01/handoff/quality_report.json": {
+      "size_bytes": 600,
+      "sha256": "4c016af2719fd017dfda824338e501a7391e32829c82283e4b68b3dfa6ffc472"
+    },
+    "real/real_run_01/request_manifest.csv": {
+      "size_bytes": 31613,
+      "sha256": "040ac2a15be5cc9fe2bb3c1d8f4cb4e1ed0916977826250541be81d39e3ea75f"
+    },
+    "real/real_run_01/run_manifest.json": {
+      "size_bytes": 305,
+      "sha256": "dfa9846c4fcbd63920fa42ddb9e1044ec68e5428e3b517295070ca3d2e571f50"
+    },
+    "real/smoke01/episode_plan.json": {
+      "size_bytes": 2682,
+      "sha256": "55536c1c776491c349a3495824c3cf186acaa6c31e9d2d6f28bbe6daea7582f8"
+    },
+    "real/smoke01/handoff/episodes_features.csv": {
+      "size_bytes": 332,
+      "sha256": "3e178250b0b594eb927a0842fd3a9e2947a4c8867f7185d02ee572115e7892b5"
+    },
+    "real/smoke01/handoff/episodes_ground_truth.csv": {
+      "size_bytes": 203,
+      "sha256": "ee8bce9100815873959c3f3447170cb887fb93fabaf22c196f353f7c591b1ffd"
+    },
+    "real/smoke01/handoff/events.jsonl": {
+      "size_bytes": 2809,
+      "sha256": "67256afd62c7d90e3fe3c869874b55aa6fd173a0fed4a68c62fbc777e0298d95"
+    },
+    "real/smoke01/handoff/ground_truth.csv": {
+      "size_bytes": 921,
+      "sha256": "b4d90215f65c9afe9de64770c8aa9523184f239a2cefe493e4ece1e16913b8f0"
+    },
+    "real/smoke01/handoff/quality_report.json": {
+      "size_bytes": 582,
+      "sha256": "aaff190b460880256169cc0174333d571972d02a8d70d34aaaa32a75d2df5502"
+    },
+    "real/smoke01/request_manifest.csv": {
+      "size_bytes": 13522,
+      "sha256": "bf0b09b9e7ef622491adde7575da60f22cb0c6e197dd63fd34073422aa7d69bd"
+    },
+    "real/smoke01/start_time.json": {
+      "size_bytes": 138,
+      "sha256": "8b9a22f6b4ba112635831f425411d2bde8c3118420bf995e336246ec75899593"
+    }
+  }
+}

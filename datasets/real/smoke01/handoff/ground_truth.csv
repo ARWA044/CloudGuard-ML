@@ -1,0 +1,10 @@
+event_id,label,scenario_id,episode_id
+8eddebce-ad5e-495c-b74a-76ebf8c24e10_18F200684AF311E4,0,routine_public,smoke01-w0000-employee
+8eddebce-ad5e-495c-b74a-76ebf8c24e10_18F200684CDD806A,0,routine_public,smoke01-w0000-employee
+8eddebce-ad5e-495c-b74a-76ebf8c24e10_18F200684DD22E66,0,routine_public,smoke01-w0000-employee
+8eddebce-ad5e-495c-b74a-76ebf8c24e10_18F20068545A4516,0,routine_public,smoke01-w0000-external-user
+8eddebce-ad5e-495c-b74a-76ebf8c24e10_18F2006857730ACE,0,routine_public,smoke01-w0000-external-user
+8eddebce-ad5e-495c-b74a-76ebf8c24e10_18F2006858CEB204,0,routine_public,smoke01-w0000-external-user
+8eddebce-ad5e-495c-b74a-76ebf8c24e10_18F200685A179B3D,0,routine_public,smoke01-w0000-finance-user
+8eddebce-ad5e-495c-b74a-76ebf8c24e10_18F200685AC3D26E,0,routine_public,smoke01-w0000-finance-user
+8eddebce-ad5e-495c-b74a-76ebf8c24e10_18F200685B887C6E,0,routine_public,smoke01-w0000-finance-user

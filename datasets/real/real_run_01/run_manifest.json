@@ -1,0 +1,11 @@
+{
+  "source": "real_minio_s3_operations",
+  "seed": 42,
+  "run_id": "01",
+  "rounds": 1,
+  "interval_seconds": 0,
+  "round_pause_seconds": 0,
+  "events_attempted": 121,
+  "successful_s3_reads": 109,
+  "note": "Labels represent controlled scenario intent; timestamps are real wall-clock UTC."
+}

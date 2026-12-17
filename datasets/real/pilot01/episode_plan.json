@@ -1,0 +1,5506 @@
+{
+  "run_id": "pilot01",
+  "seed": 42,
+  "window_seconds": 300,
+  "windows": 100,
+  "people_per_window": 3,
+  "episodes": [
+    {
+      "window_index": 0,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0000-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0000-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0000-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 1,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0001-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0001-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0001-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 2,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0002-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0002-finance-user",
+          "user": "finance-user",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0002-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 3,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0003-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0003-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0003-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 4,
+      "episodes": [
+        {
+          "scenario_id": "routine_finance",
+          "episode_id": "pilot01-w0004-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0004-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0004-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 5,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0005-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0005-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "finance_burst",
+          "episode_id": "pilot01-w0005-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 6,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0006-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0006-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0006-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 7,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0007-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0007-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0007-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 8,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0008-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0008-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0008-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 9,
+      "episodes": [
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0009-finance-user",
+          "user": "finance-user",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0009-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0009-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 10,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0010-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0010-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_finance",
+          "episode_id": "pilot01-w0010-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 11,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0011-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0011-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0011-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 12,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0012-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "finance_burst",
+          "episode_id": "pilot01-w0012-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0012-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 13,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0013-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0013-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0013-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 14,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0014-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0014-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0014-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 15,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0015-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0015-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0015-finance-user",
+          "user": "finance-user",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 16,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0016-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0016-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0016-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 17,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0017-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "routine_finance",
+          "episode_id": "pilot01-w0017-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0017-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 18,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0018-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0018-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0018-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 19,
+      "episodes": [
+        {
+          "scenario_id": "finance_burst",
+          "episode_id": "pilot01-w0019-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0019-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0019-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 20,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0020-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0020-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0020-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 21,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0021-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0021-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0021-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 22,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0022-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0022-finance-user",
+          "user": "finance-user",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0022-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 23,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0023-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0023-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0023-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 24,
+      "episodes": [
+        {
+          "scenario_id": "routine_finance",
+          "episode_id": "pilot01-w0024-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0024-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0024-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 25,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0025-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0025-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "finance_burst",
+          "episode_id": "pilot01-w0025-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 26,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0026-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0026-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0026-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 27,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0027-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0027-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0027-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 28,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0028-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0028-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0028-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 29,
+      "episodes": [
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0029-finance-user",
+          "user": "finance-user",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0029-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0029-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 30,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0030-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0030-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_finance",
+          "episode_id": "pilot01-w0030-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 31,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0031-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0031-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0031-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 32,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0032-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "finance_burst",
+          "episode_id": "pilot01-w0032-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0032-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 33,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0033-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0033-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0033-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 34,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0034-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0034-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0034-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 35,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0035-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0035-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0035-finance-user",
+          "user": "finance-user",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 36,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0036-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0036-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0036-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 37,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0037-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "routine_finance",
+          "episode_id": "pilot01-w0037-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0037-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 38,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0038-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0038-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0038-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 39,
+      "episodes": [
+        {
+          "scenario_id": "finance_burst",
+          "episode_id": "pilot01-w0039-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0039-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0039-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 40,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0040-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0040-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0040-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 41,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0041-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0041-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0041-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 42,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0042-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0042-finance-user",
+          "user": "finance-user",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0042-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 43,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0043-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0043-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0043-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 44,
+      "episodes": [
+        {
+          "scenario_id": "routine_finance",
+          "episode_id": "pilot01-w0044-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0044-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0044-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 45,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0045-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0045-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "finance_burst",
+          "episode_id": "pilot01-w0045-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 46,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0046-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0046-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0046-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 47,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0047-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0047-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0047-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 48,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0048-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0048-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0048-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 49,
+      "episodes": [
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0049-finance-user",
+          "user": "finance-user",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0049-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0049-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 50,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0050-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0050-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_finance",
+          "episode_id": "pilot01-w0050-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 51,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0051-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0051-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0051-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 52,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0052-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "finance_burst",
+          "episode_id": "pilot01-w0052-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0052-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 53,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0053-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0053-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0053-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 54,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0054-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0054-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0054-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 55,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0055-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0055-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0055-finance-user",
+          "user": "finance-user",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 56,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0056-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0056-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0056-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 57,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0057-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "routine_finance",
+          "episode_id": "pilot01-w0057-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0057-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 58,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0058-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0058-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0058-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 59,
+      "episodes": [
+        {
+          "scenario_id": "finance_burst",
+          "episode_id": "pilot01-w0059-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0059-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0059-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 60,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0060-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0060-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0060-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 61,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0061-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0061-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0061-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 62,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0062-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0062-finance-user",
+          "user": "finance-user",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0062-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 63,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0063-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0063-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0063-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 64,
+      "episodes": [
+        {
+          "scenario_id": "routine_finance",
+          "episode_id": "pilot01-w0064-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0064-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0064-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 65,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0065-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0065-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "finance_burst",
+          "episode_id": "pilot01-w0065-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 66,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0066-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0066-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0066-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 67,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0067-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0067-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0067-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 68,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0068-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0068-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0068-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 69,
+      "episodes": [
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0069-finance-user",
+          "user": "finance-user",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0069-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0069-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 70,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0070-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0070-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_finance",
+          "episode_id": "pilot01-w0070-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 71,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0071-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0071-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0071-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 72,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0072-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "finance_burst",
+          "episode_id": "pilot01-w0072-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0072-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 73,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0073-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0073-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0073-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 74,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0074-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0074-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0074-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 75,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0075-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0075-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0075-finance-user",
+          "user": "finance-user",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 76,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0076-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0076-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0076-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 77,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0077-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "routine_finance",
+          "episode_id": "pilot01-w0077-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0077-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 78,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0078-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0078-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0078-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 79,
+      "episodes": [
+        {
+          "scenario_id": "finance_burst",
+          "episode_id": "pilot01-w0079-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0079-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0079-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 80,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0080-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0080-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0080-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 81,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0081-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0081-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0081-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 82,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0082-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0082-finance-user",
+          "user": "finance-user",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0082-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 83,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0083-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0083-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0083-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 84,
+      "episodes": [
+        {
+          "scenario_id": "routine_finance",
+          "episode_id": "pilot01-w0084-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0084-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0084-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 85,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0085-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0085-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "finance_burst",
+          "episode_id": "pilot01-w0085-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 86,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0086-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0086-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0086-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 87,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0087-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0087-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0087-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 88,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0088-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0088-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0088-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 89,
+      "episodes": [
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0089-finance-user",
+          "user": "finance-user",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0089-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0089-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 90,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0090-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0090-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_finance",
+          "episode_id": "pilot01-w0090-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 91,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0091-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0091-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0091-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 92,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0092-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "finance_burst",
+          "episode_id": "pilot01-w0092-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0092-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 93,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0093-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-01.bin",
+            "cg-lab-01.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0093-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-04.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0093-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 94,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0094-finance-user",
+          "user": "finance-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0094-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-04.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0094-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-07.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 95,
+      "episodes": [
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0095-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_public",
+          "episode_id": "pilot01-w0095-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0095-finance-user",
+          "user": "finance-user",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 96,
+      "episodes": [
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0096-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "routine_sensitive",
+          "episode_id": "pilot01-w0096-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0096-employee",
+          "user": "employee",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 97,
+      "episodes": [
+        {
+          "scenario_id": "public_burst",
+          "episode_id": "pilot01-w0097-external-user",
+          "user": "external-user",
+          "bucket": "public",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-01.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-01.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "routine_finance",
+          "episode_id": "pilot01-w0097-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0097-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-02.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 0
+        }
+      ]
+    },
+    {
+      "window_index": 98,
+      "episodes": [
+        {
+          "scenario_id": "authorized_backup",
+          "episode_id": "pilot01-w0098-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 0
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0098-employee",
+          "user": "employee",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-01.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "denied_probe",
+          "episode_id": "pilot01-w0098-external-user",
+          "user": "external-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "window_index": 99,
+      "episodes": [
+        {
+          "scenario_id": "finance_burst",
+          "episode_id": "pilot01-w0099-finance-user",
+          "user": "finance-user",
+          "bucket": "finance",
+          "objects": [
+            "cg-lab-06.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-06.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-05.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-06.bin",
+            "cg-lab-07.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0099-backup-service",
+          "user": "backup-service",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-05.bin",
+            "cg-lab-07.bin",
+            "cg-lab-06.bin",
+            "cg-lab-02.bin",
+            "cg-lab-04.bin",
+            "cg-lab-03.bin",
+            "cg-lab-01.bin",
+            "cg-lab-08.bin",
+            "cg-lab-04.bin",
+            "cg-lab-08.bin",
+            "cg-lab-05.bin",
+            "cg-lab-02.bin"
+          ],
+          "label": 1
+        },
+        {
+          "scenario_id": "sensitive_burst",
+          "episode_id": "pilot01-w0099-manager",
+          "user": "manager",
+          "bucket": "confidentiel",
+          "objects": [
+            "cg-lab-07.bin",
+            "cg-lab-08.bin",
+            "cg-lab-03.bin",
+            "cg-lab-05.bin",
+            "cg-lab-04.bin",
+            "cg-lab-05.bin",
+            "cg-lab-03.bin",
+            "cg-lab-07.bin",
+            "cg-lab-07.bin",
+            "cg-lab-02.bin",
+            "cg-lab-08.bin",
+            "cg-lab-08.bin"
+          ],
+          "label": 1
+        }
+      ]
+    }
+  ],
+  "source": "real_minio_s3_getobject",
+  "label_definition": "controlled scenario intent; not observed maliciousness"
+}
