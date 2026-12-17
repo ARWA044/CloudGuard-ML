@@ -1,0 +1,6 @@
+episode_id,user,label,scenario_id
+run01-round000-authorized_backup,backup-service,0,authorized_backup
+run01-round000-routine_finance,finance-user,0,routine_finance
+run01-round000-routine_public,employee,0,routine_public
+run01-round000-unauthorized_sensitive_reads,external-user,1,unauthorized_sensitive_reads
+run01-round000-unusual_sensitive_reads,manager,1,unusual_sensitive_reads

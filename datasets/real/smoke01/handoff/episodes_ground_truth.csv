@@ -1,0 +1,4 @@
+episode_id,user,label,scenario_id
+smoke01-w0000-employee,employee,0,routine_public
+smoke01-w0000-external-user,external-user,0,routine_public
+smoke01-w0000-finance-user,finance-user,0,routine_public

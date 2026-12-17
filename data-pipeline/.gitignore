@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+# ALL generated samples (including nested pilot01, smoke01, runs and credentials)
+/data/*
+!/data/.gitignore

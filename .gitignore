@@ -23,3 +23,23 @@ __pycache__/
 backups/
 /infrastructure/.wazuh-setup-*/
 /reports/
+
+# Member 2 runtime and handoff (private)
+/data-pipeline/data/*
+!/data-pipeline/data/.gitignore
+/infrastructure/shared/logs/*
+!/infrastructure/shared/logs/.gitignore
+*.bak
+*.tmp
+*.log
+/infrastructure/wazuh-setup/ossec-runtime-backup.conf
+
+# Never track private source archives or secrets
+*.zip
+*.pem
+*.p12
+*.pfx
+*.sqlite
+/local-private-backups/
+
+/data-pipeline/data/
