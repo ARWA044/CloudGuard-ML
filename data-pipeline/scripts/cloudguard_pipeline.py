@@ -155,6 +155,7 @@ def main():
     p.add_argument('--mode',choices=['smoke','collect','existing'],default='smoke')
     p.add_argument('--run-id',default='team-smoke')
     p.add_argument('--windows',type=int,default=None)
+    p.add_argument('--people-per-window',type=int,default=3)
     p.add_argument('--existing-run',type=Path,help='Existing run directory for --mode existing')
     p.add_argument('--skip-wazuh-config',action='store_true')
     p.add_argument('--skip-fixtures',action='store_true')
@@ -163,6 +164,8 @@ def main():
         a.windows = 2 if a.mode == 'smoke' else 10
     if a.windows < 1:
         p.error('--windows must be positive')
+    if not 1 <= a.people_per_window <= 5:
+        p.error('--people-per-window must be between 1 and 5')
     if a.mode == 'existing' and not a.existing_run:
         p.error('--existing-run required for --mode existing')
     folder = (a.existing_run if a.mode=='existing' else ROOT/'data-pipeline/data/runs'/a.run_id).resolve()
@@ -209,7 +212,8 @@ def main():
             try:
                 quick_test_audit()
                 run([sys.executable,ROOT/'data-pipeline/scripts/run_scheduled_activity.py',
-                     '--mode',a.mode,'--run-id',a.run_id,'--windows',str(a.windows),'--output',folder])
+                     '--mode',a.mode,'--run-id',a.run_id,'--windows',str(a.windows),
+                     '--people-per-window',str(a.people_per_window),'--output',folder])
             finally:
                 stop.set(); thread.join(timeout=20)
             if errors:
