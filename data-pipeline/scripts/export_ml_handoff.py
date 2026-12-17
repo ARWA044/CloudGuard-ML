@@ -22,6 +22,13 @@ def window_utc(ts):
     return datetime.fromtimestamp(start, timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
+def make_window_id(window_start_utc, user):
+    """Stable account-window identifier; no label or scenario information."""
+    if not user or not window_start_utc.endswith('Z'):
+        raise ValueError('Invalid account window key')
+    return window_start_utc.replace('-', '').replace(':', '') + '__' + user
+
+
 def export(raw_path, manifest_path, output_dir, *, mode="collect"):
     output_dir.mkdir(parents=True, exist_ok=True)
     manifest = {}
@@ -76,10 +83,10 @@ def export(raw_path, manifest_path, output_dir, *, mode="collect"):
         key = (window_utc(event['timestamp']), event['user']) if mode == 'collect' else (row['episode_id'], event['user'])
         groups[key].append((event,row))
     time_field = 'window_start_utc' if mode == 'collect' else 'episode_id'
-    window_fields = [time_field,'user','request_count','successful_requests',
+    window_fields = (['window_id'] if mode == 'collect' else []) + [time_field,'user','request_count','successful_requests',
                      'failed_requests','get_count','head_count','put_count','delete_count',
                      'bytes_downloaded','unique_objects']
-    label_fields = [time_field,'user','label','scenario_id'] + ([] if time_field == 'episode_id' else ['episode_id'])
+    label_fields = (['window_id'] if mode == 'collect' else []) + [time_field,'user','label','scenario_id'] + ([] if time_field == 'episode_id' else ['episode_id'])
     prefix = 'windows' if mode == 'collect' else 'episodes'
     with (output_dir/f'{prefix}_features.csv').open('w',newline='',encoding='utf-8') as wf, \
          (output_dir/f'{prefix}_ground_truth.csv').open('w',newline='',encoding='utf-8') as wl:
@@ -92,7 +99,8 @@ def export(raw_path, manifest_path, output_dir, *, mode="collect"):
             if len(intents) != 1:
                 raise ValueError(f'Multiple episodes within one user/window: {user} {start}')
             lab,scenario,episode = next(iter(intents))
-            features.writerow({time_field:start,'user':user,
+            window_ident = {'window_id': make_window_id(start, user)} if mode == 'collect' else {}
+            features.writerow({**window_ident, time_field:start,'user':user,
                 'request_count':len(es),
                 'successful_requests':sum(e['status']=='success' for e in es),
                 'failed_requests':sum(e['status']=='failure' for e in es),
@@ -102,7 +110,7 @@ def export(raw_path, manifest_path, output_dir, *, mode="collect"):
                 'delete_count':sum(e['operation']=='DeleteObject' for e in es),
                 'bytes_downloaded':sum(e['bytes_transferred'] for e in es if e['operation']=='GetObject'),
                 'unique_objects':len({(e['bucket'],e['object']) for e in es})})
-            labels.writerow({**{time_field:start,'user':user,'label':lab, 'scenario_id':scenario},
+            labels.writerow({**window_ident, **{time_field:start,'user':user,'label':lab, 'scenario_id':scenario},
                              **({} if time_field == 'episode_id' else {'episode_id':episode})})
     counts = dict(Counter(row['label'] for _,row in rows))
     quality = {'mode':mode,'source':'real MinIO S3 audit from controlled lab scenarios',
