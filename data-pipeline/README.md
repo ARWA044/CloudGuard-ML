@@ -8,12 +8,16 @@
 
 The script checks that the preinstalled **MinIO and Wazuh** are running, starts a private local audit collector if missing, enables the MinIO webhook, checks/apply Wazuh Manager JSON and Filebeat archive settings, creates fictional variable-sized test objects if missing, performs **real S3 requests**, streams **sanitized append-only events** to Wazuh, and exports an ML handoff by request ID. Install prerequisites and provision MinIO IAM once using infrastructure's documented setup; this script does **not** install Docker or replace setup.sh.
 
+## How to use existing published data without Docker
+
+Run `python data-pipeline/scripts/verify_published_datasets.py` from the repository root. This validates the 334-record reconstructed request manifest and **replays all 43 pilot windows from sanitized events**. No new requests, MinIO credentials, Wazuh, or containers required. See `datasets/real/pilot01/README.md` for the distinction between reconstructed evidence and the original 533-row manifest. The historical 199 rows without request IDs are not fabricated.
+
 ## How to run
 
 | Goal | One command | Result |
 |---|---|---|
 | End-to-end quick test | `.\infrastructure\scripts\cloudguard.ps1 -Mode smoke -RunId smoke-02` | Real S3 events over compressed test episodes; **NOT** proper five-minute ML observations |
-| Real chronological sample | `.\infrastructure\scripts\cloudguard.ps1 -Mode collect -RunId study-01 -Windows 10` | ~50 minutes for 10 real five-minute windows; no fabricated timestamps |
+| Real chronological sample | `.\infrastructure\scripts\cloudguard.ps1 -Mode collect -RunId study-01 -Windows 10 -PeoplePerWindow 5` | ~50 minutes for 10 real five-minute windows; no fabricated timestamps |
 | Export a partial/current run | `.\infrastructure\scripts\cloudguard.ps1 -Mode existing -ExistingRun data-pipeline/data/pilot01` | Export and forward existing raw audit data without new S3 activity |
 
 **Existing `pilot01`:** after you end the 100-window process with `Ctrl+C`, use `-Mode existing`. Keep `data-pipeline/data/pilot01` and the raw audit file. Do **not** restart the same run and expect elapsed windows to be recovered. Use a new run ID for subsequent experiments.
@@ -28,7 +32,7 @@ A run exports to `data-pipeline/data/runs/<run-id>/handoff/` (or the existing ru
 |---|---|---|
 | `events.jsonl` | M3 | Only **matched real MinIO audit events**, canonical fields, **no labels** |
 | `ground_truth.csv` | M3 / M5 | `event_id,label,scenario_id,episode_id`, join by `event_id` only |
-| `windows_features.csv` + `windows_ground_truth.csv` | M3 | Five-minute per-account feature table + labels (**collect mode only**) |
+| `windows_features.csv` + `windows_ground_truth.csv` | M3 | Five-minute per-account features + separate labels joined by `window_id` (**collect mode only**; never train on identifier) |
 | `episodes_features.csv` + `episodes_ground_truth.csv` | M3 integration test only | Smoke-mode episode aggregates; **not 5-min independent windows** |
 | `quality_report.json` | M3/M4/M5 | matched/missing request IDs, counts, class distribution, evidence limitations |
 | `infrastructure/shared/logs/minio-audit.jsonl` | M4/Wazuh | **All sanitized real events** sent append-only to Wazuh, including unlabelled support operations |
