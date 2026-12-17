@@ -58,7 +58,7 @@ class StreamAndHandoff(unittest.TestCase):
             self.assertEqual(feature['window_start_utc'], target['window_start_utc'])
             self.assertNotIn('label', feature)
             canonical=d/'canonical.jsonl'
-            canonical.write_text(json.dumps(normalize(raw('abc','2026-12-17T10:00:10Z')))+'\\n',encoding='utf-8')
+            canonical.write_text(json.dumps(normalize(raw('abc','2026-12-17T10:00:10Z')))+'\n',encoding='utf-8')
             replay=export(canonical,m,d/'replay',mode='collect',input_kind='canonical')
             self.assertEqual(replay['matched_events'],1)
             with (d/'replay/windows_features.csv').open(newline='') as f:
