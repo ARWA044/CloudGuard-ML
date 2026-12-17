@@ -29,7 +29,7 @@ def make_window_id(window_start_utc, user):
     return window_start_utc.replace('-', '').replace(':', '') + '__' + user
 
 
-def export(raw_path, manifest_path, output_dir, *, mode="collect"):
+def export(raw_path, manifest_path, output_dir, *, mode="collect", input_kind="raw"):
     output_dir.mkdir(parents=True, exist_ok=True)
     manifest = {}
     attempted = 0
@@ -51,10 +51,23 @@ def export(raw_path, manifest_path, output_dir, *, mode="collect"):
                 continue
             try:
                 record = json.loads(line)
-                event = normalize(record)
-                if event is None:
-                    continue
-                req = record.get('requestID')
+                if input_kind == 'canonical':
+                    if not isinstance(record, dict):
+                        raise ValueError('Expected canonical JSON object')
+                    allowed = {'event_id', 'timestamp', 'user', 'operation', 'bucket',
+                               'object', 'bytes_transferred', 'status', 'source_ip', 'source'}
+                    required = allowed - {'source_ip'}
+                    if not required.issubset(record) or set(record) - allowed:
+                        raise ValueError('Unexpected canonical fields (possible labels/secrets)')
+                    event = record
+                    if '_' not in event['event_id']:
+                        raise ValueError('Malformed canonical event ID')
+                    req = event['event_id'].rsplit('_', 1)[-1]
+                else:
+                    event = normalize(record)
+                    if event is None:
+                        continue
+                    req = record.get('requestID')
             except (ValueError, TypeError, KeyError, UnicodeDecodeError):
                 invalid += 1
                 continue
@@ -133,8 +146,10 @@ def main():
     p.add_argument('--manifest',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--mode',choices=['collect','smoke'],default='collect')
+    p.add_argument('--input-kind',choices=['raw','canonical'],default='raw',
+                   help='canonical permits a safe replay from published sanitized events')
     a=p.parse_args()
-    export(a.raw,a.manifest,a.out,mode=a.mode)
+    export(a.raw,a.manifest,a.out,mode=a.mode,input_kind=a.input_kind)
 
 if __name__=='__main__':
     main()
