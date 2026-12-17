@@ -23,7 +23,7 @@ security monitoring, data engineering and machine learning.
 | M4 — Security monitoring | [778 sanitized audit events](datasets/real/all_sanitized_minio_events.jsonl) | Develop detection rules; Wazuh installation needed only for live SIEM experiments |
 | M5 — Evaluation | [Pilot quality report](datasets/real/pilot01/handoff/quality_report.json) + [event labels](datasets/real/pilot01/handoff/ground_truth.csv) | Validate labels, matching and baseline metrics |
 
-All historical experiments are documented in [datasets/real/README.md](datasets/real/README.md); [docs/TEAM-HANDOFF.md](docs/TEAM-HANDOFF.md) gives exact team entry points. Dataset labels describe **scripted scenario intent**, not independently proven compromises. The pilot is too small for reliable final performance claims. Do not train on labels, scenario IDs, episode IDs, or other future information.
+All historical experiments are documented in [datasets/real/README.md](datasets/real/README.md); [docs/TEAM-HANDOFF.md](docs/TEAM-HANDOFF.md) gives exact team entry points. Dataset labels describe **scripted scenario intent**, not independently proven compromises. The pilot is too small for reliable final performance claims. Do not train on labels, scenario IDs, episode IDs, the identifier `window_id`, or other future information.
 
 ### Reproduce data collection on Windows (optional)
 
@@ -40,7 +40,7 @@ For 10 actual five-minute windows (roughly 50 minutes), use `-Mode collect -RunI
 
 ### Reproducibility caveat
 
-The archived pilot handoff includes **334 matched events**, but its original `pilot01/request_manifest.csv` is absent from this repository. The report records 533 source manifest rows, **334 with request IDs and 199 without**, so only 334 rows were eligible for the verified audit-to-label join. The original manifest and raw signed HTTP audit are private. See [pilot01 notes](datasets/real/pilot01/README.md).
+The historical source `pilot01/request_manifest.csv` (533 rows) is absent from the archive, but [the reconstructed manifest](datasets/real/pilot01/request_manifest_reconstructed.csv) contains **334 request-ID-verified records**. The other 199 source rows did not have request IDs and are not reconstructed. The [offline verifier](data-pipeline/scripts/verify_published_datasets.py) checks the 334-event join and reproduces the 43 window feature/label rows from sanitized data; this does not replace an independent raw-audit verification. The original signed HTTP audit stays private. See [pilot notes](datasets/real/pilot01/README.md).
 
 ## Architecture
 
