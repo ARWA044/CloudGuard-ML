@@ -39,10 +39,55 @@ def docker_running(container):
     return proc.returncode == 0 and proc.stdout.strip() == 'true'
 
 
+def _host_path(path):
+    """Normalize Windows and Docker Desktop bind-source spellings for comparison."""
+    s = str(path).replace('\\', '/').lower().rstrip('/')
+    for prefix in ('/run/desktop/mnt/host/', '/host_mnt/'):
+        if s.startswith(prefix):
+            s = s[len(prefix):]
+            if len(s) >= 2 and s[1] == '/':
+                s = s[0] + ':' + s[1:]
+            break
+    return s
+
+
+def check_mount(container, expected):
+    """Fail closed if a live container points to a different checkout.
+
+    A second checkout may generate valid MinIO requests but never see the
+    collector's raw events or Wazuh's forwarded JSONL.
+    """
+    proc = run(['docker', 'inspect', container], quiet=True, check=False)
+    if proc.returncode != 0:
+        raise RuntimeError(f'Cannot inspect Docker container {container}; check deployment.')
+    try:
+        mounts = json.loads(proc.stdout)[0]['Mounts']
+    except (ValueError, IndexError, KeyError, TypeError):
+        raise RuntimeError(f'Invalid Docker mount metadata for {container}')
+    target = _host_path(expected.resolve())
+    sources = [_host_path(m.get('Source', '')) for m in mounts if m.get('Type') == 'bind']
+    if target not in sources:
+        raise RuntimeError(
+            f'Docker bind-mount MISMATCH for {container}. Expected host path: {expected.resolve()}. '
+            f'Actual bind sources: {sources}. Use the checkout already mounted by Docker '
+            'or explicitly reconfigure the containers; no activity was generated.'
+        )
+    print(f'[OK] {container} bind mount matches current checkout.', flush=True)
+
+
+def preflight_mounts():
+    """Check existing live mounts before creating new containers or requests."""
+    if docker_running(COLLECTOR):
+        check_mount(COLLECTOR, ROOT / 'data-pipeline')
+    if docker_running(MANAGER):
+        check_mount(MANAGER, ROOT / 'infrastructure/shared/logs')
+
+
 def ensure_collector():
     if not docker_running(MINIO):
         raise RuntimeError(f'MinIO container not running: {MINIO}. Run existing infrastructure setup first.')
     if docker_running(COLLECTOR):
+        check_mount(COLLECTOR, ROOT / 'data-pipeline')
         print('[OK] Audit collector already running.',flush=True)
         return
     # Refuse name collision with stopped container; never delete it silently.
@@ -58,6 +103,7 @@ def ensure_collector():
          '--output','/work/data/raw_minio_audit.jsonl'])
     if not docker_running(COLLECTOR):
         raise RuntimeError('Audit collector failed to start; inspect docker logs.')
+    check_mount(COLLECTOR, ROOT / 'data-pipeline')
 
 
 def ensure_audit_hook():
@@ -73,6 +119,7 @@ def ensure_audit_hook():
 def wazuh_ready():
     if not docker_running(MANAGER):
         raise RuntimeError('Wazuh Manager is not running. Install/start it with the existing infrastructure setup.')
+    check_mount(MANAGER, ROOT / 'infrastructure/shared/logs')
     a=run(['docker','exec',MANAGER,'sh','-c',
         "grep -q '<logall_json>yes</logall_json>' /var/ossec/etc/ossec.conf && "
         "grep -q '/var/log/cloudguard/minio-audit.jsonl' /var/ossec/etc/ossec.conf && "
@@ -121,6 +168,11 @@ def main():
     folder = (a.existing_run if a.mode=='existing' else ROOT/'data-pipeline/data/runs'/a.run_id).resolve()
     if a.mode != 'existing' and (folder/'episode_plan.json').exists():
         raise SystemExit('Run folder already exists. Use a fresh --run-id; never accidentally restart with a different schedule.')
+    try:
+        preflight_mounts()
+    except (OSError, RuntimeError, ValueError) as exc:
+        print(f'[FAILED] {exc}', file=sys.stderr)
+        return 1
     RAW.parent.mkdir(parents=True,exist_ok=True)
     WAZUH_LOG.parent.mkdir(parents=True,exist_ok=True)
     WAZUH_LOG.touch(exist_ok=True)
