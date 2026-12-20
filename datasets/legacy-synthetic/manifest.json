@@ -1,0 +1,19 @@
+{
+  "source_type": "synthetic",
+  "generator": "generate_activity.py",
+  "seed": 42,
+  "start_utc": "2026-12-01T00:00:00+00:00",
+  "windows": 200,
+  "window_minutes": 5,
+  "events": 2051,
+  "scenario_event_counts": {
+    "normal_read": 366,
+    "authorized_backup": 742,
+    "night_maintenance": 560,
+    "sensitive_access": 383,
+    "read_burst": 0
+  },
+  "logs_file": "synthetic_events.jsonl",
+  "ground_truth_file": "ground_truth.csv",
+  "warning": "Synthetic replay is not evidence of real MinIO auditing or Wazuh ingestion."
+}

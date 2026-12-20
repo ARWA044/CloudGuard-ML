@@ -1,4 +1,3 @@
-
 # CloudGuard ML
 
 Cloud security monitoring and anomaly detection using
@@ -12,6 +11,36 @@ in a cloud object storage environment.
 
 The project combines cloud infrastructure, access control,
 security monitoring, data engineering and machine learning.
+
+## Data pipeline and ready-to-use datasets
+
+**You do not need Docker or MinIO to analyze the published datasets.** Choose the `data-pipeline` branch until these changes have been reviewed and merged.
+
+| Person | Use this now | Purpose |
+|---|---|---|
+| M2 — Data Engineering | [Data pipeline and scripts](data-pipeline/README.md) | Generate real MinIO S3 activity, collect and normalize audit records |
+| M3 — Machine Learning | [Pilot features](datasets/real/pilot01/handoff/windows_features.csv) + [separate labels](datasets/real/pilot01/handoff/windows_ground_truth.csv) | Prototype a model with 43 account–five-minute observations |
+| M4 — Security monitoring | [778 sanitized audit events](datasets/real/all_sanitized_minio_events.jsonl) | Develop detection rules; Wazuh installation needed only for live SIEM experiments |
+| M5 — Evaluation | [Pilot quality report](datasets/real/pilot01/handoff/quality_report.json) + [event labels](datasets/real/pilot01/handoff/ground_truth.csv) | Validate labels, matching and baseline metrics |
+
+All historical experiments are documented in [datasets/real/README.md](datasets/real/README.md); [docs/TEAM-HANDOFF.md](docs/TEAM-HANDOFF.md) gives exact team entry points. Dataset labels describe **scripted scenario intent**, not independently proven compromises. The pilot is too small for reliable final performance claims. Do not train on labels, scenario IDs, episode IDs, the identifier `window_id`, or other future information.
+
+### Reproduce data collection on Windows (optional)
+
+Provision the MinIO/Wazuh infrastructure first using the infrastructure installation documentation. Keep local `.env`, IAM credentials, raw audit events and certificates **out of Git**. In a PowerShell terminal at the project root:
+
+```powershell
+python -m pip install -r data-pipeline/requirements.txt
+python -m unittest discover -s data-pipeline/tests -v
+python data-pipeline/scripts/check_lab_paths.py
+.\infrastructure\scripts\cloudguard.ps1 -Mode smoke -RunId my-smoke-01
+```
+
+For 10 actual five-minute windows (roughly 50 minutes), use `-Mode collect -RunId pilot-new -Windows 10`. **Never start collection from a second checkout while containers bind-mount the first one.** The pipeline now refuses known mount mismatches before generating activity. A clean deployment still needs end-to-end validation on the contributor's actual Docker host.
+
+### Reproducibility caveat
+
+The historical source `pilot01/request_manifest.csv` (533 rows) is absent from the archive, but [the reconstructed manifest](datasets/real/pilot01/request_manifest_reconstructed.csv) contains **334 request-ID-verified records**. The other 199 source rows did not have request IDs and are not reconstructed. The [offline verifier](data-pipeline/scripts/verify_published_datasets.py) checks the 334-event join and reproduces the 43 window feature/label rows from sanitized data; this does not replace an independent raw-audit verification. The original signed HTTP audit stays private. See [pilot notes](datasets/real/pilot01/README.md).
 
 ## Architecture
 
@@ -32,7 +61,7 @@ flowchart TD
 ```
 
 The diagram represents the target architecture.
-Cloud log collection and ML integration are under development.
+MinIO audit collection, sanitizer, and labeled pilot handoff are implemented in `data-pipeline/`. ML models and end-to-end integration require continued team work.
 
 ## Technology Stack
 
@@ -69,13 +98,13 @@ CloudGuard-ML/
 │   ├── tests/
 │   └── docs/
 ├── data-pipeline/
+├── datasets/                   # sanitized, ready-to-use datasets
 ├── machine-learning/
 ├── wazuh-integration/
 └── evaluation-dashboard/
 ```
 
-Additional component directories will be added by
-the corresponding team members.
+Each component is owned by its designated team member. See the handoff links below.
 
 ## Infrastructure
 
@@ -112,10 +141,10 @@ be at least 262144.
 
 ## Installation
 
-Fork this repository and clone your own fork.
+Clone the repository or fork it for independent changes.
 
 ```bash
-git clone <YOUR_FORK_URL>
+git clone https://github.com/ARWA044/CloudGuard-ML.git
 cd CloudGuard-ML
 ```
 
@@ -194,9 +223,7 @@ Never include credentials or private keys in commits.
 Infrastructure components are operational on the
 initial development environment.
 
-Cloud log ingestion, machine learning integration,
-CI/CD security scanning, backup and recovery testing
-remain under development.
+The MinIO-to-Wazuh audit pipeline and pilot data exports are implemented. ML model training, full evaluation, and clean-clone end-to-end deployment validation remain team tasks.
 
 ## References
 

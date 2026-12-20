@@ -1,10 +1,13 @@
+
 import json
 import os
 import secrets
 import subprocess
+import sys
 from pathlib import Path
 
-os.chdir(Path(__file__).resolve().parents[1])
+ROOT = Path(__file__).resolve().parents[1]
+os.chdir(ROOT)
 
 users = {
     "employee": "employee-policy",
@@ -17,7 +20,9 @@ users = {
 credentials_file = Path(".iam-credentials.json")
 
 if credentials_file.exists():
-    credentials = json.loads(credentials_file.read_text())
+    credentials = json.loads(
+        credentials_file.read_text(encoding="utf-8")
+    )
 else:
     credentials = {
         user: secrets.token_hex(20)
@@ -30,26 +35,42 @@ else:
         0o600
     )
 
-    with os.fdopen(fd, "w") as file:
+    with os.fdopen(fd, "w", encoding="utf-8") as file:
         json.dump(credentials, file, indent=4)
+
 
 def mc(*args):
     result = subprocess.run(
-        ["python3", "scripts/mc_cloudguard.py", *args],
-        capture_output=True
+        [sys.executable, "scripts/mc_cloudguard.py", *args],
+        capture_output=True,
+        text=True
     )
 
     if result.returncode != 0:
-        raise SystemExit("MinIO command failed. Check configuration.")
+        details = result.stderr or result.stdout
+
+        # Do not display passwords in errors.
+        for secret in credentials.values():
+            details = details.replace(secret, "[REDACTED]")
+
+        print(f"[ERROR] MinIO command failed: {args[:3]}")
+        print(details.strip())
+        raise SystemExit(1)
+
 
 for user, policy in users.items():
 
-    mc("admin", "user", "add",
-       "cloudguard", user, credentials[user])
+    mc(
+        "admin", "user", "add",
+        "cloudguard", user, credentials[user]
+    )
 
-    mc("admin", "policy", "attach",
-       "cloudguard", policy, "--user", user)
+    mc(
+        "admin", "policy", "attach",
+        "cloudguard", policy, "--user", user
+    )
 
     print(f"[OK] {user} -> {policy}")
+
 
 print("IAM configuration completed.")

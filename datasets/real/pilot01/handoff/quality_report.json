@@ -1,0 +1,18 @@
+{
+  "mode": "collect",
+  "source": "real MinIO S3 audit from controlled lab scenarios",
+  "labels_are": "controlled scenario intent, not observed attack outcome",
+  "manifest_rows": 533,
+  "manifest_with_request_id": 334,
+  "matched_events": 334,
+  "unmatched_manifest_requests": 0,
+  "unmatched_external_audit_events": 437,
+  "invalid_audit_lines": 0,
+  "mismatched_request_fields": 0,
+  "labeled_groups": 43,
+  "event_label_counts": {
+    "0": 115,
+    "1": 219
+  },
+  "note": "Windows must represent real five-minute UTC bins. Smoke runs do not constitute independent five-minute collection periods."
+}
