@@ -1,51 +1,35 @@
+# CloudGuard-ML V2
 
-# CloudGuard ML
+CloudGuard-ML is an academic project that detects unusual access to objects in Amazon S3. The team uses AWS audit events to compare Wazuh alerts with machine learning predictions. The lab uses synthetic documents.
 
-Cloud security monitoring and anomaly detection using
-Wazuh, MinIO and Machine Learning.
+## AWS pilot
 
-## Project Overview
+The pilot runs in **eu-west-1 (Ireland)**. It includes five private S3 buckets for documents, a multi-Region CloudTrail trail, separate storage for security data, and one private EC2 instance for the security operations center (SOC). Terraform manages the infrastructure using a separate S3 backend.
 
-CloudGuard ML is an academic cybersecurity and cloud
-computing project designed to detect abnormal activities
-in a cloud object storage environment.
-
-The project combines cloud infrastructure, access control,
-security monitoring, data engineering and machine learning.
-
-## Architecture
+The hosting environment is provisioned. The diagram shows the target application flow. Dashed arrows indicate integrations that still need application code or end-to-end verification.
 
 ```mermaid
 flowchart TD
-    U[Cloud Users] --> M[MinIO Object Storage]
-    IAM[IAM Policies] --> M
-    M --> C[Audit Log Collector]
-    C --> L[Shared JSONL Logs]
-    L --> W[Wazuh Manager]
-    W --> I[Wazuh Indexer]
-    I --> D[Wazuh Dashboard]
-    I --> P[Python Data Pipeline]
-    P --> ML[Machine Learning Models]
-    ML --> S[Security Integration]
-    S --> L
-    ML --> E[Streamlit Evaluation Dashboard]
+    Scheduler[EventBridge Scheduler] -.-> Activity[Activity Lambda]
+    Activity -.-> Docs[Private S3 document buckets]
+    Docs --> Trail[CloudTrail]
+    Trail --> Raw[S3 raw logs]
+    Raw -.-> Processor[Processing Lambda]
+    Processor -.-> Clean[S3 processed logs]
+    Clean -.-> Athena[Athena]
+    Activity -.-> CW[CloudWatch Logs]
+    Processor -.-> CW
+    Raw -.-> W[Wazuh on private EC2]
+    W -.-> Index[Wazuh Indexer]
+    Index -.-> P[Python feature extraction]
+    P -.-> ML[ML models]
+    ML -.->|Predictions| W
+    ML -.-> Artifacts[S3 models and metrics]
+    Artifacts -.-> Dashboard[Streamlit evaluation]
+    Truth[S3 independent labels] -.-> Dashboard
 ```
 
-The diagram represents the target architecture.
-Cloud log collection and ML integration are under development.
-
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Docker Compose | Infrastructure deployment |
-| Wazuh 4.14.12 | Security monitoring and SIEM |
-| OpenSearch | Security event indexing |
-| MinIO | S3-compatible object storage |
-| Python | Automation and data processing |
-| Scikit-learn | Machine learning |
-| Streamlit | Evaluation and visualization |
-| GitHub | Collaboration and version control |
+The ML pipeline must extract training events from the Wazuh Indexer, including ordinary activity and alerts. Athena supports separate analysis. Keep ground-truth labels separate from input features.
 
 ## Team Responsibilities
 
@@ -57,150 +41,18 @@ Cloud log collection and ML integration are under development.
 | M4 | Wazuh Integration and Detection |
 | M5 | Evaluation and Streamlit Dashboard |
 
-## Repository Structure
+## Getting started
 
-```text
-CloudGuard-ML/
-├── infrastructure/
-│   ├── wazuh-setup/
-│   ├── minio/
-│   ├── shared/
-│   ├── scripts/
-│   ├── tests/
-│   └── docs/
-├── data-pipeline/
-├── machine-learning/
-├── wazuh-integration/
-└── evaluation-dashboard/
-```
+1. Request individual AWS access for your task and enable MFA. Never share passwords, access keys, session tokens or MFA codes.
+2. Read the [infrastructure handoff](infrastructure/README.md) for resources, integration contracts and deployment checks.
+3. Use synthetic data only. Keep secrets, state files, saved plans and raw logs out of Git.
 
-Additional component directories will be added by
-the corresponding team members.
-
-## Infrastructure
-
-The infrastructure includes:
-
-- Wazuh Single Node deployment.
-- MinIO object storage.
-- Three private storage buckets.
-- Five IAM test identities.
-- Custom access control policies.
-- Local TLS certificates.
-- Environment-based credential management.
-- Restricted network exposure.
-- Persistent Docker volumes.
-- Shared JSONL log directory.
-- Dedicated Wazuh reader account.
-- Automated IAM and RBAC validation.
-
-## Prerequisites
-
-- Linux or Windows with WSL2.
-- Docker Engine or Docker Desktop.
-- Docker Compose V2.
-- Git.
-- Python 3.
-- Bash and curl.
-- Internet access for downloading Docker images.
-
-Wazuh requires at least 4 CPU cores, 8 GB of RAM
-available to the Docker host and 50 GB of storage.
-
-The Linux kernel parameter vm.max_map_count must
-be at least 262144.
-
-## Installation
-
-Fork this repository and clone your own fork.
-
-```bash
-git clone <YOUR_FORK_URL>
-cd CloudGuard-ML
-```
-
-Check the project configuration:
-
-```bash
-bash infrastructure/scripts/setup.sh --check
-```
-
-For a fresh installation only:
-
-```bash
-bash infrastructure/scripts/setup.sh
-```
-
-The installation script generates local credentials
-and TLS certificates and initializes the infrastructure.
-
-The complete fresh installation procedure is currently
-pending end-to-end validation on a separate environment.
-
-Do not run the installer over an existing deployment.
-
-## Service Endpoints
-
-| Service | Endpoint |
-|---|---|
-| Wazuh Dashboard | https://localhost:8443 |
-| Wazuh Indexer | https://localhost:9200 |
-| Wazuh Manager API | https://localhost:55000 |
-| MinIO Console | http://localhost:9001 |
-| MinIO S3 API | http://localhost:9000 |
-
-All published ports are restricted to localhost.
-
-## Security
-
-Credentials are generated and stored locally.
-Do not commit environment files, private keys,
-generated authentication configurations or IAM credentials.
-
-The infrastructure uses dedicated accounts,
-least-privilege policies and restricted network access.
-
-MinIO currently uses HTTP within the local laboratory.
-Remote access requires additional security configuration.
+The earlier MinIO environment remains available for reference. Its local setup scripts and localhost endpoints belong to the original lab. The AWS pilot does not require every contributor to run that stack.
 
 ## Validation
 
-The following tests have been performed on the
-initial development environment:
-
-- Wazuh deployment and Dashboard access.
-- Rotation of the three main Wazuh credentials.
-- MinIO bucket creation.
-- IAM permission tests.
-- Wazuh RBAC validation with TLS verification.
-- Installation script configuration checks.
-
-A clean installation test is still required.
+The [infrastructure workflow](.github/workflows/cloudguard-infra-v2.yml) runs Terraform checks without AWS credentials. The [DevSecOps workflow](.github/workflows/devsecops.yml) checks configurations, secrets and container security. See [Actions](https://github.com/elmaataoui-ihssane/CloudGuard-ML/actions) for current results. Passing infrastructure checks alone does not verify the application pipeline.
 
 ## Collaboration
 
-Each team member must:
-
-1. Fork the repository.
-2. Create a dedicated feature branch.
-3. Implement their assigned component.
-4. Document their work.
-5. Submit a pull request to the main repository.
-
-Never include credentials or private keys in commits.
-
-## Project Status
-
-Infrastructure components are operational on the
-initial development environment.
-
-Cloud log ingestion, machine learning integration,
-CI/CD security scanning, backup and recovery testing
-remain under development.
-
-## References
-
-- https://documentation.wazuh.com/
-- https://github.com/wazuh/wazuh-docker
-- https://docs.docker.com/
-- https://github.com/minio/minio
+Use a fork and a dedicated feature branch. Document the component, its permissions and the checks performed, then open a pull request against main.
