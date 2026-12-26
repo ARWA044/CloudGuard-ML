@@ -1,0 +1,22 @@
+# Garder .terraform.lock.hcl dans Git.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+tfplan
+*.plan
+*.plan.json
+crash.log
+crash.*.log
+*.pem
+*.key
+.env
+.env.*
+.terraformrc
+terraform.rc
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json

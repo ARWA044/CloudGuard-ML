@@ -123,9 +123,9 @@ jobs:
               "/reports/$name.json" | tee "reports/$name.txt"
           }
 
-          scan wazuh-manager wazuh/wazuh-manager:4.14.11
-          scan wazuh-indexer wazuh/wazuh-indexer:4.14.11
-          scan wazuh-dashboard wazuh/wazuh-dashboard:4.14.11
+          scan wazuh-manager wazuh/wazuh-manager:4.14.12
+          scan wazuh-indexer wazuh/wazuh-indexer:4.14.12
+          scan wazuh-dashboard wazuh/wazuh-dashboard:4.14.12
           scan minio "$MINIO_IMAGE"
           scan minio-client "$MINIO_CLIENT_IMAGE"
 

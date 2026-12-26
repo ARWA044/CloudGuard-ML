@@ -1,0 +1,158 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetBucketLocation",
+        "s3:GetBucketAcl",
+        "s3:GetBucketTagging",
+        "s3:ListTagsForResource",
+        "s3:GetBucketPolicy",
+        "s3:GetBucketCORS",
+        "s3:GetBucketWebsite",
+        "s3:GetBucketVersioning",
+        "s3:GetAccelerateConfiguration",
+        "s3:GetBucketRequestPayment",
+        "s3:GetBucketLogging",
+        "s3:GetLifecycleConfiguration",
+        "s3:GetReplicationConfiguration",
+        "s3:GetEncryptionConfiguration",
+        "s3:GetBucketObjectLockConfiguration",
+        "s3:GetBucketPublicAccessBlock"
+      ],
+      "Resource": [
+        "arn:aws:s3:::cloudguard-dev-processed-7fcfe4cc85777ddf",
+        "arn:aws:s3:::cloudguard-dev-ml-7fcfe4cc85777ddf",
+        "arn:aws:s3:::cloudguard-dev-ground-truth-7fcfe4cc85777ddf"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-west-1",
+          "s3:ResourceAccount": "643220021754"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetBucketNotification"
+      ],
+      "Resource": "arn:aws:s3:::cloudguard-dev-raw-logs-7fcfe4cc85777ddf",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-west-1"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetRole",
+        "iam:GetRolePolicy",
+        "iam:ListRolePolicies",
+        "iam:ListAttachedRolePolicies",
+        "iam:ListRoleTags"
+      ],
+      "Resource": [
+        "arn:aws:iam::643220021754:role/cloudguard/v2/cloudguard-dev-v2-activity",
+        "arn:aws:iam::643220021754:role/cloudguard/v2/cloudguard-dev-v2-process",
+        "arn:aws:iam::643220021754:role/cloudguard/v2/cloudguard-dev-v2-timer"
+      ]
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogGroups"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-west-1"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "logs:ListTagsForResource",
+        "logs:ListTagsLogGroup"
+      ],
+      "Resource": [
+        "arn:aws:logs:eu-west-1:643220021754:log-group:/aws/lambda/cloudguard-dev-v2-activity",
+        "arn:aws:logs:eu-west-1:643220021754:log-group:/aws/lambda/cloudguard-dev-v2-process",
+        "arn:aws:logs:eu-west-1:643220021754:log-group:/aws/lambda/cloudguard-dev-v2-activity:*",
+        "arn:aws:logs:eu-west-1:643220021754:log-group:/aws/lambda/cloudguard-dev-v2-process:*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-west-1"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "athena:GetWorkGroup",
+        "athena:ListTagsForResource"
+      ],
+      "Resource": "arn:aws:athena:eu-west-1:643220021754:workgroup/cloudguard-dev-v2",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-west-1"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "glue:GetDatabase",
+        "glue:GetTags"
+      ],
+      "Resource": [
+        "arn:aws:glue:eu-west-1:643220021754:catalog",
+        "arn:aws:glue:eu-west-1:643220021754:database/cloudguard_dev_v2"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-west-1"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "lambda:GetFunction",
+        "lambda:GetFunctionConfiguration",
+        "lambda:GetPolicy",
+        "lambda:ListTags",
+        "lambda:ListVersionsByFunction",
+        "lambda:GetFunctionCodeSigningConfig",
+        "lambda:GetFunctionConcurrency",
+        "lambda:GetRuntimeManagementConfig"
+      ],
+      "Resource": [
+        "arn:aws:lambda:eu-west-1:643220021754:function:cloudguard-dev-v2-activity",
+        "arn:aws:lambda:eu-west-1:643220021754:function:cloudguard-dev-v2-process"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-west-1"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "scheduler:GetSchedule"
+      ],
+      "Resource": "arn:aws:scheduler:eu-west-1:643220021754:schedule/default/cloudguard-dev-v2-sample",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-west-1"
+        }
+      }
+    }
+  ]
+}

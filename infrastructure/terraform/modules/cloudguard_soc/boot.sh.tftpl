@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Exécuté une fois par cloud-init. Aucun téléchargement ni secret.
+cat > /etc/systemd/system/cloudguard-stop.service <<'SERVICE'
+[Unit]
+Description=Stop CloudGuard lab after the session
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl --no-block poweroff
+SERVICE
+cat > /etc/systemd/system/cloudguard-stop.timer <<'TIMER'
+[Unit]
+Description=CloudGuard per-boot time limit
+[Timer]
+OnBootSec=${hours}h
+AccuracySec=30s
+[Install]
+WantedBy=timers.target
+TIMER
+systemctl daemon-reload
+systemctl enable --now cloudguard-stop.timer
+# Préparation de l'indexeur. Les paquets applicatifs seront livrés séparément.
+printf '%s\n' 'vm.max_map_count=262144' > /etc/sysctl.d/90-cloudguard.conf
+sysctl -p /etc/sysctl.d/90-cloudguard.conf
+snap start --enable amazon-ssm-agent

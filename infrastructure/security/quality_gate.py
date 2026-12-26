@@ -1,5 +1,6 @@
 
 import json
+from datetime import datetime, timezone
 import os
 import subprocess
 from pathlib import Path
@@ -138,7 +139,45 @@ previous = {
     for item in baseline_data["findings"]
 }
 
-new_findings = current - previous
+EXCEPTIONS = Path(
+    "infrastructure/security/security-exceptions.json"
+)
+
+approved = set()
+today = datetime.now(timezone.utc).date()
+
+if base_sha:
+    result = subprocess.run(
+        ["git", "show", f"{base_sha}:{EXCEPTIONS}"],
+        text=True,
+        capture_output=True
+    )
+    if result.returncode == 0:
+        data = json.loads(result.stdout)
+
+        if data.get("schema_version") != 1:
+            raise SystemExit("[ERROR] Invalid exceptions schema")
+
+        for item in data["exceptions"]:
+            if item.get("status") != "approved":
+                continue
+
+            expiry = datetime.strptime(
+                item["expires"], "%Y-%m-%d"
+            ).date()
+
+            if today >= expiry:
+                print(f"[EXPIRED] {item['cve']}")
+                continue
+
+            approved.add(tuple(item[field] for field in FIELDS))
+
+accepted = (current - previous) & approved
+
+for finding in sorted(accepted):
+    print(f"[WARNING] Temporary exception: {finding[-1]}")
+
+new_findings = current - previous - approved
 known_findings = current & previous
 absent_findings = previous - current
 
@@ -165,7 +204,7 @@ if new_findings:
 
     raise SystemExit(1)
 
-print("[PASS] No new critical vulnerabilities detected")
+print("[PASS] No unapproved new critical vulnerabilities detected")
 print("[PASS] Security Quality Gate completed")
 
 raise SystemExit(0)

@@ -6,7 +6,7 @@ infra = Path(__file__).resolve().parents[1]
 upstream = infra / "wazuh-docker"
 output = infra / "wazuh-setup"
 
-version = "v4.14.11"
+version = "v4.14.12"
 
 compose = subprocess.check_output(
     [
