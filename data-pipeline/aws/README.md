@@ -7,24 +7,22 @@ Start a new branch from elmaataoui-ihssane/CloudGuard-ML main (checked at 0928aa
     python -m unittest -v
     python build.py
 
-The build writes activity.zip and process.zip to infrastructure/terraform/modules/cloudguard_audit/v2/code at the repo root. Both are also supplied prebuilt. Give M1 both packages. M1 reviews python3 infrastructure/terraform/infra.py plan wiring from the repo root with the existing state. Confirm two functions, S3 notification, Lambda permission and disabled schedule. Check existing bucket notifications before deployment. M1 handles deployment and costs. Never create duplicate triggers. Keep both archives available for subsequent Terraform plans.
+From the repository root review python infrastructure/terraform/infra.py plan simulation. This stage assumes the two Lambda functions have not been created. Rebuild both ZIPs on every checkout. Review 5 wiring resources and 18 IAM additions with the infrastructure owner. Each new policy is attached as both the grant and boundary. Review both uses before editing any policy. Preserve the previous activity role. The new runner needs PassRole authorization for deployment by the operator. Never bypass the guard. Keep scheduling disabled.
 
-## Console pilot in eu-west-1
+## After authorized deployment
 
-1. Confirm M1 has deployed cloudguard-dev-v2-activity and cloudguard-dev-v2-process. Ask for individual temporary TeamSimulation permissions. That policy alone does not grant console discovery, CloudWatch or raw bucket reads. Ask M1/M4 to verify those steps or use the CLI runner below.
-2. Lambda Test on activity with {"case":"seed"} once writes 12 small fictional files to TARGET/lab/cloudguard/m2/. It replaces only those synthetic keys. Wait until the next UTC five-minute interval. Test {"case":"review"} once. Save its returned JSON in private/labels/first.json if using the console. A console test is a smoke check. Avoid repeating seed during collection.
+Seed each of shared, finance, hr, confidential and backups once with a separate Lambda test such as {"actor":"shared","case":"seed"}. This overwrites 12 fictional lab keys per bucket. Wait for the next UTC five-minute window, then invoke {"actor":"shared","case":"review"} once. Check the function response and ground-truth labels/m2/ for an identical manifest. No labels are embedded in business keys. A failed invocation may leave partial activity without labels. Exclude those windows.
+
 3. Note one returned S3 request ID. M1 checks for the same requestID in raw AWSLogs/<account>/CloudTrail/eu-west-1/ gzip Records and request_id under processed/events/. Check both Lambda error metrics. Delivery is asynchronous. The processor accepts the five ALLOWED buckets and GetObject, PutObject, DeleteObject. It hashes actor and object identifiers, keeps absent byte counts null, and rewrites the same output key on redelivery. Deduplicate by event_id across files. Files over 16 MiB decompressed require separate review.
 4. M4 connects native Wazuh CloudTrail ingestion to raw with deletion disabled and retains normal events as well as alerts in wazuh-archives-*. Search data.aws.requestID for that same ID. Inspect one _source for data.aws.eventTime, eventID, requestID, requestParameters.key, bucketName and userIdentity. Adjust field mapping if flattened. Do not ingest processed JSON a second time. Confirm normal events appear before scaling.
 
 ## Labeled collection
 
     python -m pip install boto3 requests
-    python invoke.py YOUR_GROUND_TRUTH_BUCKET --case seed
-    python invoke.py YOUR_GROUND_TRUTH_BUCKET
+    python invoke.py --actor shared --case review
+    python invoke.py --actor finance
 
-Skip seed if already done. Run the second command once per independent slot, ideally via a local task every 15 minutes, away from five-minute boundaries. Use your own temporary AWS profile. Stop after a small pilot and review costs with M1. Each invocation writes private/<episode>.json and uploads to labels/ with TeamSimulation permissions. Keep those files private. If upload fails, recover the local file instead of replaying. Do not mix console and runner in the same slot.
-
-The Terraform EventBridge schedule invokes asynchronously with {}. Its response is discarded. Keep it disabled during labeled runs. For unattended AWS scheduling, coordinate a narrowly scoped truth writer with M1 before enabling it. Never put labels in object names or Wazuh. Never infer a label from missing data.
+The CLI saves a local copy in private/ and Lambda writes the original manifest to labels/m2/. For console or scheduled data, have an authorized evaluator retrieve the campaign manifests into a private folder. Avoid duplicate copies and keep labels out of training inputs. Rotate actors and sample both classes for each. Identity is tied to bucket here, so actor and bucket effects cannot be separated. Keep role IDs and bucket names out of features.
 
 ## Wazuh to ML
 
@@ -37,7 +35,7 @@ The exporter also accepts one Wazuh archive hit per JSON line. It joins S3 reque
 
 ## Dataset decision
 
-The generator selects review 35%, legitimate batch 25%, edit 20%, broad read 10% and repeated read 10%. The latter two are simulated unusual patterns only. Both classes share keys and overlapping counts. No malicious activity is performed. These probabilities are experimental, not prevalence estimates. Short Lambda bursts cannot represent real human timing.
+The generator selects review 30%, legitimate batch 25%, edit 25%, broad read 8%, repeated read 6% and broad edit 6%. The latter three are simulated unusual patterns only. Both classes share keys and overlapping counts. No malicious activity is performed. These probabilities are experimental, not prevalence estimates. Short Lambda bursts cannot represent real human timing.
 
 Inspect quality.json for missing IDs, dropped episodes, label counts and conflicting patterns. Investigate every loss before training. Manually trace at least one episode of each case. Matching scenarios can have identical observations. Keep ambiguity visible. Never remove hard examples just to raise scores.
 

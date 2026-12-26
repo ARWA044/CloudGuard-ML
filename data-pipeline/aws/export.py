@@ -5,7 +5,7 @@ import sys
 from collections import defaultdict, Counter
 from datetime import datetime
 from pathlib import Path
-from activity import ROOT, CASES
+from activity import ROOT, CASES, UNUSUAL
 from process import normalize, digest
 
 
@@ -68,7 +68,7 @@ def export(hits, manifests, out):
                      reads=sum(r["op"]=="GetObject" for r in rows),
                      writes=sum(r["op"]=="PutObject" for r in rows),
                      known_bytes=sum(sizes) if sizes else None, missing_bytes=len(rows)-len(sizes))
-        label = int(cases[ep] in ("wide_read","repeat_read"))
+        label = int(cases[ep] in UNUSUAL)
         patterns[tuple(stats.values())].add(label)
         features.append(dict(window_id=wid, **stats))
         truth.append(dict(window_id=wid,label=label,case=cases[ep],episode=ep))

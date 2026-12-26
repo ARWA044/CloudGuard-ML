@@ -61,7 +61,7 @@ resource "aws_lambda_function" "fn" {
   for_each = local.ready ? local.functions : toset([])
   lifecycle { prevent_destroy = true }
   function_name    = "${local.base}-${each.key}"
-  role             = aws_iam_role.technical[each.key].arn
+  role             = each.key == "activity" ? aws_iam_role.runner[0].arn : aws_iam_role.technical[each.key].arn
   runtime          = "python3.12"
   handler          = "${each.key}.handler"
   timeout          = each.key == "activity" ? 15 : 60
@@ -70,10 +70,12 @@ resource "aws_lambda_function" "fn" {
   source_code_hash = filebase64sha256("${path.module}/code/${each.key}.zip")
   environment {
     variables = merge({ OWNER = var.account }, each.key == "activity" ? tomap({
-      TARGET = var.sources["shared"]
+      ACTORS = jsonencode(local.actors)
+      ROLES  = jsonencode(local.actor_arns)
+      TRUTH  = local.names["ground-truth"]
     }) : tomap({ RAW = var.raw, DEST = local.names["processed"], ALLOWED = join(",", sort(values(var.sources))) }))
   }
-  depends_on = [aws_iam_role_policy.technical, aws_cloudwatch_log_group.fn, aws_s3_bucket_policy.tls, aws_s3_bucket_versioning.lake, aws_s3_bucket_server_side_encryption_configuration.lake]
+  depends_on = [aws_iam_role_policy_attachment.sim, aws_iam_role_policy.technical, aws_cloudwatch_log_group.fn, aws_s3_bucket_policy.tls, aws_s3_bucket_versioning.lake, aws_s3_bucket_server_side_encryption_configuration.lake]
 }
 
 resource "aws_lambda_permission" "delivery" {

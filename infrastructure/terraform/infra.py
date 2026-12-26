@@ -73,6 +73,14 @@ def validate_trail(before,after):
     sel["include_management_events"]=True
     need(expected==after,"Le plan modifie aussi d’autres paramètres du trail. Arrêt.")
 
+ACTORS = ("shared","hr","finance","backups","confidential")
+SIM = {V+"aws_iam_role.runner[0]":"runner"}
+for key in (*ACTORS,"runner"):
+    for kind in ("aws_iam_policy.sim","aws_iam_role_policy_attachment.sim"):
+        SIM[f'{V}{kind}["{key}"]']=key
+    if key!="runner":
+        SIM[f'{V}aws_iam_role.actor["{key}"]']=key
+
 def guard(obj,settings,stage):
     checked=copy.deepcopy(obj)
     added=set()
@@ -88,11 +96,17 @@ def guard(obj,settings,stage):
             continue
         need(diff["actions"]==["create"],"Modification ou destruction bloquée : "+address)
         ok=((stage=="base" and address in BASE) or (stage=="wiring" and address in WIRES)
+            or (stage=="simulation" and (address in SIM or address in WIRES))
             or (stage=="pilot" and address.startswith("module.cg_soc[0].")))
         need(ok,"Création hors étape : "+address)
         added.add(address)
         if row["type"]=="aws_iam_role":
-            need(diff["after"].get("permissions_boundary")=="arn:aws:iam::"+ACC+":policy/CloudGuardV2Boundary","Limite IAM absente")
+            boundary="arn:aws:iam::"+ACC+":policy/CloudGuardV2Boundary"
+            if address in SIM:
+                name="cloudguard-dev-v2-m2-"+SIM[address]
+                need(diff["after"].get("name")==name and diff["after"].get("path")=="/cloudguard/m2/","Unexpected simulation role")
+                boundary="arn:aws:iam::"+ACC+":policy/cloudguard/m2/"+name
+            need(diff["after"].get("permissions_boundary")==boundary,"Limite IAM absente")
         if row["type"]=="aws_scheduler_schedule":
             need(diff["after"]["state"]=="DISABLED","Planification active interdite")
     soc.guard(checked,settings)
@@ -102,8 +116,8 @@ def main(args):
     os.umask(0o077)
     os.environ.update(CHECKPOINT_DISABLE="1",AWS_EC2_METADATA_DISABLED="true",AWS_PAGER="")
     if args==["check"]: return check()
-    need(len(args)==2 and args[0] in ["plan","deploy"] and args[1] in ["base","pilot","monitoring","wiring"],
-        "infra.py check | plan ou deploy suivi de base, pilot, monitoring ou wiring")
+    need(len(args)==2 and args[0] in ["plan","deploy"] and args[1] in ["base","pilot","monitoring","wiring","simulation"],
+        "infra.py check | plan ou deploy suivi de base, pilot, monitoring, wiring ou simulation")
     action,stage=args
     wiring=files_ok()
     need(not any(k.startswith(("TF_CLI_ARGS","AWS_ENDPOINT_URL")) or k in ("TF_WORKSPACE","TF_DATA_DIR") for k in os.environ),"Surcharge CLI détectée.")
@@ -124,7 +138,7 @@ def main(args):
     if stage=="monitoring" and not MON.exists():
         print("L’option de gestion doit être activée dans le dépôt. Voir INFRA-V2.md.")
         raise SystemExit(1)
-    if stage=="wiring":need(wiring,"Les deux archives de l’équipe sont requises.")
+    if stage in ("simulation","wiring"):need(wiring,"Les deux archives de l’équipe sont requises.")
     pilot=stage=="pilot" or any(a.startswith("module.cg_soc[0].") for a in state)
     params=soc.config("audit")
     if pilot:params.update(soc_enabled=True,soc_instance_type="m7i-flex.large")
