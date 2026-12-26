@@ -31,10 +31,11 @@
         "ec2:DescribeInstanceAttribute",
         "ec2:DescribeVolumes",
         "ec2:DescribeVpcEndpoints",
+        "ec2:DescribePrefixLists",
         "ec2:DescribeVpcEndpointServices",
         "ec2:DescribeNetworkInterfaces",
         "ec2:DescribeInstanceCreditSpecifications",
-        "ec2:DescribeInstanceMetadataDefaults",
+        "ec2:GetInstanceMetadataDefaults",
         "ec2:DescribeTags",
         "ec2:DescribeIamInstanceProfileAssociations",
         "ssm:DescribeInstanceInformation"
