@@ -1,54 +1,57 @@
-# Infrastructure and Cloud Engineering
+# CloudGuard-ML V2 | AWS infrastructure
 
-The infrastructure component provides a local, isolated laboratory for CloudGuard ML, a project combining S3-compatible object storage, Wazuh security monitoring and machine learning.
+[Project overview](../README.md) · [Deployment guide](terraform/INFRA-V2.md) · [Terraform modules](terraform/modules/)
 
-## Components
+## What the infrastructure team provides
 
-| Component | Purpose |
+| Area | AWS pilot |
 |---|---|
-| Wazuh Manager 4.14.12 | Security event processing |
-| Wazuh Indexer 4.14.12 | Event storage and search |
-| Wazuh Dashboard 4.14.12 | Security monitoring interface |
-| MinIO | S3-compatible object storage |
-| Docker Compose | Service orchestration and persistent volumes |
-| Python and Bash | Deployment, authorization tests, health checks and object backup |
-| GitHub Actions, Gitleaks, Trivy | Configuration validation, secret and vulnerability scanning |
+| Network | VPC 10.42.0.0/16, private SOC subnet 10.42.20.0/24, SSM interface endpoints and an S3 gateway endpoint |
+| Compute | One private Ubuntu EC2 pilot, encrypted 80 GiB gp3 volume, IMDSv2, no public IP or inbound SSH |
+| Storage | Private, encrypted and versioned S3 buckets with public access blocked |
+| Audit | CloudTrail management and global service events plus S3 object events scoped to the five document buckets |
+| Analytics | Athena workgroup `cloudguard-dev-v2`, Glue database `cloudguard_dev_v2` and two Lambda log groups |
+| Automation | Terraform, separate S3 state with locking, GitHub Actions validation |
 
-MinIO and its client are pinned by digest in `minio/images.env`. Wazuh images use a fixed version tag. Published service ports are restricted to loopback for the local laboratory.
+## Handoff to the team
 
-## Quick start
+Use the bucket names supplied by the infrastructure owner. Each label below identifies a separate bucket.
 
-From the repository root, verify prerequisites and configuration:
+| Label | Purpose |
+|---|---|
+| finance, hr, confidential, shared, backups | Synthetic documents |
+| raw-logs | Original CloudTrail files for Wazuh and the processing service |
+| processed | Normalized events under events/ and Athena output under results/ |
+| ml | Datasets, models and metrics under lab/ |
+| ground-truth | Independent evaluation labels under labels/ |
+
+The [access templates](terraform/access-v2/) separate simulation, monitoring, analytics and ML permissions. An authorized administrator assigns access individually. Verify each member's access before handoff. Keep deployment and Terraform state access restricted.
+
+The application team chooses its runtime and installs its software. Session Manager access is reserved for authorized operators. The pilot has no direct Internet route. Arrange a private package delivery path before installing software. Verify capacity before hosting the full Wazuh stack on the two-vCPU pilot. The automatic shutdown timer is configured for eight hours per boot and must be verified on the instance. Storage and interface endpoints can continue to consume credits while EC2 is stopped.
+
+## Integration contracts
+
+- The [Lambda module](terraform/modules/cloudguard_audit/v2/main.tf) expects activity.zip and process.zip under its code/ directory. It provisions both functions only when both artifacts are supplied. The schedule starts disabled.
+- The activity role currently targets shared/lab/cloudguard/. The processing role reads regional CloudTrail objects and writes to processed/events/. Review new access requirements before expanding permissions.
+- The data team supplies the Athena schema. The Wazuh team verifies ingestion and indexing. These checks are separate from infrastructure provisioning.
+
+## Before reproducing the pilot
+
+The deployed account and a fresh checkout can differ. Check that the CloudTrail management settings, SOC role permissions boundary and corrected pilot IAM policies are present in version control before applying changes. Never apply a plan that unexpectedly removes existing protections.
+
+From the repository root, run the offline infrastructure checks with Terraform and Python 3 installed. Provider downloads may require network access.
 
 ```bash
-bash infrastructure/scripts/setup.sh --check
+python3 infrastructure/terraform/infra.py check
 ```
 
-On a fresh environment only, after checking the prerequisites in the installation guide:
+Only the authorized operator should use the configured AWS profile and backend to review a live plan or read outputs. Do not initialize a second state for the same deployment.
 
 ```bash
-bash infrastructure/scripts/setup.sh
+AWS_PROFILE=cloudguard-tf AWS_REGION=eu-west-1 python3 infrastructure/terraform/infra.py plan pilot
+AWS_PROFILE=cloudguard-tf AWS_REGION=eu-west-1 terraform -chdir=infrastructure/terraform output -json infrastructure_v2
 ```
 
-For an existing running installation:
+## Earlier local lab
 
-```bash
-bash infrastructure/scripts/health-check.sh
-```
-
-Do not run the installer over an existing installation. Credentials and generated logs are local and must never be committed.
-
-## Documentation
-
-- [Installation and operations](docs/installation.md)
-- [Architecture](docs/architecture.md)
-- [Security configuration](docs/security.md)
-- [Team integration](docs/integration.md)
-- [Troubleshooting](docs/troubleshooting.md)
-- [Validation results](docs/validation.md)
-
-## Delivery status
-
-The initial development environment has passed Wazuh RBAC validation, infrastructure health checks, a controlled MinIO outage and recovery test, and a three-bucket object backup and restoration test. The DevSecOps workflow has successfully executed its three jobs and a baseline-based critical vulnerability gate.
-
-The revised automated installer still requires an end-to-end test on a clean machine. Collection, indexing of normal audit events and machine learning integration require coordination with the other project members. Full Wazuh disaster recovery is outside the implemented scope.
+The [original documentation](docs/architecture.md), MinIO tooling and Wazuh Compose files document the earlier local environment. The original setup script does not provision the AWS pilot.
