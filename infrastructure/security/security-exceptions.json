@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "exceptions": [
+    {
+      "image": "wazuh-indexer",
+      "target": "Java",
+      "type": "jar",
+      "package": "org.apache.kafka:kafka-clients",
+      "installed_version": "3.9.2",
+      "cve": "CVE-2026-111108",
+      "reason": "Third-party dependency. Compatible upstream fix not confirmed. No explicit Kafka configuration found.",
+      "expires": "2027-01-25",
+      "status": "pending_approval"
+    },
+    {
+      "image": "wazuh-indexer",
+      "target": "Java",
+      "type": "jar",
+      "package": "org.apache.kafka:kafka-clients",
+      "installed_version": "3.9.2",
+      "cve": "CVE-2026-111115",
+      "reason": "Third-party dependency. Compatible upstream fix not confirmed. No explicit Kafka configuration found.",
+      "expires": "2027-01-25",
+      "status": "pending_approval"
+    }
+  ]
+}
