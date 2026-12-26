@@ -1,4 +1,4 @@
-# CloudGuard-ML V2
+# CloudGuard-ML V1
 
 CloudGuard-ML is an academic project that detects unusual access to objects in Amazon S3. The team uses AWS audit events to compare Wazuh alerts with machine learning predictions. The lab uses synthetic documents.
 
