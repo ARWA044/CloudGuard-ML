@@ -6,9 +6,9 @@ The infrastructure component provides a local, isolated laboratory for CloudGuar
 
 | Component | Purpose |
 |---|---|
-| Wazuh Manager 4.14.11 | Security event processing |
-| Wazuh Indexer 4.14.11 | Event storage and search |
-| Wazuh Dashboard 4.14.11 | Security monitoring interface |
+| Wazuh Manager 4.14.12 | Security event processing |
+| Wazuh Indexer 4.14.12 | Event storage and search |
+| Wazuh Dashboard 4.14.12 | Security monitoring interface |
 | MinIO | S3-compatible object storage |
 | Docker Compose | Service orchestration and persistent volumes |
 | Python and Bash | Deployment, authorization tests, health checks and object backup |

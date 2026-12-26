@@ -13,8 +13,8 @@ infra = Path(__file__).resolve().parents[1]
 setup = infra / "wazuh-setup"
 upstream = infra / "wazuh-docker"
 
-VERSION = "v4.14.11"
-INDEXER_IMAGE = "wazuh/wazuh-indexer:4.14.11"
+VERSION = "v4.14.12"
+INDEXER_IMAGE = "wazuh/wazuh-indexer:4.14.12"
 
 template = setup / "docker-compose.template.yml"
 

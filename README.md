@@ -39,7 +39,7 @@ Cloud log collection and ML integration are under development.
 | Technology | Purpose |
 |---|---|
 | Docker Compose | Infrastructure deployment |
-| Wazuh 4.14.11 | Security monitoring and SIEM |
+| Wazuh 4.14.12 | Security monitoring and SIEM |
 | OpenSearch | Security event indexing |
 | MinIO | S3-compatible object storage |
 | Python | Automation and data processing |
