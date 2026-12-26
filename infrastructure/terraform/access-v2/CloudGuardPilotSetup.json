@@ -157,6 +157,53 @@
           "ec2:ResourceTag/Name": "cloudguard-dev-soc"
         }
       }
+    },
+    {
+      "Sid": "AllowEndpointIngress",
+      "Effect": "Allow",
+      "Action": "ec2:AuthorizeSecurityGroupIngress",
+      "Resource": "arn:aws:ec2:eu-west-1:643220021754:security-group/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Name": "cloudguard-dev-soc-endpoints",
+          "ec2:ResourceTag/Project": "CloudGuard-ML"
+        }
+      }
+    },
+    {
+      "Sid": "AllowEndpointRule",
+      "Effect": "Allow",
+      "Action": "ec2:AuthorizeSecurityGroupIngress",
+      "Resource": "arn:aws:ec2:eu-west-1:643220021754:security-group-rule/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Name": "cloudguard-dev-soc-ssm-in"
+        }
+      }
+    },
+    {
+      "Sid": "TagEndpointRule",
+      "Effect": "Allow",
+      "Action": "ec2:CreateTags",
+      "Resource": "arn:aws:ec2:eu-west-1:643220021754:security-group-rule/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:CreateAction": "AuthorizeSecurityGroupIngress",
+          "aws:RequestTag/Name": "cloudguard-dev-soc-ssm-in"
+        }
+      }
+    },
+    {
+      "Sid": "SetPilotShutdown",
+      "Effect": "Allow",
+      "Action": "ec2:ModifyInstanceAttribute",
+      "Resource": "arn:aws:ec2:eu-west-1:643220021754:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Name": "cloudguard-dev-soc",
+          "ec2:Attribute": "instanceInitiatedShutdownBehavior"
+        }
+      }
     }
   ]
 }

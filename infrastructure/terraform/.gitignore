@@ -20,3 +20,7 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+
+# Only the two reviewed deployment overrides belong in Git.
+!modules/cloudguard_audit/management_override.tf
+!modules/cloudguard_soc/v2_boundary_override.tf
