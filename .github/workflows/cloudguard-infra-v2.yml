@@ -1,0 +1,22 @@
+name: CloudGuard Infra V2
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'infrastructure/terraform/**'
+      - '.github/workflows/cloudguard-infra-v2.yml'
+permissions:
+  contents: read
+jobs:
+  infra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+        with:
+          terraform_version: 1.17.1
+          terraform_wrapper: false
+      - run: python3 infrastructure/terraform/infra.py check

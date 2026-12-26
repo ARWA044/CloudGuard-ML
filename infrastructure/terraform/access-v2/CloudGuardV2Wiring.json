@@ -1,0 +1,84 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutBucketNotification"
+      ],
+      "Resource": "arn:aws:s3:::cloudguard-dev-raw-logs-7fcfe4cc85777ddf",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-west-1"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "lambda:CreateFunction",
+        "lambda:TagResource"
+      ],
+      "Resource": [
+        "arn:aws:lambda:eu-west-1:643220021754:function:cloudguard-dev-v2-activity",
+        "arn:aws:lambda:eu-west-1:643220021754:function:cloudguard-dev-v2-process"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-west-1"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "lambda:AddPermission"
+      ],
+      "Resource": "arn:aws:lambda:eu-west-1:643220021754:function:cloudguard-dev-v2-process",
+      "Condition": {
+        "StringEquals": {
+          "lambda:Principal": "s3.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "scheduler:CreateSchedule"
+      ],
+      "Resource": "arn:aws:scheduler:eu-west-1:643220021754:schedule/default/cloudguard-dev-v2-sample",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-west-1"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole"
+      ],
+      "Resource": [
+        "arn:aws:iam::643220021754:role/cloudguard/v2/cloudguard-dev-v2-activity",
+        "arn:aws:iam::643220021754:role/cloudguard/v2/cloudguard-dev-v2-process"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "lambda.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole"
+      ],
+      "Resource": "arn:aws:iam::643220021754:role/cloudguard/v2/cloudguard-dev-v2-timer",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "scheduler.amazonaws.com"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "activity": [
+    {"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":"arn:aws:s3:::${target}/lab/cloudguard/*"},
+    {"Effect":"Allow","Action":["logs:CreateLogStream","logs:PutLogEvents"],"Resource":"arn:aws:logs:eu-west-1:${account}:log-group:/aws/lambda/cloudguard-dev-v2-activity:log-stream:*"}
+  ],
+  "process": [
+    {"Effect":"Allow","Action":"s3:GetObject","Resource":"arn:aws:s3:::${raw}/AWSLogs/${account}/CloudTrail/eu-west-1/*.json.gz"},
+    {"Effect":"Allow","Action":"s3:PutObject","Resource":"arn:aws:s3:::${dest}/events/*"},
+    {"Effect":"Allow","Action":["logs:CreateLogStream","logs:PutLogEvents"],"Resource":"arn:aws:logs:eu-west-1:${account}:log-group:/aws/lambda/cloudguard-dev-v2-process:log-stream:*"}
+  ],
+  "timer": [
+    {"Effect":"Allow","Action":"lambda:InvokeFunction","Resource":"arn:aws:lambda:eu-west-1:${account}:function:cloudguard-dev-v2-activity"}
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole",
+        "iam:PutRolePolicy"
+      ],
+      "Resource": "arn:aws:iam::643220021754:role/cloudguard-dev-soc-ec2",
+      "Condition": {
+        "StringEquals": {
+          "iam:PermissionsBoundary": "arn:aws:iam::643220021754:policy/CloudGuardV2Boundary"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "iam:TagRole"
+      ],
+      "Resource": "arn:aws:iam::643220021754:role/cloudguard-dev-soc-ec2"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateInstanceProfile",
+        "iam:AddRoleToInstanceProfile",
+        "iam:TagInstanceProfile"
+      ],
+      "Resource": "arn:aws:iam::643220021754:instance-profile/cloudguard-dev-soc-ec2"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole"
+      ],
+      "Resource": "arn:aws:iam::643220021754:role/cloudguard-dev-soc-ec2",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "ec2.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ec2:RunInstances"
+      ],
+      "Resource": "arn:aws:ec2:eu-west-1:643220021754:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:InstanceType": "m7i-flex.large",
+          "ec2:MetadataHttpTokens": "required",
+          "aws:RequestTag/Name": "cloudguard-dev-soc"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ec2:RunInstances"
+      ],
+      "Resource": [
+        "arn:aws:ec2:eu-west-1:643220021754:network-interface/*",
+        "arn:aws:ec2:eu-west-1:643220021754:subnet/*",
+        "arn:aws:ec2:eu-west-1:643220021754:security-group/*",
+        "arn:aws:ec2:eu-west-1::image/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-west-1"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ec2:RunInstances"
+      ],
+      "Resource": "arn:aws:ec2:eu-west-1:643220021754:volume/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:Encrypted": "true",
+          "ec2:VolumeType": "gp3"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateTags"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-west-1",
+          "ec2:CreateAction": "RunInstances"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateVpcEndpoint"
+      ],
+      "Resource": [
+        "arn:aws:ec2:eu-west-1:643220021754:vpc/vpc-09654f6ff834fc38a",
+        "arn:aws:ec2:eu-west-1:643220021754:security-group/*",
+        "arn:aws:ec2:eu-west-1:643220021754:route-table/*",
+        "arn:aws:ec2:eu-west-1:643220021754:subnet/*",
+        "arn:aws:ec2:eu-west-1:643220021754:network-interface/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-west-1"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateVpcEndpoint"
+      ],
+      "Resource": "arn:aws:ec2:eu-west-1:643220021754:vpc-endpoint/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Name": [
+            "cloudguard-dev-soc-ssm",
+            "cloudguard-dev-soc-ssmmessages",
+            "cloudguard-dev-soc-s3"
+          ]
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateTags"
+      ],
+      "Resource": "arn:aws:ec2:eu-west-1:643220021754:vpc-endpoint/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:CreateAction": "CreateVpcEndpoint"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ec2:StartInstances",
+        "ec2:StopInstances"
+      ],
+      "Resource": "arn:aws:ec2:eu-west-1:643220021754:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Name": "cloudguard-dev-soc"
+        }
+      }
+    }
+  ]
+}

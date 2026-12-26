@@ -1,0 +1,27 @@
+# Étape 23. Ces identités appartiennent aux fonctions Lambda du laboratoire.
+# Le module d'audit connaît déjà le compte et les cinq buckets métier.
+module "personas" {
+  source     = "./personas"
+  account_id = local.account
+  buckets    = { for k in local.business : k => aws_s3_bucket.lab[k].bucket }
+}
+
+resource "aws_iam_role" "business" {
+  for_each           = module.personas.roles
+  name               = each.value.name
+  path               = "/cloudguard/dev/"
+  description        = "CloudGuard lab - execution of ${each.value.function_name} only"
+  assume_role_policy = module.personas.lambda_trust_json
+  tags = {
+    Name    = each.value.name
+    Purpose = "LabSimulation"
+    Persona = each.key
+  }
+}
+
+resource "aws_iam_role_policy" "business" {
+  for_each = module.personas.roles
+  name     = "CloudGuardLabAccess"
+  role     = aws_iam_role.business[each.key].name
+  policy   = each.value.policy_json
+}
