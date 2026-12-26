@@ -10,7 +10,9 @@
       "cve": "CVE-2026-111108",
       "reason": "Third-party dependency. Compatible upstream fix not confirmed. No explicit Kafka configuration found.",
       "expires": "2027-01-25",
-      "status": "pending_approval"
+      "status": "approved",
+      "approved_by": "Ihssane",
+      "approved_on": "2026-12-26"
     },
     {
       "image": "wazuh-indexer",
@@ -21,7 +23,9 @@
       "cve": "CVE-2026-111115",
       "reason": "Third-party dependency. Compatible upstream fix not confirmed. No explicit Kafka configuration found.",
       "expires": "2027-01-25",
-      "status": "pending_approval"
+      "status": "approved",
+      "approved_by": "Ihssane",
+      "approved_on": "2026-12-26"
     }
   ]
 }
