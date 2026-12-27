@@ -1,0 +1,57 @@
+{
+    "model_version": "cloudguard-ml-v1",
+    "dataset": "aws-pilot-v1",
+    "model_family": "Gradient Boosting",
+    "candidate_id": "Gradient Boosting_3",
+    "threshold": 0.25,
+    "input_features": [
+        "requests",
+        "distinct_objects",
+        "max_repeats",
+        "reads",
+        "writes",
+        "known_bytes",
+        "missing_bytes"
+    ],
+    "active_features": [
+        "requests",
+        "distinct_objects",
+        "max_repeats",
+        "reads",
+        "writes",
+        "known_bytes"
+    ],
+    "hyperparameters": {
+        "ccp_alpha": 0.0,
+        "criterion": "deprecated",
+        "init": null,
+        "learning_rate": 0.05,
+        "loss": "log_loss",
+        "max_depth": 2,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 50,
+        "n_iter_no_change": null,
+        "random_state": 42,
+        "subsample": 1.0,
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+    },
+    "validation_metrics": {
+        "precision": 0.7,
+        "recall": 0.5833333333333334,
+        "f1": 0.6363636363636364,
+        "average_precision": 0.6703358775727197,
+        "true_positives": 7,
+        "false_positives": 3,
+        "false_negatives": 5
+    },
+    "python_version": "3.12.10",
+    "scikit_learn_version": "1.10.0"
+}
