@@ -1,0 +1,24 @@
+{
+  "source": "AWS S3 simulated laboratory activity",
+  "total_windows": 340,
+  "window_duration_seconds": 300,
+  "split_method": "chronological",
+  "training_rows": 235,
+  "validation_rows": 50,
+  "test_rows": 55,
+  "features": [
+    "requests",
+    "distinct_objects",
+    "max_repeats",
+    "reads",
+    "writes",
+    "known_bytes",
+    "missing_bytes"
+  ],
+  "labels": {
+    "0": "normal",
+    "1": "simulated unusual activity"
+  },
+  "request_coverage": "100%",
+  "test_labels_public": false
+}

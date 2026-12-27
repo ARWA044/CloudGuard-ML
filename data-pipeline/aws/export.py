@@ -9,7 +9,26 @@ from activity import ROOT, CASES, UNUSUAL
 from process import normalize, digest
 
 
+def normalized_hits(hits):
+    for hit in hits:
+        e = hit.get("_source", hit)["data"]["aws"]
+        if not ((e.get("requestParameters") or {}).get("key") or "").startswith(ROOT):
+            continue
+        r = normalize(e)
+        if r:
+            yield r
+
+
 def export(hits, manifests, out):
+    return export_normalized(
+        normalized_hits(hits),
+        manifests,
+        out,
+        source="wazuh_archives"
+    )
+
+
+def export_normalized(rows, manifests, out, source="processed_s3"):
     wanted = {}
     cases = {}
     for m in manifests:
@@ -26,13 +45,7 @@ def export(hits, manifests, out):
     events, matched = {}, {}
     groups = defaultdict(list)
     slots = defaultdict(set)
-    for hit in hits:
-        e = hit.get("_source",hit)["data"]["aws"]
-        if not ((e.get("requestParameters") or {}).get("key") or "").startswith(ROOT):
-            continue
-        r = normalize(e)
-        if not r:
-            continue
+    for r in rows:
         eid, rid = r["event_id"], r["request_id"]
         if eid in events:
             if events[eid] != r:
@@ -73,7 +86,7 @@ def export(hits, manifests, out):
         features.append(dict(window_id=wid, **stats))
         truth.append(dict(window_id=wid,label=label,case=cases[ep],episode=ep))
         audit.append(dict(window_id=wid,start_epoch=start,actor=actor,event_ids=" ".join(sorted(r["event_id"] for r in rows))))
-    report = dict(expected=len(wanted),matched=len(matched),missing=len(missing),
+    report = dict(source=source, expected=len(wanted),matched=len(matched),missing=len(missing),
                   dropped_episodes=len(cases)-len(features),windows=len(features),
                   classes=dict(Counter(r["label"] for r in truth)),
                   scenarios=dict(Counter(r["case"] for r in truth)),
