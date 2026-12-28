@@ -60,14 +60,21 @@ def archived(filename):
     return sum(a.get("location", "").endswith("/" + filename) for a in wazuh_json("archives"))
 
 
-def send(filename, records):
-    """Ajoute des lignes au fichier surveille, puis attend leur archivage complet."""
+def send(filename, records, batch=250):
+    """Ajoute les lignes par lots et attend l'archivage de chaque lot.
+
+    La file de wazuh-logcollector est limitee a 1024 messages : un envoi massif
+    perd des lignes (constate le 28/12/2026 avec 2010 lignes d'un coup).
+    """
     target = LOGS / filename
-    before = archived(filename)
-    with target.open("a", encoding="utf-8", newline="\n") as f:
-        f.writelines(json.dumps(r, separators=(",", ":")) + "\n" for r in records)
-    wait(f"{len(records)} evenements de {filename} archives par Wazuh",
-         lambda: archived(filename) >= before + len(records))
+    count = archived(filename)
+    for i in range(0, len(records), batch):
+        part = records[i:i + batch]
+        with target.open("a", encoding="utf-8", newline="\n") as f:
+            f.writelines(json.dumps(r, separators=(",", ":")) + "\n" for r in part)
+        count += len(part)
+        wait(f"{filename} : {i + len(part)}/{len(records)} evenements archives par Wazuh",
+             lambda: archived(filename) >= count)
 
 
 def save(name):
