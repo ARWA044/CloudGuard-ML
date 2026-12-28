@@ -9,13 +9,13 @@
 \newcommand{\auteur}{Zineb Chaachoui}
 \newcommand{\daterapport}{28 décembre 2026}
 %
-% Laisse \wazuhvalidefalse tant que le workflow GitHub Actions n'est pas VERT.
-% Quand il l'est : remplace par \wazuhvalidetrue et colle le lien de l'exécution.
+% \wazuhvalidetrue : le workflow GitHub Actions est VERT (exécution ci-dessous).
+% Si les règles changent, relancer le workflow et mettre à jour le lien.
 % Le banc échoue si les alertes réelles diffèrent des alertes attendues : les
 % chiffres du rapport restent donc exacts, seul leur statut change.
 \newif\ifwazuhvalide
-\wazuhvalidefalse
-\newcommand{\lienrun}{https://github.com/zinebchaachoui/CloudGuard-ML/actions/runs/NUMERO}
+\wazuhvalidetrue
+\newcommand{\lienrun}{https://github.com/zinebchaachoui/CloudGuard-ML/actions/runs/52210916278}
 % ----------------------------------------------------------------------------
 
 \usepackage[T1]{fontenc}
@@ -375,8 +375,8 @@ Point faible & Fausses alertes sur les cas légitimes & Conserve les fausses ale
 \subsection{Une propriété à connaître}
 Sur un même jeu, le OU ne peut pas augmenter les cas manqués, et il ne peut pas réduire les fausses alertes. Le gain possible se limite donc aux cas suspects que les règles classiques n'ont pas vus.
 
-\begin{encadre}{Règles parentes au niveau 1}
-Trois règles reconnaissent les événements sans alerter : 100200 (journal S3), 100210 (fenêtre) et 100220 (prédiction). Leur niveau 1 est inférieur au niveau 3, à partir duquel Wazuh écrit une alerte. Ce choix évite aussi un conflit avec une règle native, décrit à la section \ref{sec:difficultes}.
+\begin{encadre}{Règles sans alerte}
+Trois règles reconnaissent les événements sans alerter : 100200 (journal S3), 100210 (fenêtre) et 100220 (prédiction). Leur niveau 1 est inférieur au niveau 3, à partir duquel Wazuh écrit une alerte. La règle 100220 est rattachée à une règle native, pour la raison expliquée à la section \ref{sec:difficultes}.
 \end{encadre}
 
 % =============================================================================
@@ -501,7 +501,7 @@ Seuils classiques reproductibles & Réussi\\
 Décisions classiques conformes aux seuils & Réussi\\
 Décisions ML et combinaison OU correctes & Réussi\\
 Prédictions du test identiques à celles du membre 3 & Réussi\\
-Règle ML non bloquée par la règle native Suricata & Réussi\\
+Prédictions correctement traitées malgré la règle native 86600 & Réussi\\
 Chaque alerte reliée à tous ses journaux & Réussi\\
 Export refusé si un événement manque & Réussi\\
 \bottomrule
@@ -580,23 +580,30 @@ Le dossier ne contient ni mot de passe, ni clé AWS. Sur AWS, l'accès au bucket
 % =============================================================================
 \partie{Difficultés rencontrées et solutions}
 \label{sec:difficultes}
-\subsection{Une règle native pouvait bloquer la règle ML}
+\subsection{Une règle native bloquait la règle ML}
 La règle native 86600, prévue pour Suricata, accepte tout événement JSON qui contient \cd{timestamp} et \cd{event_type}. Nos prédictions contiennent ces deux champs, imposés par le cahier des charges.
 
-Wazuh parcourt les règles racines par niveau décroissant et s'arrête à la première qui correspond. Avec une règle parente de niveau 0, la règle 86600 aurait capté les prédictions, sans message d'erreur et sans alerte ML.
+Une première correction plaçait notre règle au niveau 1, en supposant que Wazuh commençait par les niveaux élevés. L'essai sur le vrai Wazuh l'a démentie : les 117 alertes classiques étaient présentes, mais aucune des 94 alertes ML. Dans le code source, les règles racines de niveau 0 reçoivent la priorité interne 9900 et passent avant toutes les autres.
 
 \begin{center}
-\begin{tikzpicture}[node distance=12pt and 24pt]
+\begin{tikzpicture}[node distance=12pt and 26pt]
 \node[bloc] (p) {Prédiction\\\cd{timestamp} + \cd{event_type}};
-\node[reste,above right=2pt and 30pt of p] (s) {Règle 86600 (niveau 0)\\arrêt, aucune alerte};
-\node[bloc,below right=2pt and 30pt of p] (o) {Règle 100220 (niveau 1)\\évaluée avant le niveau 0};
+\node[bloc,right=of p] (s) {Règle native 86600\\niveau 0};
+\node[reste,above right=2pt and 34pt of s] (x) {Arrêt, aucune alerte};
+\node[bloc,below right=2pt and 34pt of s] (o) {Règle 100220\\\cd{if_sid} 86600};
 \node[bloc,right=of o] (m) {Règle 100221\\alerte ML};
-\draw[fl,dashed,cgorange] (p.east)--(s.west) node[midway,above,sloped,font=\footnotesize]{avant};
-\draw[fl] (p.east)--(o.west) node[midway,below,sloped,font=\footnotesize]{après};
+\draw[fl] (p)--(s);
+\draw[fl,dashed,cgorange] (s.east)--(x.west) node[midway,above,sloped,font=\footnotesize]{avant};
+\draw[fl] (s.east)--(o.west) node[midway,below,sloped,font=\footnotesize]{après};
 \draw[fl] (o)--(m);
 \end{tikzpicture}
 \end{center}
-\textbf{Solution} : les règles parentes sont au niveau 1. Elles passent avant la règle native et ne créent pas d'alerte. Un test reproduit le problème et vérifie la correction.
+\textbf{Solution} : la règle 100220 est devenue une règle fille de 86600, avec \cd{if_sid}. Les 94 alertes ML sont alors apparues.
+
+\subsection{Des journaux perdus lors d'un envoi massif}
+Au premier essai, les 2\,010 journaux ont été envoyés d'un coup. La file du collecteur est limitée à 1\,024 messages, et Wazuh a signalé un risque de perte.
+
+\textbf{Solution} : l'envoi se fait par lots de 250, et l'archivage de chaque lot est vérifié avant le suivant.
 
 \subsection{Docker et DNS indisponibles sur le poste local}
 \textbf{Solution} : le travail a été séparé en deux. La logique est vérifiée par des tests sans Docker, et l'exécution réelle est confiée à GitHub Actions.

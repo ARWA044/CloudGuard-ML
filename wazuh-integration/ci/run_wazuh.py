@@ -181,6 +181,7 @@ def main():
     demo = inside("/var/ossec/bin/wazuh-logtest", check=False,
                   input="".join(json.dumps(c, separators=(",", ":")) + "\n" for c in cases))
     (OUT / "logtest-positive-negative.txt").write_text(demo.stdout + demo.stderr, encoding="utf-8")
+    print("--- wazuh-logtest : cas positif puis cas negatif ---\n" + demo.stdout + demo.stderr, flush=True)
 
     version = inside("/var/ossec/bin/wazuh-control", "info", check=False).stdout
     report = (f"# Preuve d'execution Wazuh\n\nDate UTC : {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S}\n\n"
