@@ -39,7 +39,7 @@ jobs:
         run: |
           cd "$WAZUH_DOCKER"
           docker compose ps -a
-          docker compose logs --tail 60 wazuh.indexer wazuh.dashboard
+          docker compose logs --tail 40 wazuh.manager wazuh.dashboard
           docker compose exec -T wazuh.manager sh -c 'grep -A3 archives: /etc/filebeat/filebeat.yml; tail -n 20 /var/log/filebeat/filebeat' || true
       - name: Save dashboard and screenshots to the branch
         if: always()

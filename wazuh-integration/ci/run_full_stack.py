@@ -19,8 +19,11 @@ OVERRIDE = STACK / "cloudguard.override.yml"
 
 
 def compose(*args):
-    return subprocess.run(["docker", "compose", "-f", str(STACK / "docker-compose.yml"), "-f", str(OVERRIDE), *args],
-                          check=True, text=True, capture_output=True, cwd=STACK).stdout
+    r = subprocess.run(["docker", "compose", "-f", str(STACK / "docker-compose.yml"), "-f", str(OVERRIDE), *args],
+                       text=True, capture_output=True, cwd=STACK)
+    if r.returncode:
+        raise RuntimeError(f"docker compose {' '.join(args)} : {r.stderr[-1500:]}")
+    return r.stdout
 
 
 def until(label, test, seconds=300):
@@ -50,7 +53,7 @@ def start():
     # Avant toute indexation : dates et nombres types, sinon tout serait du texte.
     template = json.loads((rw.HERE / "dashboard" / "index-template.json").read_text())
     indexer("PUT", "/_template/cloudguard", template)
-    compose("up", "-d")
+    compose("up", "-d", "wazuh.manager")
     rw.NAME = compose("ps", "-q", "wazuh.manager").strip()
 
 
@@ -88,6 +91,7 @@ def main():
     rw.script("trace_alert.py", *source, "--all")
     print("[OK] fenetres, decisions et traces identiques depuis l'Indexer", flush=True)
 
+    compose("up", "-d", "wazuh.dashboard")  # lie au Manager, donc lance en dernier
     until("Wazuh Dashboard pret", lambda: '"overall"' in dashboard("GET", "/api/status"))
     rw.script("create_dashboard.py")
 
