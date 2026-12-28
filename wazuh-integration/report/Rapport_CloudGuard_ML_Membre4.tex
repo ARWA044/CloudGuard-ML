@@ -1,0 +1,704 @@
+% !TeX program = pdflatex
+% ============================================================================
+%  CloudGuard-ML - Rapport technique du membre 4 (SOC et intégration Wazuh)
+%  Compilable sur Overleaf avec pdfLaTeX. Aucun fichier externe nécessaire.
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --------------------------- À COMPLÉTER ------------------------------------
+\newcommand{\auteur}{Zineb Chaachoui}
+\newcommand{\daterapport}{28 décembre 2026}
+%
+% Laisse \wazuhvalidefalse tant que le workflow GitHub Actions n'est pas VERT.
+% Quand il l'est : remplace par \wazuhvalidetrue et colle le lien de l'exécution.
+% Le banc échoue si les alertes réelles diffèrent des alertes attendues : les
+% chiffres du rapport restent donc exacts, seul leur statut change.
+\newif\ifwazuhvalide
+\wazuhvalidefalse
+\newcommand{\lienrun}{https://github.com/zinebchaachoui/CloudGuard-ML/actions/runs/NUMERO}
+% ----------------------------------------------------------------------------
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\frenchsetup{StandardLists=true}
+\usepackage[left=17.5mm,right=17.5mm,top=22mm,bottom=20mm,headheight=14pt,headsep=24pt,footskip=26pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{array,booktabs,tabularx,colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr,titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{listings,skins}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,babel}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% Couleurs reprises du rapport du membre 3
+\definecolor{cgnavy}{rgb}{0.090196,0.2,0.290196}
+\definecolor{cggrey}{rgb}{0.262745,0.321569,0.380392}
+\definecolor{cgteal}{rgb}{0,0.478431,0.470588}
+\definecolor{cgmint}{rgb}{0.917647,0.960784,0.956863}
+\definecolor{cgorange}{rgb}{0.737255,0.384314,0.160784}
+\definecolor{cgcode}{rgb}{0.94902,0.960784,0.968628}
+\definecolor{cgmid}{rgb}{0.54902,0.764706,0.760784}
+\definecolor{cgsoft}{rgb}{0.811765,0.901961,0.898039}
+
+\hypersetup{pdftitle={CloudGuard-ML - Rapport du membre 4},pdfauthor={\auteur}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{leftmargin=16pt,itemsep=3pt,topsep=2pt,parsep=0pt}
+
+\titleformat{\section}{\Large\bfseries\color{cgnavy}}{\thesection.}{9pt}{}
+\titleformat{\subsection}{\large\bfseries\color{cgteal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\newcommand{\partie}[1]{\clearpage\section{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{cgnavy}CLOUDGUARD-ML}
+\fancyhead[R]{\small\color{cggrey}Membre 4 \textbar{} Décembre 2026}
+\fancyfoot[L]{\small\color{cggrey}ENSAM Casablanca -- CSCC 2}
+\fancyfoot[R]{\small\color{cggrey}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+\newtcolorbox{encadre}[1]{enhanced,sharp corners,boxrule=0pt,frame hidden,colback=cgmint,
+  left=3pt,right=3pt,top=3pt,bottom=3pt,before skip=9pt,after skip=9pt,
+  before upper={{\bfseries\color{cgteal}#1}\par\vspace{2pt}}}
+\newtcblisting{code}{enhanced,sharp corners,boxrule=0pt,frame hidden,colback=cgcode,
+  left=4pt,right=4pt,top=1pt,bottom=1pt,before skip=7pt,after skip=7pt,listing only,
+  listing options={basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}}
+\newcommand{\source}[1]{{\footnotesize\color{cggrey}Source : #1\par}}
+\newcommand{\chiffre}[2]{\begin{minipage}[t]{0.24\linewidth}\centering
+  {\huge\color{cgteal}#1}\\[1pt]{\small\color{cggrey}#2}\end{minipage}}
+\newcommand{\cd}[1]{\texttt{\detokenize{#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\tikzset{bloc/.style={draw=cgteal,fill=cgmint,rounded corners=2pt,align=center,font=\small,minimum height=38pt,inner sep=4pt},
+  reste/.style={bloc,draw=cgorange,fill=white},fl/.style={-{Latex[length=5pt]},cgnavy}}
+
+% Textes qui dépendent de la validation réelle
+\newcommand{\statut}{\ifwazuhvalide Obtenu sur Wazuh\else Attendu\fi}
+\newcommand{\resultats}{\ifwazuhvalide obtenues sur Wazuh\else attendues\fi}
+
+\begin{document}
+
+% ============================= PAGE DE GARDE =================================
+\begin{titlepage}
+{\large\color{cgnavy}ENSAM\quad CASABLANCA\par}
+\vspace{4pt}
+{\color{cggrey}Département Génie Informatique\\
+Filière Cybersécurité et Cloud Computing -- 2\textsuperscript{e} année\\
+Année universitaire 2026--2027\par}
+\vspace{26mm}
+{\color{cgteal}\rule{\linewidth}{2.5pt}\par}
+\vspace{11mm}
+{\Huge\bfseries\color{cgnavy}CloudGuard-ML\par}
+\vspace{7mm}
+{\LARGE Détection des événements de sécurité dans le stockage cloud\par}
+\vspace{7mm}
+{\Large\bfseries\color{cgteal}Rapport technique -- Partie SOC et intégration Wazuh\par}
+\vspace{5mm}
+{\large Document de référence pour l'équipe projet\par}
+\vspace{11mm}
+\begin{encadre}{Contribution du membre 4}
+Règles de détection classique et enrichie dans Wazuh, réinjection des prédictions du modèle, traçabilité des alertes jusqu'aux journaux d'origine et banc d'essai distant.
+\end{encadre}
+\vspace{4mm}
+\chiffre{7}{règles Wazuh}\hfill\chiffre{2\,010}{journaux traités}\hfill\chiffre{285}{fenêtres analysées}\hfill\chiffre{10}{tests automatisés}
+\vfill
+{\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{16pt}}Y@{}}
+Réalisé par & \auteur{} -- Membre 4\\
+Projet & Détection des événements de sécurité cloud\\
+Version & Pilote AWS v1 -- \daterapport\\
+État & \ifwazuhvalide Intégration testée sur un gestionnaire Wazuh 4.14.12 réel ; dashboard, Indexer et lecture native de S3 à réaliser.\else Intégration développée et testée par simulation ; exécution sur un Wazuh réel préparée, à confirmer.\fi\\
+\end{tabularx}}
+\end{titlepage}
+\setcounter{page}{1}
+
+% =============================================================================
+\section{Synthèse et périmètre}
+CloudGuard-ML détecte des accès inhabituels aux objets d'Amazon S3. La partie du membre 4 relie les journaux d'audit, le modèle de Machine Learning et le SIEM Wazuh. Elle transforme les journaux en alertes, et permet de retrouver, pour chaque alerte, les journaux qui l'ont causée.
+
+\subsection{Ce que nous avons livré}
+\begin{itemize}
+\item Sept règles Wazuh : trois pour la détection classique, une pour le modèle, trois pour reconnaître les événements sans alerter.
+\item Un script qui regroupe les journaux archivés par Wazuh en fenêtres de cinq minutes.
+\item Un script qui applique le modèle figé du membre 3 et transmet ses prédictions à Wazuh.
+\item Un export d'une décision par fenêtre pour le membre 5, et un outil de traçabilité.
+\item Dix tests automatisés et un banc d'essai qui lance le gestionnaire Wazuh 4.14.12 dans GitHub Actions.
+\end{itemize}
+
+\vspace{4mm}
+\chiffre{0,421}{précision classique}\hfill\chiffre{0,667}{rappel classique}\hfill\chiffre{0,700}{précision ML seul}\hfill\chiffre{0,583}{rappel ML seul}
+
+\begin{encadre}{Attention à l'interprétation}
+Ces valeurs portent sur les 50 fenêtres de validation, déjà utilisées pour choisir le modèle et son seuil. Elles sont donc exploratoires.
+\ifwazuhvalide Les alertes ont été générées par un gestionnaire Wazuh réel et sont identiques aux alertes attendues.\else Elles proviennent d'une simulation des règles. Aucune alerte d'un Wazuh réel n'est présentée dans cette version du rapport.\fi
+\end{encadre}
+
+\subsection{Architecture fonctionnelle}
+\begin{center}
+\begin{tikzpicture}[node distance=11pt and 15pt]
+\node[bloc] (ct) {Journaux\\CloudTrail\\(M2)};
+\node[bloc,right=of ct] (ar) {Wazuh\\archivage\\des journaux};
+\node[bloc,right=of ar] (fe) {Fenêtres\\compte + 5 min};
+\node[bloc,right=of fe] (re) {Wazuh\\règles\\classiques};
+\node[bloc,right=of re] (al) {Alertes\\Wazuh};
+\node[bloc,below=20pt of fe] (ml) {Modèle figé\\(M3)};
+\node[bloc,right=of ml] (rm) {Wazuh\\règle ML};
+\node[reste,right=of al] (ev) {Évaluation\\Streamlit\\(M5)};
+\draw[fl] (ct)--(ar); \draw[fl] (ar)--(fe); \draw[fl] (fe)--(re); \draw[fl] (re)--(al); \draw[fl] (al)--(ev);
+\draw[fl] (fe)--(ml); \draw[fl] (ml)--(rm); \draw[fl] (rm)-|(al);
+\end{tikzpicture}
+\end{center}
+\source{fichiers du dossier \cd{wazuh-integration/}. Le bloc orange relève du membre 5.}
+
+% =============================================================================
+\partie{Risque cloud et activités surveillées}
+\subsection{Le risque étudié}
+Un compte légitime, ou un compte compromis, peut lire en peu de temps un grand nombre de documents pour les faire sortir de l'organisation. Chaque lecture prise seule est autorisée et ressemble à une lecture normale. C'est la répétition, ou l'étendue des accès, qui devient suspecte.
+
+Ce comportement correspond à la technique MITRE ATT\&CK T1530, \emph{Data from Cloud Storage}. Cet identifiant est inscrit dans les règles d'alerte.
+
+\subsection{Identités et ressources}
+Le pilote comprend cinq identités IAM simulées et des documents fictifs stockés dans des buckets S3 privés. CloudTrail enregistre chaque opération \cd{GetObject} (lecture) et \cd{PutObject} (écriture), avec l'identité, l'objet, l'heure et le volume transféré.
+
+\subsection{Cas normaux et cas suspects}
+Les scénarios ont été définis et générés par le membre 2.
+
+\vspace{3pt}{\renewcommand{\arraystretch}{1.2}\small
+\begin{tabularx}{\linewidth}{@{}l l Y r@{}}
+\toprule
+Scénario & Classe & Comportement & Fenêtres\\
+\midrule
+\cd{review} & Normale & Consultation habituelle de quelques documents & 93\\
+\cd{batch} & Normale & Traitement autorisé de nombreux documents & 57\\
+\cd{edit} & Normale & Lecture et modification habituelles & 66\\
+\cd{wide_read} & Suspecte & Lecture d'un ensemble large de documents & 29\\
+\cd{repeat_read} & Suspecte & Lecture répétée de quelques documents & 24\\
+\cd{wide_edit} & Suspecte & Modification d'un ensemble large de documents & 16\\
+\midrule
+Total & & 216 normales, 69 suspectes & 285\\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+\source{\cd{development_windows.csv}, entraînement et validation.}
+
+Le scénario \cd{batch} est un cas légitime difficile : il ressemble à \cd{wide_read}, car un traitement par lots lit aussi beaucoup d'objets. Une règle fondée sur ce seul compteur produit donc de fausses alertes.
+
+\begin{encadre}{Ce que signifie « suspect »}
+Le label désigne un scénario inhabituel simulé. Il ne prouve pas qu'une attaque a eu lieu.
+\end{encadre}
+
+\subsection{Conséquences possibles}
+\begin{itemize}
+\item \textbf{Cas manqué} : une fuite de documents passe inaperçue.
+\item \textbf{Fausse alerte} : l'analyste perd du temps, et finit par accorder moins d'attention aux alertes.
+\end{itemize}
+
+% =============================================================================
+\partie{Données d'entrée et contrats}
+\subsection{Ce que nous recevons}
+\vspace{3pt}{\renewcommand{\arraystretch}{1.2}\small
+\begin{tabularx}{\linewidth}{@{}l Y l@{}}
+\toprule
+Élément & Contenu & Fourni par\\
+\midrule
+\cd{cloudtrail_dev.jsonl} & 2\,010 journaux au format CloudTrail, un par ligne & Membre 2\\
+\cd{event_window_map.csv} & Correspondance entre journal et fenêtre & Membre 2\\
+\cd{process.py} & Normalisation d'un journal CloudTrail & Membre 2\\
+\cd{test_features.csv} & 55 fenêtres de test déjà agrégées, sans label & Membre 2\\
+\cd{model.joblib}, \cd{model_config.json} & Modèle figé et seuil de 0,25 & Membre 3\\
+\cd{predict.py} & Fonction de prédiction réutilisable & Membre 3\\
+\bottomrule
+\end{tabularx}}
+
+\subsection{L'unité de décision}
+Une décision porte sur un compte et une fenêtre fixe de cinq minutes en UTC. L'identifiant stable \cd{window_id} est l'empreinte SHA-256 du début de la fenêtre et du compte. La formule est celle du script d'export du membre 2.
+
+\subsection{Les deux événements envoyés à Wazuh}
+La fenêtre, écrite dans \cd{windows.jsonl} (extrait) :
+\begin{code}
+{"event_type":"cloudguard_window", "window_id":"93a17bca3ce9...",
+ "window_start":"2025-01-01T04:00:00Z", "role_name":"lab-role-04",
+ "requests":5, "distinct_objects":5, "max_repeats":1, "reads":5,
+ "writes":0, "known_bytes":31118, "missing_bytes":0,
+ "event_ids":["472dafc2-...", "4d6db6d2-...", ...]}
+\end{code}
+La prédiction, écrite dans \cd{ml-predictions.jsonl} :
+\begin{code}
+{"event_type":"cloudguard_prediction", "timestamp":"2026-12-28T02:04:56Z",
+ "window_id":"93a17bca3ce9...", "model_version":"cloudguard-ml-v1",
+ "risk_score":0.308285, "prediction":1, "threshold":0.25}
+\end{code}
+Les noms des champs suivent le cahier des charges. Le rapport du membre 3 proposait \cd{anomaly_score} et \cd{predicted_label} : \cd{send_predictions.py} fait la conversion vers \cd{risk_score} et \cd{prediction}.
+
+\begin{encadre}{Prévention de la fuite de données}
+Aucun label, scénario, épisode ou nom de jeu n'est transmis à Wazuh ni lu par les règles. Un test automatisé vérifie les événements et le fichier de règles.
+\end{encadre}
+
+% =============================================================================
+\partie{Collecte et archivage dans Wazuh}
+\subsection{Configuration de la collecte}
+Le gestionnaire Wazuh surveille trois fichiers JSON. Chaque ligne ajoutée devient un événement.
+\begin{code}
+<localfile>
+  <log_format>json</log_format>
+  <location>/var/log/cloudguard/cloudtrail.jsonl</location>
+</localfile>
+\end{code}
+Deux blocs identiques concernent \cd{windows.jsonl} et \cd{ml-predictions.jsonl}. Aucun décodeur spécifique n'est nécessaire : le décodeur JSON de Wazuh extrait déjà tous les champs.
+
+\subsection{Archiver aussi les événements normaux}
+Par défaut, Wazuh ne conserve que les alertes. Le paramètre \cd{logall_json} est donc activé : tous les événements reçus sont écrits dans \cd{archives.json}. Ce choix a deux raisons.
+\begin{itemize}
+\item Le modèle et les règles ont besoin de l'activité normale, pas seulement des alertes.
+\item La traçabilité exige de retrouver chaque journal d'origine.
+\end{itemize}
+
+\subsection{De l'archive à la fenêtre}
+\cd{build_windows.py} relit les archives de Wazuh, puis applique les étapes suivantes.
+\begin{enumerate}
+\item Normaliser chaque journal avec la fonction du membre 2.
+\item Écarter les doublons d'\cd{event_id}, et s'arrêter si deux versions se contredisent.
+\item Regrouper les journaux par compte et par tranche de cinq minutes.
+\item Calculer les sept variables et conserver la liste des \cd{event_ids}.
+\end{enumerate}
+Un test compare les 285 fenêtres reconstruites avec le fichier publié par le membre 2 : les sept variables sont identiques pour toutes les fenêtres.
+
+\subsection{Cible sur AWS}
+Le fichier \cd{aws-s3-wodle.example.xml} prépare la lecture directe des journaux CloudTrail dans S3 par le module \cd{aws-s3} de Wazuh.
+
+\begin{encadre}{Limite}
+Cette lecture native n'a pas été testée. La documentation de l'infrastructure indique que Wazuh n'est pas encore installé sur l'instance EC2 du SOC. Les journaux utilisés ici sont la version assainie préparée par le membre 2 : identifiants, comptes et dates sont fictifs.
+\end{encadre}
+
+% =============================================================================
+\partie{Détection classique}
+\subsection{Principe}
+La détection classique compare les compteurs d'une fenêtre à des seuils fixes. Une fenêtre déclenche une alerte si au moins une condition est vraie.
+
+\vspace{3pt}{\renewcommand{\arraystretch}{1.25}\small
+\begin{tabularx}{\linewidth}{@{}l c l Y@{}}
+\toprule
+Règle & Niveau & Condition & Comportement visé\\
+\midrule
+100211 & 7 & \cd{distinct_objects} $\geq 5$ & Accès étendu à de nombreux documents\\
+100212 & 7 & \cd{max_repeats} $\geq 7$ & Accès répété au même document\\
+100213 & 7 & \cd{known_bytes} $\geq 150\,000$ & Volume transféré élevé\\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Écriture d'un seuil dans Wazuh}
+Une condition \cd{<field>} compare du texte et non des nombres. Chaque seuil est donc écrit sous forme d'expression régulière.
+\begin{code}
+<rule id="100211" level="7">
+  <if_sid>100210</if_sid>
+  <field name="distinct_objects" type="pcre2">^([5-9]|\d{2,})$</field>
+  <description>CloudGuard classique: $(distinct_objects) objets distincts
+    en 5 min, fenetre $(window_id).</description>
+  <mitre><id>T1530</id></mitre>
+</rule>
+\end{code}
+L'expression accepte un chiffre de 5 à 9, ou un nombre d'au moins deux chiffres. Un test vérifie que chaque expression donne le même résultat que la comparaison numérique.
+
+\subsection{Choix des seuils}
+Les seuils proviennent d'une recherche sur grille, menée sur les 235 fenêtres d'entraînement seulement. Le critère est le meilleur F1 ; à égalité, on retient la combinaison qui produit le moins de fausses alertes. Les seuils sont ensuite figés dans \cd{baseline_config.json}.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Jeu & VP & FP & VN & FN & F1\\
+\midrule
+Entraînement (235) & 40 & 43 & 135 & 17 & 0,571\\
+Validation (50) & 8 & 11 & 27 & 4 & 0,516\\
+\bottomrule
+\end{tabular}
+\end{center}
+\source{\cd{calibrate_baseline.py} et \cd{export_alerts.py}. VP : cas suspect détecté ; FP : fausse alerte ; FN : cas manqué.}
+
+Même avec les meilleurs seuils de la grille, les classes se recouvrent fortement. Sur les 285 fenêtres, 102 déclenchent une alerte : 85 par la règle 100211, 15 par la règle 100212 et 2 par la règle 100213.
+
+\subsection{Une seule alerte classique par fenêtre}
+Wazuh retient une seule règle finale par événement. Une fenêtre qui dépasse plusieurs seuils produit donc une seule alerte classique, ce qui respecte la règle de comptage du protocole.
+
+\begin{encadre}{Pas de règle sur les échecs d'accès}
+Le cahier des charges cite les échecs comme signal possible. Le jeu de développement ne contient aucune requête en erreur : une telle règle n'aurait pas pu être mesurée. Elle est laissée en perspective.
+\end{encadre}
+
+% =============================================================================
+\partie{Détection enrichie par le modèle}
+\subsection{Principe}
+\begin{center}
+\begin{tikzpicture}[node distance=22pt]
+\node[bloc] (a) {Fenêtre\\7 variables};
+\node[bloc,right=of a] (b) {Pipeline figé\\Gradient Boosting};
+\node[bloc,right=of b] (c) {Score $\geq$ 0,25 ?\\\cd{prediction} = 0 ou 1};
+\node[bloc,right=of c] (d) {Règle Wazuh 100221\\niveau 10 si 1};
+\draw[fl] (a)--(b); \draw[fl] (b)--(c); \draw[fl] (c)--(d);
+\end{tikzpicture}
+\end{center}
+\cd{send_predictions.py} charge le modèle du membre 3 sans le réentraîner et applique son seuil sans le modifier. Un test vérifie que les 55 prédictions du jeu de test sont identiques à celles publiées par le membre 3.
+\begin{code}
+<rule id="100221" level="10">
+  <if_sid>100220</if_sid>
+  <field name="prediction">^1$</field>
+  <description>CloudGuard ML: fenetre suspecte $(window_id),
+    score $(risk_score), modele $(model_version).</description>
+</rule>
+\end{code}
+
+\subsection{Combinaison des deux détections}
+Pour chaque fenêtre, on note $b$ l'alerte classique et $m$ l'alerte ML effectivement écrite par Wazuh. L'alerte enrichie est :
+\[ e = b \lor m . \]
+La combinaison est calculée par \cd{export_alerts.py}, à partir du \cd{window_id} commun aux deux alertes.
+
+\vspace{3pt}{\renewcommand{\arraystretch}{1.2}\small
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+ & Classique & Enrichie\\
+\midrule
+Principe & Seuils fixes & Règle classique OU modèle\\
+Règles Wazuh & 100211, 100212, 100213 & Les mêmes, plus 100221\\
+Point fort & Facile à expliquer & Combine plusieurs variables\\
+Point faible & Fausses alertes sur les cas légitimes & Conserve les fausses alertes classiques\\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Une propriété à connaître}
+Sur un même jeu, le OU ne peut pas augmenter les cas manqués, et il ne peut pas réduire les fausses alertes. Le gain possible se limite donc aux cas suspects que les règles classiques n'ont pas vus.
+
+\begin{encadre}{Règles parentes au niveau 1}
+Trois règles reconnaissent les événements sans alerter : 100200 (journal S3), 100210 (fenêtre) et 100220 (prédiction). Leur niveau 1 est inférieur au niveau 3, à partir duquel Wazuh écrit une alerte. Ce choix évite aussi un conflit avec une règle native, décrit à la section \ref{sec:difficultes}.
+\end{encadre}
+
+% =============================================================================
+\partie{Traçabilité des alertes}
+\subsection{La chaîne d'identifiants}
+\begin{center}
+\begin{tikzpicture}[node distance=30pt]
+\node[bloc] (a) {Alerte Wazuh\\\cd{window_id}};
+\node[bloc,right=of a] (b) {Fenêtre\\\cd{event_ids}};
+\node[bloc,right=of b] (c) {Archives Wazuh\\\cd{eventID}};
+\node[bloc,right=of c] (d) {Journal CloudTrail\\compte, objet, heure};
+\draw[fl] (a)--(b); \draw[fl] (b)--(c); \draw[fl] (c)--(d);
+\end{tikzpicture}
+\end{center}
+\cd{trace_alert.py} suit cette chaîne et s'arrête en erreur si un seul journal est introuvable. Sur les 285 fenêtres de développement, les 180 alertes \resultats{} (102 classiques et 78 ML) remontent toutes à leurs journaux.
+
+\subsection{Exemple complet : la fenêtre validation-0027}
+Le compte \cd{lab-role-04} lit cinq documents différents dans la fenêtre commençant à \cd{04:00:00} UTC.
+
+\vspace{3pt}{\renewcommand{\arraystretch}{1.15}\small
+\begin{tabularx}{\linewidth}{@{}l l l Y r@{}}
+\toprule
+\cd{eventID} (début) & Heure UTC & Opération & Objet & Octets\\
+\midrule
+\cd{472dafc2} & \cd{04:00:47} & GetObject & \cd{object-053.csv} & 1\,382\\
+\cd{4d6db6d2} & \cd{04:00:47} & GetObject & \cd{object-017.csv} & 17\,430\\
+\cd{74a3c72d} & \cd{04:00:47} & GetObject & \cd{object-055.csv} & 5\,462\\
+\cd{895ad56a} & \cd{04:00:47} & GetObject & \cd{object-028.csv} & 5\,462\\
+\cd{af3f8b9a} & \cd{04:00:47} & GetObject & \cd{object-038.csv} & 1\,382\\
+\midrule
+Total & & 5 lectures & 5 objets distincts & 31\,118\\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+\source{\cd{cloudtrail_dev.jsonl}, bucket \cd{lab-bucket-02}. Identifiants et dates fictifs, assainis par le membre 2.}
+
+\begin{enumerate}
+\item La règle 100211 se déclenche, car cinq objets distincts atteignent le seuil.
+\item Le modèle donne un score de 0,308, supérieur au seuil de 0,25 : la règle 100221 se déclenche aussi.
+\item La fenêtre appartient au scénario suspect \cd{wide_read} : les deux détections sont correctes.
+\end{enumerate}
+
+\subsection{Une absence d'alerte ne suffit pas}
+Une fenêtre sans alerte est normale seulement si Wazuh l'a bien reçue. \cd{export_alerts.py} vérifie donc que chaque fenêtre et chaque prédiction figurent dans les archives. S'il en manque une, aucun résultat n'est produit.
+
+\begin{encadre}{Limite pour le jeu de test}
+Les 55 fenêtres de test sont transmises déjà agrégées, car leurs journaux sont privés. Elles reçoivent une décision, mais ne peuvent pas être reliées à des journaux bruts avec les fichiers publics.
+\end{encadre}
+
+% =============================================================================
+\partie{Résultats sur la validation}
+\subsection{Comparaison des configurations}
+Les 50 fenêtres de validation contiennent 12 cas suspects et 38 cas normaux.
+
+\vspace{3pt}{\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}Y r r r r r r@{}}
+\toprule
+Configuration & VP & FP & VN & FN & Précision & Rappel\\
+\midrule
+Wazuh classique & 8 & 11 & 27 & 4 & 0,421 & 0,667\\
+\rowcolor{cgmint} Wazuh enrichi (OU) & 8 & 11 & 27 & 4 & 0,421 & 0,667\\
+ML seul (pour information) & 7 & 3 & 35 & 5 & 0,700 & 0,583\\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+\source{\cd{export_alerts.py}. Statut des alertes : \statut. $\text{Précision} = \mathrm{VP}/(\mathrm{VP}+\mathrm{FP})$ ; $\text{rappel} = \mathrm{VP}/(\mathrm{VP}+\mathrm{FN})$.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[ybar,width=0.8\linewidth,height=5.2cm,bar width=16pt,ymin=0,ymax=14,
+  symbolic x coords={Classique,Enrichi,ML seul},xtick=data,enlarge x limits=0.25,
+  ylabel={Fenêtres},tick label style={font=\small},label style={font=\small},
+  ymajorgrids,grid style={black!10},nodes near coords,nodes near coords style={font=\small},
+  legend style={font=\small,at={(0.5,1.04)},anchor=south,legend columns=3,draw=none},
+  area legend,legend style={/tikz/every even column/.append style={column sep=10pt}}]
+\addplot[fill=cgteal,draw=cgteal] coordinates {(Classique,8)(Enrichi,8)(ML seul,7)};
+\addplot[fill=cgorange,draw=cgorange] coordinates {(Classique,11)(Enrichi,11)(ML seul,3)};
+\addplot[fill=cgnavy,draw=cgnavy] coordinates {(Classique,4)(Enrichi,4)(ML seul,5)};
+\legend{Détectés (VP),Fausses alertes (FP),Manqués (FN)}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Interprétation}
+\textbf{L'enrichissement n'améliore pas la détection sur cette validation.} Les dix alertes du modèle portent toutes sur des fenêtres déjà signalées par une règle classique. Le OU n'ajoute donc rien.
+
+Utilisé seul, le modèle réduit les fausses alertes de 11 à 3 et perd une détection. Il peut donc servir à prioriser : une fenêtre signalée par les règles et par le modèle serait traitée en premier. Cette stratégie n'a pas été évaluée ici.
+
+\subsection{Analyse de quelques fenêtres}
+\vspace{3pt}{\renewcommand{\arraystretch}{1.2}\small
+\begin{tabularx}{\linewidth}{@{}l l c c r Y@{}}
+\toprule
+Fenêtre & Scénario & Classique & ML & Score & Lecture\\
+\midrule
+validation-0017 & \cd{batch} & Alerte & -- & 0,237 & Fausse alerte classique ; le modèle a raison\\
+validation-0014 & \cd{repeat_read} & Alerte & -- & 0,210 & Cas suspect vu par la règle 100212, manqué par le modèle\\
+validation-0006 & \cd{batch} & Alerte & Alerte & 0,495 & Fausse alerte des deux détections\\
+validation-0036 & \cd{repeat_read} & -- & -- & 0,192 & Cas suspect manqué par les deux\\
+\bottomrule
+\end{tabularx}}
+
+\begin{encadre}{Prudence}
+Avec 12 cas suspects, un seul cas modifie le rappel de 8,3 points. De plus, le modèle et son seuil ont été choisis sur cette même validation, ce qui avantage le modèle.
+\end{encadre}
+
+% =============================================================================
+\partie{Vérifications effectuées}
+\subsection{Tests automatisés sans Wazuh}
+Les dix tests ont réussi, dont une fois sur une copie neuve du dépôt.
+
+\vspace{3pt}{\renewcommand{\arraystretch}{1.15}\small
+\begin{tabularx}{\linewidth}{@{}Y l@{}}
+\toprule
+Contrôle & Résultat\\
+\midrule
+285 fenêtres identiques à celles du membre 2 & Réussi\\
+Aucun label transmis à Wazuh ni lu par les règles & Réussi\\
+Expressions régulières égales aux seuils numériques & Réussi\\
+Seuils classiques reproductibles & Réussi\\
+Décisions classiques conformes aux seuils & Réussi\\
+Décisions ML et combinaison OU correctes & Réussi\\
+Prédictions du test identiques à celles du membre 3 & Réussi\\
+Règle ML non bloquée par la règle native Suricata & Réussi\\
+Chaque alerte reliée à tous ses journaux & Réussi\\
+Export refusé si un événement manque & Réussi\\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+\source{\cd{tests/test_integration.py}. Ces tests utilisent une simulation d'une partie du moteur de règles. Ils ne prouvent pas le comportement du vrai Wazuh.}
+
+\subsection{Banc d'essai sur un Wazuh réel}
+Le poste local ne permettait pas d'utiliser Docker. Un workflow GitHub Actions lance donc l'image officielle \cd{wazuh/wazuh-manager:4.14.12} sur une machine distante.
+\begin{enumerate}
+\item Faire valider les règles par \cd{wazuh-analysisd -t}.
+\item Envoyer les 2\,010 journaux et vérifier leur archivage.
+\item Construire les fenêtres depuis les archives, puis calculer les prédictions.
+\item Envoyer les fenêtres et les prédictions, y compris celles des 55 fenêtres de test.
+\item Comparer les alertes réelles aux 211 alertes attendues ; le banc échoue à la moindre différence.
+\item Montrer un cas positif et un cas négatif avec \cd{wazuh-logtest}.
+\end{enumerate}
+
+\begin{encadre}{Statut de l'exécution réelle}
+\ifwazuhvalide Exécution réussie. Les 211 alertes réelles sont identiques aux alertes attendues. Les preuves (alertes, archives, rapport) sont dans l'artefact \cd{wazuh-evidence} : \url{\lienrun}
+\else Le banc est écrit et son enchaînement a été répété avec un substitut de Docker. À la date de ce rapport, il n'a pas encore été exécuté avec l'image officielle. Aucune alerte réelle n'est donc revendiquée.\fi
+\end{encadre}
+
+\subsection{Ce qui est vérifié, et comment}
+\vspace{3pt}{\renewcommand{\arraystretch}{1.15}\small
+\begin{tabularx}{\linewidth}{@{}Y c c@{}}
+\toprule
+Élément & Simulation & Wazuh réel\\
+\midrule
+Agrégation, seuils, prédictions, traçabilité & Oui & \ifwazuhvalide Oui\else À confirmer\fi\\
+Collecte, archivage et alertes & Non & \ifwazuhvalide Oui\else À confirmer\fi\\
+Indexer, dashboard, lecture native de S3 & Non & Non\\
+\bottomrule
+\end{tabularx}}
+
+% =============================================================================
+\partie{Livrables et reproductibilité}
+\subsection{Organisation du dossier wazuh-integration/}
+\vspace{3pt}{\renewcommand{\arraystretch}{1.15}\small
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+Fichier & Rôle\\
+\midrule
+\cd{rules/local_rules.xml} & Les sept règles Wazuh\\
+\cd{config/ossec-cloudguard.xml} & Fichiers surveillés par Wazuh\\
+\cd{config/aws-s3-wodle.example.xml} & Exemple de lecture native de S3, non testé\\
+\cd{baseline_config.json} & Seuils classiques figés\\
+\cd{scripts/calibrate_baseline.py} & Choix des seuils sur l'entraînement\\
+\cd{scripts/build_windows.py} & Journaux vers fenêtres\\
+\cd{scripts/send_predictions.py} & Fenêtres vers prédictions\\
+\cd{scripts/export_alerts.py} & Une décision par fenêtre, pour le membre 5\\
+\cd{scripts/trace_alert.py} & Alerte vers journaux d'origine\\
+\cd{scripts/common.py} & Chemins et fonctions partagés\\
+\cd{tests/test_integration.py} & Les dix tests\\
+\cd{tests/rule_simulator.py} & Simulation d'une partie du moteur de règles\\
+\cd{ci/run_wazuh.py} & Banc d'essai sur un Wazuh réel\\
+\cd{ci/10-cloudguard.sh} & Configuration du conteneur au démarrage\\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Commandes depuis la racine du dépôt}
+\begin{code}
+python -m pip install -r wazuh-integration/requirements.txt
+python -m unittest discover -s wazuh-integration/tests -v
+python wazuh-integration/ci/run_wazuh.py
+\end{code}
+Les deux premières commandes n'ont pas besoin de Docker. La troisième le demande. Le workflow \cd{wazuh-integration.yml} exécute l'ensemble à chaque envoi sur la branche \cd{wazuh-integration-v2}.
+
+\subsection{Versions figées}
+Python 3.12, scikit-learn 1.10.0, pandas 3.1.2, NumPy 2.5.5, joblib 1.6.0 et Wazuh 4.14.12. Les versions Python sont celles du membre 3, afin que le modèle se charge sans différence.
+
+\subsection{Secrets}
+Le dossier ne contient ni mot de passe, ni clé AWS. Sur AWS, l'accès au bucket des journaux doit passer par le rôle IAM de l'instance.
+
+% =============================================================================
+\partie{Difficultés rencontrées et solutions}
+\label{sec:difficultes}
+\subsection{Une règle native pouvait bloquer la règle ML}
+La règle native 86600, prévue pour Suricata, accepte tout événement JSON qui contient \cd{timestamp} et \cd{event_type}. Nos prédictions contiennent ces deux champs, imposés par le cahier des charges.
+
+Wazuh parcourt les règles racines par niveau décroissant et s'arrête à la première qui correspond. Avec une règle parente de niveau 0, la règle 86600 aurait capté les prédictions, sans message d'erreur et sans alerte ML.
+
+\begin{center}
+\begin{tikzpicture}[node distance=12pt and 24pt]
+\node[bloc] (p) {Prédiction\\\cd{timestamp} + \cd{event_type}};
+\node[reste,above right=2pt and 30pt of p] (s) {Règle 86600 (niveau 0)\\arrêt, aucune alerte};
+\node[bloc,below right=2pt and 30pt of p] (o) {Règle 100220 (niveau 1)\\évaluée avant le niveau 0};
+\node[bloc,right=of o] (m) {Règle 100221\\alerte ML};
+\draw[fl,dashed,cgorange] (p.east)--(s.west) node[midway,above,sloped,font=\footnotesize]{avant};
+\draw[fl] (p.east)--(o.west) node[midway,below,sloped,font=\footnotesize]{après};
+\draw[fl] (o)--(m);
+\end{tikzpicture}
+\end{center}
+\textbf{Solution} : les règles parentes sont au niveau 1. Elles passent avant la règle native et ne créent pas d'alerte. Un test reproduit le problème et vérifie la correction.
+
+\subsection{Docker et DNS indisponibles sur le poste local}
+\textbf{Solution} : le travail a été séparé en deux. La logique est vérifiée par des tests sans Docker, et l'exécution réelle est confiée à GitHub Actions.
+
+\subsection{Passage de MinIO à AWS}
+Le cahier des charges proposait MinIO. L'équipe est passée à S3 et CloudTrail, dont les journaux ont un autre format.
+
+\textbf{Solution} : la normalisation du membre 2 est réutilisée telle quelle, ce qui garantit les mêmes fenêtres que le jeu d'entraînement.
+
+\subsection{Des classes qui se recouvrent}
+Aucune combinaison de seuils de la grille ne sépare bien les classes : le meilleur F1 d'entraînement est de 0,571.
+
+\textbf{Solution} : les seuils n'ont pas été ajustés sur la validation pour embellir le résultat. La baseline est présentée telle qu'elle est, avec ses fausses alertes.
+
+% =============================================================================
+\partie{Transmission au membre 5}
+\subsection{Format de l'export}
+\vspace{3pt}{\renewcommand{\arraystretch}{1.15}\small
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+Colonne & Signification\\
+\midrule
+\cd{window_id}, \cd{sample_id} & Identifiant de la fenêtre et identifiant public du jeu de données\\
+\cd{baseline_alert} & 1 si une règle classique s'est déclenchée ($b$)\\
+\cd{ml_alert} & 1 si la règle ML s'est déclenchée ($m$)\\
+\cd{enriched_alert} & $b \lor m$\\
+\cd{risk_score} & Score du modèle, utile pour le curseur de seuil\\
+\cd{baseline_rule_id} & Règle classique déclenchée\\
+\cd{baseline_alert_id}, \cd{ml_alert_id} & Identifiants des alertes Wazuh\\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Décisions sur le jeu de test}
+Les règles, le modèle et les seuils étaient figés avant de traiter les 55 fenêtres de test.
+
+\vspace{4mm}
+\chiffre{55}{fenêtres de test}\hfill\chiffre{15}{alertes classiques}\hfill\chiffre{16}{alertes ML}\hfill\chiffre{17}{alertes enrichies}
+
+\vspace{5mm}
+\source{\cd{wazuh_test_results.csv}. Statut des alertes : \statut.}
+
+Le modèle signale donc deux fenêtres que les règles classiques n'ont pas signalées. Nous ne savons pas si elles sont suspectes, car les labels de test sont privés.
+
+\subsection{Étapes restantes pour le membre 5}
+\begin{enumerate}
+\item Joindre \cd{wazuh_test_results.csv} aux labels privés par \cd{sample_id}.
+\item Calculer VP, FP, VN, FN, précision et rappel pour la configuration classique, puis enrichie.
+\item Expliquer les deux fenêtres ajoutées par le modèle.
+\item Ne modifier ni les règles, ni le modèle, ni les seuils après l'ouverture des labels.
+\end{enumerate}
+
+\begin{encadre}{Point essentiel pour le jury}
+Une décision sur le jeu de test n'est pas une évaluation. Sans les labels, aucune précision ni aucun rappel ne peut être annoncé sur ces 55 fenêtres.
+\end{encadre}
+
+% =============================================================================
+\partie{Limites, suites et bilan}
+\subsection{Limites}
+\begin{itemize}
+\item \textbf{Validation réelle} : \ifwazuhvalide le banc couvre le gestionnaire Wazuh seul, sans Indexer ni dashboard.\else l'exécution sur un Wazuh réel reste à confirmer.\fi
+\item \textbf{Dashboard Wazuh} : il est demandé par le cahier des charges et n'est pas livré.
+\item \textbf{Données} : les journaux de développement sont assainis ; la lecture native de S3 n'est pas testée.
+\item \textbf{Taille du jeu} : 50 fenêtres de validation ne permettent pas de conclure à un gain général.
+\item \textbf{Traitement par lots} : les scripts sont lancés à la demande, et non en continu.
+\end{itemize}
+
+\subsection{État des livrables}
+\vspace{3pt}{\renewcommand{\arraystretch}{1.15}\small
+\begin{tabularx}{\linewidth}{@{}Y l@{}}
+\toprule
+Livrable & État au \daterapport\\
+\midrule
+Règles classiques et règle ML & Réalisé\\
+Agrégation, prédictions, export, traçabilité & Réalisé\\
+Dix tests automatisés & Réussis\\
+Banc d'essai sur Wazuh réel & \ifwazuhvalide Exécuté avec succès\else Préparé, à exécuter\fi\\
+Cas positif et cas négatif dans Wazuh & \ifwazuhvalide Démontrés\else À démontrer\fi\\
+Dashboard Wazuh & À réaliser\\
+Lecture native de CloudTrail sur AWS & À réaliser\\
+Évaluation sur les labels de test (M5) & À effectuer\\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Suites proposées}
+\begin{enumerate}
+\item \ifwazuhvalide Importer les événements dans l'Indexer et créer le dashboard.\else Exécuter le banc d'essai, puis créer le dashboard avec l'Indexer.\fi
+\item Brancher Wazuh sur le bucket des journaux CloudTrail.
+\item Évaluer une priorisation des alertes par le score du modèle, sur un nouveau jeu indépendant.
+\end{enumerate}
+
+\subsection{Références et provenance}
+\begin{enumerate}[label={[\arabic*]},leftmargin=22pt]
+\item ENSAM Casablanca, \emph{Projet : Détection des événements de sécurité cloud}, sujet CSCC2, 2026--2027.
+\item Équipe CloudGuard-ML, \emph{Cahier des charges technique et répartition des responsabilités}, 2026--2027.
+\item H. Karroumi, \emph{Rapport technique -- Partie Machine Learning}, 27 décembre 2026.
+\item Dépôt CloudGuard-ML, branche \cd{feature/aws-data-scaling} : jeu de données \cd{aws-pilot-v1} et scripts du membre 2.
+\item Wazuh, code source et règles natives, version 4.14.12, \url{https://github.com/wazuh/wazuh}.
+\item MITRE ATT\&CK, technique T1530, \url{https://attack.mitre.org/techniques/T1530/}.
+\end{enumerate}
+
+\begin{encadre}{Conclusion}
+L'intégration relie les journaux, les règles et le modèle, avec une chaîne d'identifiants vérifiable de l'alerte au journal d'origine. Sur la validation, l'enrichissement par OU n'améliore pas la détection, mais le modèle seul produit moins de fausses alertes. \ifwazuhvalide La prochaine étape est l'évaluation sur les labels de test par le membre 5.\else La prochaine étape est de confirmer ces résultats sur un Wazuh réel, puis sur les labels de test.\fi
+\end{encadre}
+
+\end{document}

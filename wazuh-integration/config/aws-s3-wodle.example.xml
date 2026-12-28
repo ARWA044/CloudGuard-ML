@@ -1,0 +1,17 @@
+<!-- CIBLE, NON TESTEE : lecture native de CloudTrail depuis S3 sur l'EC2 SOC.
+     A utiliser a la place de cloudtrail.jsonl quand Wazuh sera installe sur AWS.
+     Remplacer NOM_DU_BUCKET_RAW_LOGS. L'identite vient du role IAM de l'EC2 :
+     ne jamais ecrire de cle AWS ici. Les champs arrivent sous "data.aws",
+     deja pris en charge par build_windows.py. -->
+<ossec_config>
+  <wodle name="aws-s3">
+    <disabled>no</disabled>
+    <interval>10m</interval>
+    <run_on_start>yes</run_on_start>
+    <skip_on_error>yes</skip_on_error>
+    <bucket type="cloudtrail">
+      <name>NOM_DU_BUCKET_RAW_LOGS</name>
+      <regions>eu-west-1</regions>
+    </bucket>
+  </wodle>
+</ossec_config>

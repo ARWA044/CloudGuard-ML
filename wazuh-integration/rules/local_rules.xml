@@ -1,0 +1,77 @@
+<!--
+  CloudGuard-ML : regles Wazuh du membre 4 (SOC).
+  Plage 100200-100229. Aucun label ni scenario n'est lu par ces regles.
+  Seuils : voir baseline_config.json (choisis sur l'entrainement, puis figes).
+  Champs en regex pcre2 car <field> compare du texte, pas des nombres.
+  Regles parentes au niveau 1, pas 0 : la regle native Suricata 86600 (niveau 0)
+  accepte tout JSON ayant "timestamp" et "event_type" et capterait nos predictions.
+  Wazuh evalue les niveaux decroissants : le niveau 1 passe avant, et il reste
+  sous log_alert_level (3), donc il ne produit aucune alerte.
+-->
+<group name="cloudguard,">
+
+  <!-- 1. Evenement brut CloudTrail S3 : reconnu et archive, sans alerte -->
+  <rule id="100200" level="1">
+    <decoded_as>json</decoded_as>
+    <field name="eventSource">^s3.amazonaws.com$</field>
+    <description>CloudGuard: evenement S3 $(eventName) archive.</description>
+  </rule>
+
+  <!-- 2. Detection classique : une fenetre (compte, 5 minutes UTC) -->
+  <rule id="100210" level="1">
+    <decoded_as>json</decoded_as>
+    <field name="event_type">^cloudguard_window$</field>
+    <description>CloudGuard: fenetre $(window_id) recue.</description>
+  </rule>
+
+  <!-- distinct_objects >= 5 -->
+  <rule id="100211" level="7">
+    <if_sid>100210</if_sid>
+    <field name="distinct_objects" type="pcre2">^([5-9]|\d{2,})$</field>
+    <description>CloudGuard classique: $(distinct_objects) objets distincts en 5 min, fenetre $(window_id).</description>
+    <mitre>
+      <id>T1530</id>
+    </mitre>
+    <group>cloudguard_baseline,</group>
+  </rule>
+
+  <!-- max_repeats >= 7 -->
+  <rule id="100212" level="7">
+    <if_sid>100210</if_sid>
+    <field name="max_repeats" type="pcre2">^([7-9]|\d{2,})$</field>
+    <description>CloudGuard classique: meme objet accede $(max_repeats) fois en 5 min, fenetre $(window_id).</description>
+    <mitre>
+      <id>T1530</id>
+    </mitre>
+    <group>cloudguard_baseline,</group>
+  </rule>
+
+  <!-- known_bytes >= 150000 -->
+  <rule id="100213" level="7">
+    <if_sid>100210</if_sid>
+    <field name="known_bytes" type="pcre2">^(1[5-9]\d{4}|[2-9]\d{5}|\d{7,})$</field>
+    <description>CloudGuard classique: $(known_bytes) octets transferes en 5 min, fenetre $(window_id).</description>
+    <mitre>
+      <id>T1530</id>
+    </mitre>
+    <group>cloudguard_baseline,</group>
+  </rule>
+
+  <!-- 3. Detection enrichie : prediction du modele fige du membre 3 -->
+  <rule id="100220" level="1">
+    <decoded_as>json</decoded_as>
+    <field name="event_type">^cloudguard_prediction$</field>
+    <description>CloudGuard: prediction ML recue, fenetre $(window_id).</description>
+  </rule>
+
+  <rule id="100221" level="10">
+    <if_sid>100220</if_sid>
+    <field name="prediction">^1$</field>
+    <description>CloudGuard ML: fenetre suspecte $(window_id), score $(risk_score), modele $(model_version).</description>
+    <mitre>
+      <id>T1530</id>
+    </mitre>
+    <group>cloudguard_ml,</group>
+  </rule>
+
+</group>
