@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import time
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -149,8 +150,19 @@ def main():
     def real():
         return sorted((a["rule"]["id"], a["data"]["window_id"]) for a in wazuh_json("alerts")
                       if a["rule"]["id"] in ours)
-    wait(f"{len(expected)} alertes attendues ecrites par Wazuh", lambda: len(real()) >= len(expected))
-    if real() != expected:
+    end = time.monotonic() + TIMEOUT
+    while len(real()) < len(expected) and time.monotonic() < end:
+        time.sleep(3)
+    got = real()
+    print(f"Alertes : {len(got)} reelles, {len(expected)} attendues", flush=True)
+    if got != expected:
+        a, e = Counter(got), Counter(expected)
+        print("Manquantes par regle :", Counter(r for r, _ in (e - a).elements()), list((e - a))[:5])
+        print("En trop par regle :", Counter(r for r, _ in (a - e).elements()), list((a - e))[:5])
+        save("alerts"), save("archives")
+        rules_seen = Counter((x["data"].get("event_type"), (x.get("rule") or {}).get("id"))
+                             for x in wazuh_json("archives") if "/cloudguard/" in x.get("location", ""))
+        print("Regle finale par type dans les archives :", dict(rules_seen))
         raise SystemExit("[ECHEC] les alertes reelles different des alertes attendues")
     print("[OK] alertes reelles identiques aux alertes attendues", flush=True)
 
