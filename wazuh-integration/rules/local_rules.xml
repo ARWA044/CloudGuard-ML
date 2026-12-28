@@ -3,10 +3,11 @@
   Plage 100200-100229. Aucun label ni scenario n'est lu par ces regles.
   Seuils : voir baseline_config.json (choisis sur l'entrainement, puis figes).
   Champs en regex pcre2 car <field> compare du texte, pas des nombres.
-  Regles parentes au niveau 1, pas 0 : la regle native Suricata 86600 (niveau 0)
-  accepte tout JSON ayant "timestamp" et "event_type" et capterait nos predictions.
-  Wazuh evalue les niveaux decroissants : le niveau 1 passe avant, et il reste
-  sous log_alert_level (3), donc il ne produit aucune alerte.
+  Wazuh evalue les regles racines de niveau 0 AVANT toutes les autres (priorite
+  interne 9900). La regle native Suricata 86600 (niveau 0) accepte tout JSON ayant
+  "timestamp" et "event_type" : elle capte donc nos predictions. La regle 100220
+  lui est rattachee par if_sid, seule facon d'etre evaluee.
+  Niveau 1 : sous log_alert_level (3), donc aucune alerte.
 -->
 <group name="cloudguard,">
 
@@ -59,7 +60,7 @@
 
   <!-- 3. Detection enrichie : prediction du modele fige du membre 3 -->
   <rule id="100220" level="1">
-    <decoded_as>json</decoded_as>
+    <if_sid>86600</if_sid>
     <field name="event_type">^cloudguard_prediction$</field>
     <description>CloudGuard: prediction ML recue, fenetre $(window_id).</description>
   </rule>

@@ -104,7 +104,7 @@ class TestIntegration(unittest.TestCase):
         negative = next(p for p in self.preds if p["prediction"] == 0)
         self.assertEqual(self.rules.evaluate(positive), (ML_RULE, 10))
         self.assertEqual(self.rules.evaluate(negative), ("100220", 1))
-        broken = Rules(SURICATA, self.xml.replace('level="1"', 'level="0"'))
+        broken = Rules(SURICATA, self.xml.replace("<if_sid>86600</if_sid>", "<decoded_as>json</decoded_as>"))
         self.assertEqual(broken.evaluate(positive), ("86600", 0))  # le bug evite
 
     def test_every_alert_is_traceable(self):

@@ -2,8 +2,9 @@
 
 Ce n'est PAS Wazuh : elle sert a detecter tot une erreur de logique et a
 predire les alertes attendues. La preuve reelle vient de ci/run_wazuh.sh.
-Reproduit : JSON aplati en texte, <field>, <if_sid>, ordre par niveau
-decroissant, arret au premier arbre qui correspond (meme de niveau 0).
+Reproduit : JSON aplati en texte, <field>, <if_sid>, niveau 0 evalue en premier
+(priorite interne 9900 de Wazuh) puis niveaux decroissants, arret au premier
+arbre qui correspond. Ordre corrige apres un essai sur le vrai Wazuh.
 """
 import re
 import xml.etree.ElementTree as ET
@@ -52,7 +53,8 @@ class Rules:
 
     @staticmethod
     def _add(rules, rule):
-        at = next((i for i, r in enumerate(rules) if rule["level"] > r["level"]), len(rules))
+        rank = lambda r: r["level"] or 99
+        at = next((i for i, r in enumerate(rules) if rank(rule) > rank(r)), len(rules))
         rules.insert(at, rule)
 
     def _match(self, rule, event):

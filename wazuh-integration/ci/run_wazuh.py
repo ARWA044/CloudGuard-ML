@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(HERE / "scripts"), str(HERE / "tests")]
 
 from common import BASELINE_RULES, DATASET, DEV, ML_RULE, RULES, read_jsonl  # noqa: E402
+from test_integration import SURICATA  # noqa: E402
 from rule_simulator import Rules  # noqa: E402
 
 IMAGE = "wazuh/wazuh-manager:4.14.12"
@@ -143,7 +144,7 @@ def main():
         sent += records
 
     # Etape 3 : les alertes reelles doivent etre exactement les alertes attendues
-    rules = Rules(RULES.read_text(encoding="utf-8"))
+    rules = Rules(SURICATA, RULES.read_text(encoding="utf-8"))
     expected = sorted((rules.evaluate(r)[0], r["window_id"]) for r in sent if rules.evaluate(r)[1] >= 3)
     ours = BASELINE_RULES | {ML_RULE}
 

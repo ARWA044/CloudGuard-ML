@@ -33,7 +33,7 @@ Une fenêtre déclenche au plus une règle classique et une règle ML. L'alerte 
 
 Les seuils maximisent le F1 sur les 235 fenêtres d'entraînement, puis sont figés dans `baseline_config.json`. Il n'y a pas de règle sur les échecs : le jeu ne contient aucune requête en erreur.
 
-Les règles parentes sont au niveau 1 et non 0. La règle native Suricata 86600 (niveau 0) accepte tout JSON contenant `timestamp` et `event_type` : elle capterait les prédictions et la règle ML ne se déclencherait jamais.
+La règle 100220 est rattachée à la règle native Suricata 86600 par `if_sid`. Wazuh évalue les règles racines de niveau 0 avant toutes les autres, et 86600 accepte tout JSON contenant `timestamp` et `event_type`. Une règle racine séparée ne verrait jamais les prédictions : c'est ce qu'a montré le premier essai réel (0 alerte ML sur 94).
 
 ## Lancer
 
