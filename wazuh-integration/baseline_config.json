@@ -1,0 +1,15 @@
+{
+  "selection": "F1 maximal, entrainement uniquement (235 fenetres)",
+  "thresholds": {
+    "distinct_objects": 5,
+    "max_repeats": 7,
+    "known_bytes": 150000
+  },
+  "train_counts": {
+    "VP": 40,
+    "FP": 43,
+    "VN": 135,
+    "FN": 17
+  },
+  "train_f1": 0.5714
+}

@@ -1,0 +1,21 @@
+{
+  "index_patterns": ["wazuh-alerts-4.x-*", "wazuh-archives-4.x-*"],
+  "order": 1,
+  "mappings": {
+    "properties": {
+      "data": {
+        "properties": {
+          "eventTime": {"type": "date"},
+          "window_start": {"type": "date"},
+          "requests": {"type": "integer"},
+          "distinct_objects": {"type": "integer"},
+          "max_repeats": {"type": "integer"},
+          "reads": {"type": "integer"},
+          "writes": {"type": "integer"},
+          "known_bytes": {"type": "long"},
+          "risk_score": {"type": "float"}
+        }
+      }
+    }
+  }
+}

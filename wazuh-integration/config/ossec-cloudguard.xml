@@ -1,0 +1,17 @@
+<!-- Bloc a ajouter a la fin de /var/ossec/etc/ossec.conf (gestionnaire Wazuh 4.14).
+     Il faut aussi logall_json = yes dans <global> : c'est ce qui archive les
+     evenements normaux, pas seulement les alertes. -->
+<ossec_config>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/cloudguard/cloudtrail.jsonl</location>
+  </localfile>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/cloudguard/windows.jsonl</location>
+  </localfile>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/cloudguard/ml-predictions.jsonl</location>
+  </localfile>
+</ossec_config>
