@@ -96,13 +96,8 @@ def script(name, *args):
     return r.stdout
 
 
-def main():
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    LOGS.mkdir(parents=True)
-    for n in ("cloudtrail.jsonl", "windows.jsonl", "ml-predictions.jsonl"):
-        (LOGS / n).touch()
-
+def start_container():
+    """Gestionnaire Wazuh seul, sans Indexer ni Dashboard."""
     print(f"Demarrage de {IMAGE}", flush=True)
     r = sh("docker", "run", "-d", "--name", NAME, "--hostname", "wazuh.manager",
            "-v", f"{LOGS}:/var/log/cloudguard:ro", "-v", f"{HERE}:/cloudguard:ro",
@@ -110,6 +105,16 @@ def main():
            IMAGE, check=False)
     if r.returncode:
         raise SystemExit("[ECHEC] docker run : " + r.stderr)
+
+
+def main(start=start_container, scope="gestionnaire Wazuh seul. Indexer, Dashboard et lecture S3 native non testes ici."):
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    LOGS.mkdir(parents=True)
+    for n in ("cloudtrail.jsonl", "windows.jsonl", "ml-predictions.jsonl"):
+        (LOGS / n).touch()
+
+    start()
 
     def ready():
         log = inside("cat", "/var/ossec/logs/ossec.log", check=False).stdout
@@ -189,7 +194,7 @@ def main():
               f"- {len(raw)} journaux CloudTrail (jeu assaini du membre 2) archives\n"
               f"- {len(expected)} alertes reelles, identiques aux alertes attendues\n"
               f"- {traced}\n## Developpement\n\n```\n{dev}```\n\n## Test (labels prives, non fournis)\n\n```\n{test}```\n\n"
-              "Perimetre : gestionnaire Wazuh seul. Indexer, Dashboard et lecture S3 native non testes ici.\n")
+              f"Perimetre : {scope}\n")
     (OUT / "REPORT.md").write_text(report, encoding="utf-8")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:

@@ -1,0 +1,59 @@
+name: CloudGuard Wazuh Dashboard
+on:
+  workflow_dispatch:
+  push:
+    branches: [wazuh-dashboard]
+permissions:
+  contents: write   # enregistre les captures et l'export du tableau de bord dans la branche
+jobs:
+  full-stack:
+    name: Wazuh 4.14.12 with Indexer and Dashboard
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      WAZUH_DOCKER: ${{ github.workspace }}/../wazuh-docker/single-node
+      WAZUH_CA_CERT: ${{ github.workspace }}/../root-ca.pem
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r wazuh-integration/requirements.txt playwright && playwright install --with-deps chromium
+      - name: Static tests
+        run: python -m unittest discover -s wazuh-integration/tests -v
+      - name: Prepare official Wazuh stack
+        run: |
+          sudo sysctl -w vm.max_map_count=262144
+          echo "127.0.0.1 wazuh.indexer wazuh.dashboard" | sudo tee -a /etc/hosts
+          git clone -q --depth 1 -b v4.14.12 https://github.com/wazuh/wazuh-docker.git ../wazuh-docker
+          cd "$WAZUH_DOCKER"
+          docker compose -f generate-indexer-certs.yml run --rm generator
+          sudo cp config/wazuh_indexer_ssl_certs/root-ca.pem "$WAZUH_CA_CERT"
+          sudo chmod 644 "$WAZUH_CA_CERT"
+      - name: Detect, index and build dashboard
+        run: python wazuh-integration/ci/run_full_stack.py
+      - name: Screenshots
+        run: python wazuh-integration/ci/capture_dashboard.py
+      - name: Service logs
+        if: failure()
+        run: |
+          cd "$WAZUH_DOCKER"
+          docker compose ps -a
+          docker compose logs --tail 60 wazuh.indexer wazuh.dashboard
+          docker compose exec -T wazuh.manager sh -c 'grep -A3 archives: /etc/filebeat/filebeat.yml; tail -n 20 /var/log/filebeat/filebeat' || true
+      - name: Save dashboard and screenshots to the branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wazuh-integration/report/captures wazuh-integration/dashboard
+          git diff --cached --quiet || { git commit -qm "docs(wazuh): dashboard export and screenshots from the real Wazuh stack"; git push -q; }
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: wazuh-dashboard-evidence
+          path: |
+            evidence/
+            wazuh-integration/report/captures/
+            wazuh-integration/dashboard/
+          retention-days: 30
