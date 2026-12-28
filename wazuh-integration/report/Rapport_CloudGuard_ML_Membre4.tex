@@ -1,7 +1,7 @@
 % !TeX program = pdflatex
 % ============================================================================
 %  CloudGuard-ML - Rapport technique du membre 4 (SOC et intégration Wazuh)
-%  Compilable sur Overleaf avec pdfLaTeX. Aucun fichier externe nécessaire.
+%  Compilable sur Overleaf avec pdfLaTeX. Garder le dossier captures/ à côté.
 % ============================================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -16,6 +16,7 @@
 \newif\ifwazuhvalide
 \wazuhvalidetrue
 \newcommand{\lienrun}{https://github.com/zinebchaachoui/CloudGuard-ML/actions/runs/52210916278}
+\newcommand{\liencomplet}{https://github.com/zinebchaachoui/CloudGuard-ML/actions/runs/52214159944}
 % ----------------------------------------------------------------------------
 
 \usepackage[T1]{fontenc}
@@ -32,6 +33,7 @@
 \usepackage{fancyhdr,titlesec}
 \usepackage{tcolorbox}
 \tcbuselibrary{listings,skins}
+\usepackage{graphicx}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
 \usetikzlibrary{arrows.meta,positioning,babel}
@@ -106,7 +108,7 @@ Année universitaire 2026--2027\par}
 {\large Document de référence pour l'équipe projet\par}
 \vspace{11mm}
 \begin{encadre}{Contribution du membre 4}
-Règles de détection classique et enrichie dans Wazuh, réinjection des prédictions du modèle, traçabilité des alertes jusqu'aux journaux d'origine et banc d'essai distant.
+Règles de détection classique et enrichie dans Wazuh, réinjection des prédictions du modèle, traçabilité des alertes jusqu'aux journaux d'origine, indexation et tableau de bord.
 \end{encadre}
 \vspace{4mm}
 \chiffre{7}{règles Wazuh}\hfill\chiffre{2\,010}{journaux traités}\hfill\chiffre{285}{fenêtres analysées}\hfill\chiffre{10}{tests automatisés}
@@ -116,7 +118,7 @@ Règles de détection classique et enrichie dans Wazuh, réinjection des prédic
 Réalisé par & \auteur{} -- Membre 4\\
 Projet & Détection des événements de sécurité cloud\\
 Version & Pilote AWS v1 -- \daterapport\\
-État & \ifwazuhvalide Intégration testée sur un gestionnaire Wazuh 4.14.12 réel ; dashboard, Indexer et lecture native de S3 à réaliser.\else Intégration développée et testée par simulation ; exécution sur un Wazuh réel préparée, à confirmer.\fi\\
+État & \ifwazuhvalide Intégration testée sur un gestionnaire Wazuh 4.14.12 réel, avec Indexer et dashboard ; lecture native de S3 à réaliser.\else Intégration développée et testée par simulation ; exécution sur un Wazuh réel préparée, à confirmer.\fi\\
 \end{tabularx}}
 \end{titlepage}
 \setcounter{page}{1}
@@ -131,6 +133,7 @@ CloudGuard-ML détecte des accès inhabituels aux objets d'Amazon S3. La partie 
 \item Un script qui regroupe les journaux archivés par Wazuh en fenêtres de cinq minutes.
 \item Un script qui applique le modèle figé du membre 3 et transmet ses prédictions à Wazuh.
 \item Un export d'une décision par fenêtre pour le membre 5, et un outil de traçabilité.
+\item L'indexation des événements dans Wazuh Indexer et un tableau de bord de onze panneaux.
 \item Dix tests automatisés et un banc d'essai qui lance le gestionnaire Wazuh 4.14.12 dans GitHub Actions.
 \end{itemize}
 
@@ -485,6 +488,61 @@ Avec 12 cas suspects, un seul cas modifie le rappel de 8,3 points. De plus, le m
 \end{encadre}
 
 % =============================================================================
+\partie{Indexation et tableau de bord}
+\subsection{Indexer tous les événements}
+Par défaut, Wazuh n'envoie que les alertes à son Indexer. L'envoi des archives a donc été activé dans Filebeat, afin d'indexer aussi l'activité normale. Un modèle d'index déclare les dates et les nombres : sans lui, Wazuh les enregistre comme du texte, et aucun histogramme n'est possible.
+
+{\renewcommand{\arraystretch}{1.15}\small
+\begin{tabularx}{\linewidth}{@{}Y r r@{}}
+\toprule
+Contenu de l'Indexer & Attendu & Indexé\\
+\midrule
+Journaux CloudTrail & 2\,010 & 2\,010\\
+Fenêtres (développement et test) & 340 & 340\\
+Prédictions & 340 & 340\\
+Alertes classiques et ML & 211 & 211\\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+\source{exécution complète de Wazuh 4.14.12, \url{\liencomplet}}
+
+\subsection{Vérifier l'extraction}
+\cd{extract_indexer.py} relit les 2\,690 événements archivés et les 211 alertes, avec un filtre temporel, un filtre de source et une pagination. Les fenêtres, les décisions et les traces obtenues sont identiques à celles issues des fichiers du gestionnaire.
+
+\subsection{Ce que montre le tableau de bord}
+\begin{itemize}
+\item \textbf{Activité} : opérations par tranche de dix minutes, par type, par compte et par bucket.
+\item \textbf{Détection} : nombre d'alertes classiques et ML, répartition par règle.
+\item \textbf{Signaux de risque} : objets distincts par fenêtre et score du modèle.
+\item \textbf{Traçabilité} : listes des alertes avec leur \cd{window_id}.
+\end{itemize}
+
+\subsection{Ce que ces observations apportent au modèle}
+\begin{itemize}
+\item Les lectures représentent environ 85\,\% des opérations : il est utile de compter séparément \cd{reads} et \cd{writes}.
+\item L'activité est répartie presque également entre les cinq comptes et les cinq buckets. Leur nom seul n'est donc pas un signal.
+\item La plupart des fenêtres contiennent au plus quatre objets distincts. Les valeurs plus élevées forment une queue, ce qui justifie la variable \cd{distinct_objects}.
+\end{itemize}
+
+\begin{encadre}{Dates fictives}
+L'axe du temps utilise l'heure de l'événement publiée par le membre 2. Ces dates sont fictives : elles montrent l'ordre et le rythme de l'activité, pas une période réelle.
+\end{encadre}
+
+\clearpage
+\begin{center}
+\includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{captures/dashboard-cloudguard.png}
+\end{center}
+\source{capture du tableau de bord CloudGuard-ML dans Wazuh Dashboard, 28 décembre 2026.}
+
+\clearpage
+\subsection{Les alertes ML dans Wazuh}
+\begin{center}
+\includegraphics[width=\linewidth]{captures/alertes-ml.png}
+\end{center}
+\source{capture de l'écran Discover : 94 alertes de la règle 100221, avec la fenêtre, le score et la version du modèle.}
+
+% =============================================================================
 \partie{Vérifications effectuées}
 \subsection{Tests automatisés sans Wazuh}
 Les dix tests ont réussi, dont une fois sur une copie neuve du dépôt.
@@ -534,7 +592,8 @@ Le poste local ne permettait pas d'utiliser Docker. Un workflow GitHub Actions l
 \midrule
 Agrégation, seuils, prédictions, traçabilité & Oui & \ifwazuhvalide Oui\else À confirmer\fi\\
 Collecte, archivage et alertes & Non & \ifwazuhvalide Oui\else À confirmer\fi\\
-Indexer, dashboard, lecture native de S3 & Non & Non\\
+Indexation, extraction depuis l'Indexer, dashboard & Non & Oui\\
+Lecture native de CloudTrail dans S3 & Non & Non\\
 \bottomrule
 \end{tabularx}}
 
@@ -558,7 +617,11 @@ Fichier & Rôle\\
 \cd{scripts/common.py} & Chemins et fonctions partagés\\
 \cd{tests/test_integration.py} & Les dix tests\\
 \cd{tests/rule_simulator.py} & Simulation d'une partie du moteur de règles\\
-\cd{ci/run_wazuh.py} & Banc d'essai sur un Wazuh réel\\
+\cd{scripts/extract_indexer.py} & Extraction depuis l'Indexer, avec pagination\\
+\cd{scripts/create_dashboard.py} & Création et export du tableau de bord\\
+\cd{dashboard/} & Export du tableau de bord et types des champs\\
+\cd{ci/run_wazuh.py} & Banc d'essai sur le gestionnaire Wazuh\\
+\cd{ci/run_full_stack.py} & Banc complet avec Indexer et dashboard\\
 \cd{ci/10-cloudguard.sh} & Configuration du conteneur au démarrage\\
 \bottomrule
 \end{tabularx}}
@@ -663,8 +726,7 @@ Une décision sur le jeu de test n'est pas une évaluation. Sans les labels, auc
 \partie{Limites, suites et bilan}
 \subsection{Limites}
 \begin{itemize}
-\item \textbf{Validation réelle} : \ifwazuhvalide le banc couvre le gestionnaire Wazuh seul, sans Indexer ni dashboard.\else l'exécution sur un Wazuh réel reste à confirmer.\fi
-\item \textbf{Dashboard Wazuh} : il est demandé par le cahier des charges et n'est pas livré.
+\item \textbf{Validation réelle} : \ifwazuhvalide elle a lieu sur une machine temporaire de GitHub Actions, et non sur l'instance AWS du projet.\else l'exécution sur un Wazuh réel reste à confirmer.\fi
 \item \textbf{Données} : les journaux de développement sont assainis ; la lecture native de S3 n'est pas testée.
 \item \textbf{Taille du jeu} : 50 fenêtres de validation ne permettent pas de conclure à un gain général.
 \item \textbf{Traitement par lots} : les scripts sont lancés à la demande, et non en continu.
@@ -681,7 +743,8 @@ Agrégation, prédictions, export, traçabilité & Réalisé\\
 Dix tests automatisés & Réussis\\
 Banc d'essai sur Wazuh réel & \ifwazuhvalide Exécuté avec succès\else Préparé, à exécuter\fi\\
 Cas positif et cas négatif dans Wazuh & \ifwazuhvalide Démontrés\else À démontrer\fi\\
-Dashboard Wazuh & À réaliser\\
+Indexation dans Wazuh Indexer & Réalisée et vérifiée\\
+Dashboard Wazuh et export & Réalisé\\
 Lecture native de CloudTrail sur AWS & À réaliser\\
 Évaluation sur les labels de test (M5) & À effectuer\\
 \bottomrule
@@ -689,7 +752,7 @@ Lecture native de CloudTrail sur AWS & À réaliser\\
 
 \subsection{Suites proposées}
 \begin{enumerate}
-\item \ifwazuhvalide Importer les événements dans l'Indexer et créer le dashboard.\else Exécuter le banc d'essai, puis créer le dashboard avec l'Indexer.\fi
+\item \ifwazuhvalide Déployer l'ensemble sur l'instance EC2 du SOC.\else Exécuter le banc d'essai, puis créer le dashboard avec l'Indexer.\fi
 \item Brancher Wazuh sur le bucket des journaux CloudTrail.
 \item Évaluer une priorisation des alertes par le score du modèle, sur un nouveau jeu indépendant.
 \end{enumerate}

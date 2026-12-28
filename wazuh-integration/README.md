@@ -47,16 +47,29 @@ python wazuh-integration/ci/run_wazuh.py                    # vrai Wazuh, Docker
 
 Le workflow `CloudGuard Wazuh Integration` lance les deux sur GitHub Actions et publie l'artefact `wazuh-evidence`.
 
+Le workflow `CloudGuard Wazuh Dashboard` lance Wazuh complet (`ci/run_full_stack.py`) : il indexe les archives et les alertes, refait l'extraction depuis l'Indexer, crée le tableau de bord et enregistre les captures.
+
+## Tableau de bord
+
+![Tableau de bord CloudGuard-ML](report/captures/dashboard-cloudguard.png)
+
+Pour l'installer sur un autre Wazuh 4.14 :
+
+1. Avant d'indexer, envoyer `dashboard/index-template.json` à l'Indexer (`PUT /_template/cloudguard`). Sans lui, dates et nombres sont indexés comme du texte.
+2. Dans Wazuh Dashboard, ouvrir **Dashboards Management > Saved objects > Import** et choisir `dashboard/cloudguard-dashboard.ndjson`.
+
 ## Ce que chaque contrôle prouve
 
 | Contrôle | Prouve | Ne prouve pas |
 |---|---|---|
 | Tests unitaires | Fenêtres identiques à celles du membre 2, regex égales aux seuils, aucun label transmis, traçabilité | Le comportement du vrai Wazuh (`rule_simulator.py` est une simulation) |
 | `run_wazuh.py` | Collecte, archivage, règles et alertes sur Wazuh Manager 4.14.12 | Indexer, Dashboard, lecture S3 native |
+| `run_full_stack.py` | Indexation complète, extraction depuis l'Indexer et tableau de bord | Lecture S3 native, instance AWS du projet |
 
 ## Limites
 
 - Les journaux de développement sont la version assainie fournie par le membre 2, pas l'export AWS original.
 - Les fenêtres de test viennent de `test_features.csv` : elles ont une décision, mais pas de trace brute, car leurs journaux sont privés.
 - La validation a servi à choisir le modèle et son seuil. Ses métriques sont donc exploratoires.
-- Le module `aws-s3` (`config/aws-s3-wodle.example.xml`) et le dashboard Wazuh restent à déployer et à valider.
+- Le module `aws-s3` (`config/aws-s3-wodle.example.xml`) reste à déployer et à valider.
+- Les dates des événements sont fictives : le tableau de bord montre le rythme de l'activité, pas une période réelle.
