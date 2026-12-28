@@ -63,7 +63,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{cgnavy}CLOUDGUARD-ML}
+\fancyhead[L]{\small\bfseries\color{cgnavy}CLOUDGUARD-ML}
 \fancyhead[R]{\small\color{cggrey}Membre 4 \textbar{} Décembre 2026}
 \fancyfoot[L]{\small\color{cggrey}ENSAM Casablanca -- CSCC 2}
 \fancyfoot[R]{\small\color{cggrey}\thepage}
@@ -75,7 +75,7 @@
 \newtcblisting{code}{enhanced,sharp corners,boxrule=0pt,frame hidden,colback=cgcode,
   left=4pt,right=4pt,top=1pt,bottom=1pt,before skip=7pt,after skip=7pt,listing only,
   listing options={basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false}}
-\newcommand{\source}[1]{{\footnotesize\color{cggrey}Source : #1\par}}
+\newcommand{\source}[1]{{\footnotesize\itshape\color{cggrey}Source : #1\par}}
 \newcommand{\chiffre}[2]{\begin{minipage}[t]{0.24\linewidth}\centering
   {\huge\color{cgteal}#1}\\[1pt]{\small\color{cggrey}#2}\end{minipage}}
 \newcommand{\cd}[1]{\texttt{\detokenize{#1}}}
@@ -134,6 +134,7 @@ CloudGuard-ML détecte des accès inhabituels aux objets d'Amazon S3. La partie 
 \item Un script qui applique le modèle figé du membre 3 et transmet ses prédictions à Wazuh.
 \item Un export d'une décision par fenêtre pour le membre 5, et un outil de traçabilité.
 \item L'indexation des événements dans Wazuh Indexer et un tableau de bord de onze panneaux.
+\item Une comparaison des résultats de Wazuh avec ceux du modèle du membre 3.
 \item Dix tests automatisés et un banc d'essai qui lance le gestionnaire Wazuh 4.14.12 dans GitHub Actions.
 \end{itemize}
 
@@ -431,18 +432,144 @@ Les 55 fenêtres de test sont transmises déjà agrégées, car leurs journaux s
 \end{encadre}
 
 % =============================================================================
-\partie{Résultats sur la validation}
+\partie{Résultats du modèle de Machine Learning (membre 3)}
+Cette section reprend les résultats publiés par Hiba Karroumi, membre 3 \ref{ref:hiba}. Le membre 4 n'a ni entraîné ni modifié le modèle : il l'utilise tel quel dans Wazuh.
+
+\subsection{Première comparaison, au seuil 0,50}
+Cinq configurations ont été entraînées sur les mêmes 235 fenêtres, puis évaluées sur les mêmes 50 fenêtres de validation.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Modèle & Exactitude & Précision & Rappel & F1 & AP & VP & VN & FP & FN\\
+\midrule
+Référence naïve (\emph{Dummy}) & 0,76 & 0 & 0 & 0 & 0,240 & 0 & 38 & 0 & 12\\
+Logistique & 0,80 & 0,750 & 0,250 & 0,375 & 0,558 & 3 & 37 & 1 & 9\\
+Logistique pondérée & 0,80 & 0,571 & 0,667 & 0,615 & 0,557 & 8 & 32 & 6 & 4\\
+Random Forest & 0,80 & 0,667 & 0,333 & 0,444 & 0,617 & 4 & 36 & 2 & 8\\
+Gradient Boosting & 0,80 & 0,667 & 0,333 & 0,444 & 0,628 & 4 & 36 & 2 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+\source{Notebook 03 et \cd{baseline_comparison.csv}, membre 3. AP : précision moyenne. Précision nulle par convention quand aucune alerte n'est prédite.}
+
+La référence naïve ne détecte rien, mais atteint 0,76 d'exactitude : cette mesure seule est donc trompeuse. Au seuil 0,50, Gradient Boosting manque 8 cas suspects sur 12, d'où la recherche d'un meilleur seuil.
+
+\subsection{Comparaison finale, après réglage}
+Le membre 3 a ensuite réglé les hyperparamètres et le seuil. Le meilleur seuil testé est de 0,25 pour les trois familles.
+
+\vspace{3pt}{\renewcommand{\arraystretch}{1.2}\small
+\begin{tabularx}{\linewidth}{@{}Y r r r r r r r r@{}}
+\toprule
+Modèle & Précision & Rappel & F1 & AP & VP & FP & VN & FN\\
+\midrule
+\rowcolor{cgmint} Gradient Boosting (retenu) & 0,700 & 0,583 & 0,636 & 0,670 & 7 & 3 & 35 & 5\\
+Régression logistique & 0,571 & 0,667 & 0,615 & 0,558 & 8 & 6 & 32 & 4\\
+Random Forest & 0,533 & 0,667 & 0,593 & 0,693 & 8 & 7 & 31 & 4\\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+\source{\cd{final_model_comparison.csv}, membre 3.}
+
+Gradient Boosting a été retenu, car il obtient le meilleur F1 et le moins de fausses alertes. Random Forest a une meilleure précision moyenne, mais produit plus de fausses alertes à son meilleur seuil. Pour Gradient Boosting, le réglage fait passer les détections de 4 à 7, et les fausses alertes de 2 à 3.
+
+\clearpage
+\subsection{Choix du seuil}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.86\linewidth,height=5.6cm,xmin=0.08,xmax=0.52,ymin=0,ymax=1.08,
+  xlabel={Seuil de décision},ylabel={Valeur},tick label style={font=\small},label style={font=\small},
+  xtick={0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5},
+  xticklabels={{0,10},{0,15},{0,20},{0,25},{0,30},{0,35},{0,40},{0,45},{0,50}},
+  ytick={0,0.2,0.4,0.6,0.8,1},yticklabels={0,{0,2},{0,4},{0,6},{0,8},1},
+  ymajorgrids,grid style={black!10},legend style={font=\small,at={(0.5,1.04)},anchor=south,legend columns=3,draw=none},
+  legend cell align=left]
+\addplot[cgteal,thick,mark=*] coordinates {(0.1,0.255)(0.15,0.357)(0.2,0.471)(0.25,0.700)(0.3,0.750)(0.35,0.800)(0.4,0.800)(0.45,0.750)(0.5,1)};
+\addplot[cgorange,thick,mark=square*] coordinates {(0.1,1)(0.15,0.833)(0.2,0.667)(0.25,0.583)(0.3,0.5)(0.35,0.333)(0.4,0.333)(0.45,0.25)(0.5,0.25)};
+\addplot[cgnavy,very thick,mark=triangle*] coordinates {(0.1,0.407)(0.15,0.5)(0.2,0.552)(0.25,0.636)(0.3,0.6)(0.35,0.471)(0.4,0.471)(0.45,0.375)(0.5,0.4)};
+\legend{Précision,Rappel,F1}
+\draw[dashed,cggrey] (axis cs:0.25,0) -- (axis cs:0.25,1.08);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\source{\cd{threshold_search.csv}, membre 3, Gradient Boosting sur la validation. Trait vertical : seuil retenu.}
+
+Un seuil plus bas détecte plus de cas suspects, mais augmente les fausses alertes. Le seuil de 0,25 donne le meilleur F1.
+
+\subsection{Modèle livré}
+Le modèle figé contient 50 arbres de profondeur 2, avec un taux d'apprentissage de 0,05. Il reçoit les sept variables de la fenêtre. La variable \cd{missing_bytes} est constante, donc sans effet.
+
+\begin{encadre}{Limite indiquée par le membre 3}
+Le modèle et le seuil ont été choisis sur cette même validation. Ces résultats peuvent donc être optimistes, et ne remplacent pas une évaluation sur le jeu de test.
+\end{encadre}
+
+% =============================================================================
+\partie{Résultats obtenus par Wazuh}
+\subsection{Alertes par règle}
+Wazuh a reçu 340 fenêtres et 340 prédictions, et a produit 211 alertes.
+
+\vspace{3pt}{\renewcommand{\arraystretch}{1.2}\small
+\begin{tabularx}{\linewidth}{@{}Y r r r r@{}}
+\toprule
+ & Entraînement & Validation & Test & Total\\
+\midrule
+Fenêtres reçues & 235 & 50 & 55 & 340\\
+\midrule
+Règle 100211 : objets distincts & 72 & 13 & 14 & 99\\
+Règle 100212 : accès répétés & 10 & 5 & 1 & 16\\
+Règle 100213 : volume & 1 & 1 & 0 & 2\\
+\textbf{Alertes classiques} & \textbf{83} & \textbf{19} & \textbf{15} & \textbf{117}\\
+\midrule
+\textbf{Alertes ML} (règle 100221) & \textbf{68} & \textbf{10} & \textbf{16} & \textbf{94}\\
+\midrule
+Fenêtres en alerte enrichie (OU) & 85 & 19 & 17 & 121\\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+\source{Wazuh 4.14.12, exécution du 28 décembre 2026. Une fenêtre peut porter une alerte classique et une alerte ML.}
+
+La règle sur les objets distincts produit 99 des 117 alertes classiques. La règle sur le volume ne se déclenche presque jamais avec ces données.
+
+\subsection{Accord entre les règles et le modèle}
+\vspace{3pt}{\renewcommand{\arraystretch}{1.2}\small
+\begin{tabularx}{\linewidth}{@{}Y r r r@{}}
+\toprule
+Fenêtres & Entraînement & Validation & Test\\
+\midrule
+Signalées par les deux & 66 & 10 & 14\\
+Signalées par les règles seules & 17 & 9 & 1\\
+Signalées par le modèle seul & 2 & 0 & 2\\
+Non signalées & 150 & 31 & 38\\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+\source{\cd{wazuh_dev_results.csv} et \cd{wazuh_test_results.csv}.}
+
+Le modèle signale rarement une fenêtre que les règles ont ignorée : quatre cas sur 340. Il agit surtout comme un filtre sur les alertes classiques.
+
+\subsection{Le modèle dans Wazuh est bien celui du membre 3}
+Les 55 décisions et scores du jeu de test sont identiques à ceux publiés par le membre 3, à l'arrondi près. Sur la validation, les dix alertes ML de Wazuh redonnent ses résultats : 7 VP, 3 FP et 5 FN. L'intégration n'a donc pas modifié le comportement du modèle.
+
+\begin{encadre}{Lecture des colonnes}
+Les règles et le modèle ont été ajustés sur l'entraînement : cette colonne décrit l'activité de Wazuh, mais ne mesure pas une performance. Les labels de test sont privés, donc aucune précision n'est donnée pour ce jeu.
+\end{encadre}
+
+% =============================================================================
+\partie{Comparaison de Wazuh et du Machine Learning}
 \subsection{Comparaison des configurations}
 Les 50 fenêtres de validation contiennent 12 cas suspects et 38 cas normaux.
 
 \vspace{3pt}{\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\linewidth}{@{}Y r r r r r r@{}}
+\begin{tabularx}{\linewidth}{@{}Y r r r r r r r@{}}
 \toprule
-Configuration & VP & FP & VN & FN & Précision & Rappel\\
+Configuration & VP & FP & VN & FN & Précision & Rappel & F1\\
 \midrule
-Wazuh classique & 8 & 11 & 27 & 4 & 0,421 & 0,667\\
-\rowcolor{cgmint} Wazuh enrichi (OU) & 8 & 11 & 27 & 4 & 0,421 & 0,667\\
-ML seul (pour information) & 7 & 3 & 35 & 5 & 0,700 & 0,583\\
+Wazuh classique & 8 & 11 & 27 & 4 & 0,421 & 0,667 & 0,516\\
+\rowcolor{cgmint} Wazuh enrichi (OU) & 8 & 11 & 27 & 4 & 0,421 & 0,667 & 0,516\\
+Modèle seul (membre 3) & 7 & 3 & 35 & 5 & 0,700 & 0,583 & 0,636\\
 \bottomrule
 \end{tabularx}}
 
@@ -468,7 +595,12 @@ ML seul (pour information) & 7 & 3 & 35 & 5 & 0,700 & 0,583\\
 \subsection{Interprétation}
 \textbf{L'enrichissement n'améliore pas la détection sur cette validation.} Les dix alertes du modèle portent toutes sur des fenêtres déjà signalées par une règle classique. Le OU n'ajoute donc rien.
 
-Utilisé seul, le modèle réduit les fausses alertes de 11 à 3 et perd une détection. Il peut donc servir à prioriser : une fenêtre signalée par les règles et par le modèle serait traitée en premier. Cette stratégie n'a pas été évaluée ici.
+Utilisé seul, le modèle réduit les fausses alertes de 11 à 3 et perd une détection. Il peut donc servir à prioriser les alertes :
+\begin{itemize}
+\item parmi les 10 fenêtres signalées par les règles \emph{et} par le modèle, 7 sont suspectes ;
+\item parmi les 9 fenêtres signalées par les règles seules, 1 seule est suspecte.
+\end{itemize}
+Un analyste aurait intérêt à traiter d'abord les fenêtres signalées par les deux. Cette observation reste à confirmer sur un jeu indépendant.
 
 \subsection{Analyse de quelques fenêtres}
 \vspace{3pt}{\renewcommand{\arraystretch}{1.2}\small
@@ -761,7 +893,7 @@ Lecture native de CloudTrail sur AWS & À réaliser\\
 \begin{enumerate}[label={[\arabic*]},leftmargin=22pt]
 \item ENSAM Casablanca, \emph{Projet : Détection des événements de sécurité cloud}, sujet CSCC2, 2026--2027.
 \item Équipe CloudGuard-ML, \emph{Cahier des charges technique et répartition des responsabilités}, 2026--2027.
-\item H. Karroumi, \emph{Rapport technique -- Partie Machine Learning}, 27 décembre 2026.
+\item\label{ref:hiba} H. Karroumi, \emph{Rapport technique -- Partie Machine Learning}, 27 décembre 2026.
 \item Dépôt CloudGuard-ML, branche \cd{feature/aws-data-scaling} : jeu de données \cd{aws-pilot-v1} et scripts du membre 2.
 \item Wazuh, code source et règles natives, version 4.14.12, \url{https://github.com/wazuh/wazuh}.
 \item MITRE ATT\&CK, technique T1530, \url{https://attack.mitre.org/techniques/T1530/}.
